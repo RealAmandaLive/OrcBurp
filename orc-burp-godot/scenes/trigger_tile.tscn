@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://cb1r5h1bpbqst"]
+
+[ext_resource type="Script" uid="uid://bp8qylv8rww04" path="res://scripts/trigger_tile.gd" id="1_1upr1"]
+[ext_resource type="Texture2D" uid="uid://d5ls5qk70nnq" path="res://assets/UI/scroll_roll.png" id="4_dljoy"]
+[ext_resource type="FontFile" uid="uid://txmaua63f8vq" path="res://assets/Fonts/Jersey10-Regular.ttf" id="5_v10sv"]
+[ext_resource type="Texture2D" uid="uid://dlpgdfhvinqep" path="res://assets/UI/scroll_paper.png" id="6_j14gc"]
+[ext_resource type="FontFile" uid="uid://cw5y4r8r2q73b" path="res://assets/Fonts/VT323-Regular.ttf" id="8_gvng4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iynve"]
+radius = 56.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_qhl11"]
+font = ExtResource("5_v10sv")
+font_size = 60
+font_color = Color(0.7176471, 0.4509804, 0.23529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jvtxb"]
+font = ExtResource("8_gvng4")
+font_size = 27
+font_color = Color(0.7176471, 0.4509804, 0.23529412, 1)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_mnvfn"]
+size = Vector2(200, 400)
+
+[node name="TriggerTile" type="Node2D" unique_id=905078554]
+process_mode = 3
+script = ExtResource("1_1upr1")
+
+[node name="InteractionLabel" type="Label" parent="." unique_id=1037337675]
+offset_left = -48.0
+offset_top = -88.0
+offset_right = 46.0
+offset_bottom = -65.0
+theme_type_variation = &"TooltipLabel"
+text = "E to interact"
+
+[node name="InteractionZone" type="Area2D" parent="." unique_id=1098633144]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=526895726]
+shape = SubResource("CircleShape2D_iynve")
+
+[node name="PulseTimer" type="Timer" parent="." unique_id=253221847]
+wait_time = 10.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1080919805]
+visible = false
+
+[node name="Overlay" type="ColorRect" parent="CanvasLayer" unique_id=282482845]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7137255)
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1863205498]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1448885532]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Scroll" type="HBoxContainer" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1361442726]
+custom_maximum_size = Vector2(920, -1)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = -72
+
+[node name="Roll" type="TextureRect" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll" unique_id=223273462]
+z_index = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("4_dljoy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScrollTitle" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Roll" unique_id=1996866432]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(660, 200)
+custom_maximum_size = Vector2(660, 200)
+layout_mode = 0
+offset_top = 630.0
+offset_right = 660.0
+offset_bottom = 830.0
+rotation = -1.5707964
+text = "name"
+label_settings = SubResource("LabelSettings_qhl11")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Page" type="TextureRect" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll" unique_id=386436614]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("6_j14gc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Page" unique_id=151701795]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -10.0
+offset_right = -1.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 110
+theme_override_constants/margin_top = 110
+theme_override_constants/margin_right = 43
+theme_override_constants/margin_bottom = 120
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Page/MarginContainer" unique_id=324234066]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="DescriptionLabel" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Page/MarginContainer/HBoxContainer" unique_id=654924372]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "the description will go here, injected from the main node"
+label_settings = SubResource("LabelSettings_jvtxb")
+autowrap_mode = 3
+
+[node name="Divider" type="ColorRect" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Page/MarginContainer/HBoxContainer" unique_id=6567411]
+custom_minimum_size = Vector2(4, 420)
+layout_mode = 2
+size_flags_vertical = 4
+color = Color(0.9529412, 0.69803923, 0.49019608, 1)
+
+[node name="DetailImage" type="TextureRect" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Page/MarginContainer/HBoxContainer" unique_id=29387749]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(400, 400)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_mnvfn")
+stretch_mode = 5
+
+[connection signal="body_entered" from="InteractionZone" to="." method="_on_interaction_zone_body_entered"]
+[connection signal="body_exited" from="InteractionZone" to="." method="_on_interaction_zone_body_exited"]
+[connection signal="timeout" from="PulseTimer" to="." method="_on_pulse_timer_timeout"]

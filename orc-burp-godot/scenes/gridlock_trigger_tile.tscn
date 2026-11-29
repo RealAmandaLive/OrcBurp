@@ -25,6 +25,7 @@ offset_left = -48.0
 offset_top = -88.0
 offset_right = 46.0
 offset_bottom = -65.0
+theme_type_variation = &"TooltipLabel"
 text = "E to interact"
 
 [node name="InteractionZone" type="Area2D" parent="." unique_id=1098633144]
@@ -69,7 +70,6 @@ metadata/_edit_use_anchors_ = true
 [node name="CollectableKey" parent="." unique_id=830070358 instance=ExtResource("3_i6y82")]
 position = Vector2(-80, 0)
 item_data = ExtResource("4_cjxjb")
-enabled = null
 
 [connection signal="body_entered" from="InteractionZone" to="." method="_on_interaction_zone_body_entered"]
 [connection signal="body_exited" from="InteractionZone" to="." method="_on_interaction_zone_body_exited"]

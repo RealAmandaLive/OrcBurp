@@ -9,7 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://dt05y8puojmjs" path="res://scenes/vfx_fire-with-smoke.tscn" id="7_orvi2"]
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="8_vgote"]
 [ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="9_7m2il"]
+[ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="11_s2tk1"]
 [ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock_trigger_tile.tscn" id="12_ena1y"]
+[ext_resource type="Texture2D" uid="uid://xi8xkgnrls46" path="res://assets/Player/gut_butt1-Sheet.png" id="14_1b8xo"]
+[ext_resource type="Texture2D" uid="uid://dx0l3igha4652" path="res://assets/UI/project-icon.png" id="14_lhala"]
 [ext_resource type="PackedScene" uid="uid://c85ri8voce3r8" path="res://scenes/apple.tscn" id="16_sc5f4"]
 [ext_resource type="Script" uid="uid://b1v47klesm0x1" path="res://scripts/area-ko-player.gd" id="17_lgr5o"]
 
@@ -26,6 +29,10 @@ size = Vector2(77, 48)
 size = Vector2(45, 48)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6ep0u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2tk1"]
+atlas = ExtResource("14_1b8xo")
+region = Rect2(0, 0, 32, 32)
 
 [node name="levelRoot" type="Node2D" unique_id=867802413]
 
@@ -62,7 +69,7 @@ unique_name_in_owner = true
 top_level = true
 position = Vector2(1185, 538)
 
-[node name="CameraPathOnLoad" type="Path2D" parent="Gut" unique_id=523676251]
+[node name="NOPECameraPathOnLoad" type="Path2D" parent="Gut" unique_id=523676251]
 curve = SubResource("Curve2D_cqal4")
 
 [node name="exit" type="Area2D" parent="." unique_id=17583194]
@@ -127,5 +134,15 @@ metadata/_custom_type_script = "uid://b1v47klesm0x1"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallBoundary" unique_id=271377038]
 shape = SubResource("WorldBoundaryShape2D_6ep0u")
 
-[node name="GridlockTriggerTile" parent="." unique_id=905078554 instance=ExtResource("12_ena1y")]
+[node name="GridlockTriggerTile" parent="." unique_id=971103200 instance=ExtResource("12_ena1y")]
 position = Vector2(419, 277)
+
+[node name="PointOfInterestTriggerTile" parent="." unique_id=905078554 instance=ExtResource("11_s2tk1")]
+position = Vector2(789, 542)
+detail_texture = SubResource("AtlasTexture_s2tk1")
+scroll_title = "Look, a thing!"
+description = "asd fjklasd kasjl dfjakls djfasdkl fhash fsadlf jsadkl jflasd jfasd fhalsjkdfjlaskh fwaeoicnoiwecansdnx,zasdf aljk fa ulwfajalksd fhweouf ablcajbcawioe ahsdf lajskhf jlasweuio lbb dsaflhasufa"
+
+[node name="Sprite2D" type="Sprite2D" parent="PointOfInterestTriggerTile" unique_id=1538125172]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("14_lhala")
