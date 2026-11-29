@@ -69,7 +69,7 @@ unique_name_in_owner = true
 top_level = true
 position = Vector2(1185, 538)
 
-[node name="NOPECameraPathOnLoad" type="Path2D" parent="Gut" unique_id=523676251]
+[node name="CameraPathOnLoad" type="Path2D" parent="Gut" unique_id=523676251]
 curve = SubResource("Curve2D_cqal4")
 
 [node name="exit" type="Area2D" parent="." unique_id=17583194]
