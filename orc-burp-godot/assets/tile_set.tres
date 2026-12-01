@@ -1,6 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://d0shdn727s4lt"]
 
 [ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="1_eslq1"]
+[ext_resource type="Texture2D" uid="uid://efb3qdbhgxhd" path="res://assets/Environment/water-waves-anim.png" id="2_ki5qi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wwpf4"]
 texture = ExtResource("1_eslq1")
@@ -174,7 +175,34 @@ texture_region_size = Vector2i(32, 32)
 9:4/size_in_atlas = Vector2i(1, 2)
 9:4/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b4n3o"]
+texture = ExtResource("2_ki5qi")
+texture_region_size = Vector2i(32, 32)
+0:0/animation_columns = 20
+0:0/animation_frame_0/duration = 0.3
+0:0/animation_frame_1/duration = 0.3
+0:0/animation_frame_2/duration = 0.3
+0:0/animation_frame_3/duration = 0.3
+0:0/animation_frame_4/duration = 0.3
+0:0/animation_frame_5/duration = 0.3
+0:0/animation_frame_6/duration = 0.3
+0:0/animation_frame_7/duration = 0.3
+0:0/animation_frame_8/duration = 0.3
+0:0/animation_frame_9/duration = 0.3
+0:0/animation_frame_10/duration = 0.3
+0:0/animation_frame_11/duration = 0.3
+0:0/animation_frame_12/duration = 0.3
+0:0/animation_frame_13/duration = 0.3
+0:0/animation_frame_14/duration = 0.3
+0:0/animation_frame_15/duration = 0.3
+0:0/animation_frame_16/duration = 0.3
+0:0/animation_frame_17/duration = 0.3
+0:0/animation_frame_18/duration = 0.3
+0:0/animation_frame_19/duration = 0.3
+0:0/0 = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 17
 sources/0 = SubResource("TileSetAtlasSource_wwpf4")
+sources/2 = SubResource("TileSetAtlasSource_b4n3o")
