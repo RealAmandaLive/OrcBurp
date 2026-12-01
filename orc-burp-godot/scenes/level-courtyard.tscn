@@ -20,9 +20,11 @@
 [ext_resource type="FontFile" uid="uid://psrbjtoc002x" path="res://assets/Fonts/gijsuy-gijsuy-400.ttf" id="21_u5ig3"]
 [ext_resource type="Script" uid="uid://cqomtja8dteff" path="res://scripts/spin_a_sprite.gd" id="22_ckx2b"]
 [ext_resource type="Script" uid="uid://c5d8byhbqnra1" path="res://scripts/debug_stats.gd" id="22_tgwh5"]
+[ext_resource type="Material" uid="uid://d18lqqk12074x" path="res://assets/Particles/butterfly-particle-material.tres" id="25_8nim7"]
 [ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="25_k5goy"]
 [ext_resource type="Texture2D" uid="uid://dyaokx03gsfau" path="res://assets/UI/map.png" id="26_8nim7"]
 [ext_resource type="Texture2D" uid="uid://d5ls5qk70nnq" path="res://assets/UI/scroll_roll.png" id="26_k5goy"]
+[ext_resource type="Texture2D" uid="uid://br3jnaghtm778" path="res://assets/Particles/butterfly.png" id="26_r4up0"]
 [ext_resource type="Theme" uid="uid://d4jsnr3f4xkx0" path="res://resources/in-game-signs-font-theme.tres" id="30_4pbj7"]
 
 [sub_resource type="Gradient" id="Gradient_r4up0"]
@@ -714,6 +716,11 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 shadow_size = 5
 
+[sub_resource type="Gradient" id="Gradient_odypb"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
 [node name="levelRoot" type="Node2D" unique_id=322404555]
 
 [node name="sky" type="Sprite2D" parent="." unique_id=113719468]
@@ -1043,3 +1050,21 @@ position = Vector2(-2, -2)
 rotation = 1.5707964
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("26_k5goy")
+
+[node name="butterflies" type="Node2D" parent="." unique_id=515683809]
+position = Vector2(567, 832)
+scale = Vector2(2, 2)
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="butterflies" unique_id=989900518]
+material = ExtResource("25_8nim7")
+amount = 3
+texture = ExtResource("26_r4up0")
+lifetime = 10.0
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 8.0
+color_ramp = SubResource("Gradient_odypb")
+anim_speed_min = 64.0
+anim_speed_max = 80.0
