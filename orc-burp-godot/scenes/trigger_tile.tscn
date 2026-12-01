@@ -133,7 +133,7 @@ theme_override_constants/separation = 24
 
 [node name="DescriptionLabel" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Page/MarginContainer/HBoxContainer" unique_id=654924372]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(1, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 text = "the description will go here, injected from the main node"
@@ -149,7 +149,7 @@ color = Color(0.9529412, 0.69803923, 0.49019608, 1)
 [node name="DetailImage" type="TextureRect" parent="CanvasLayer/MarginContainer/HBoxContainer/Scroll/Page/MarginContainer/HBoxContainer" unique_id=29387749]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 0)
-custom_maximum_size = Vector2(400, 400)
+custom_maximum_size = Vector2(640, 640)
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_mnvfn")
 stretch_mode = 5

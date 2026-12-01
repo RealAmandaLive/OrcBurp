@@ -12,7 +12,6 @@ func _ready() -> void:
 
 func replace_tiles_with_scenes() -> void:
 	var target_parent := get_parent()
-	var tile_size := tile_set.tile_size
 
 	for cell_coords: Vector2i in get_used_cells():
 		# this is like [5,10] as in what tile TYPE it is
