@@ -720,6 +720,9 @@ sources/1 = SubResource("TileSetAtlasSource_2237o")
 sources/2 = SubResource("TileSetAtlasSource_p8ymy")
 sources/3 = SubResource("TileSetAtlasSource_r4up0")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5d5ut"]
+size = Vector2(57, 48)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p8ymy"]
 size = Vector2(57, 48)
 
@@ -823,16 +826,37 @@ Vector2i(7, 6): ExtResource("6_4pbj7"),
 Vector2i(9, 6): ExtResource("14_0k5q3")
 })
 
+[node name="Warp to entrance" type="Area2D" parent="." unique_id=1585187251]
+position = Vector2(138, 952)
+collision_mask = 2
+script = ExtResource("17_ckx2b")
+target_level = "res://scenes/level1.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Warp to entrance" unique_id=1935490957]
+position = Vector2(21.5, -14)
+shape = SubResource("RectangleShape2D_5d5ut")
+
+[node name="Label" type="Label" parent="Warp to entrance" unique_id=1492488852]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To entrance...
+"
+horizontal_alignment = 1
+
 [node name="signtext" type="Label" parent="." unique_id=1444030833]
-offset_left = 189.0
-offset_top = 783.0
-offset_right = 317.0
-offset_bottom = 816.0
+offset_left = 188.0
+offset_top = 784.0
+offset_right = 316.0
+offset_bottom = 817.0
 theme = ExtResource("30_4pbj7")
 theme_type_variation = &"TooltipLabel"
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 19
-text = "← Hallway"
+text = "← Entrance"
 horizontal_alignment = 1
 
 [node name="signtext2" type="Label" parent="." unique_id=1970671111]

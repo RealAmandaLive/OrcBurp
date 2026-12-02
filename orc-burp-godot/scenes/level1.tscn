@@ -132,6 +132,27 @@ text = "To undercroft...
 "
 horizontal_alignment = 1
 
+[node name="exit3" type="Area2D" parent="." unique_id=1840397564]
+position = Vector2(143, 633)
+collision_mask = 2
+script = ExtResource("7_bbk5w")
+target_level = "res://scenes/level-courtyard.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit3" unique_id=841916011]
+position = Vector2(21.5, -14)
+shape = SubResource("RectangleShape2D_m7ahb")
+
+[node name="Label" type="Label" parent="exit3" unique_id=1653701084]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To courtyard...
+"
+horizontal_alignment = 1
+
 [node name="Ladder" type="Area2D" parent="." unique_id=1597068453]
 position = Vector2(1189, 451)
 collision_mask = 2
