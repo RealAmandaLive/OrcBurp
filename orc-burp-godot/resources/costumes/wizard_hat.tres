@@ -2,6 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bif87h15k681b" path="res://resources/CostumeData.gd" id="1_klc45"]
 [ext_resource type="Texture2D" uid="uid://bsg168p11mxpo" path="res://assets/Player/hats/wizard_hat.png" id="2_klc45"]
+[ext_resource type="Texture2D" uid="uid://cafcnajslc0ms" path="res://assets/Particles/explosiony.png" id="3_2xa7o"]
+
+[sub_resource type="Gradient" id="Gradient_klc45"]
+offsets = PackedFloat32Array(0, 0.17716895, 0.8520548, 1)
+colors = PackedColorArray(0.003921569, 0.4117647, 0.6666667, 1, 0.003921569, 0.59607846, 0.8627451, 1, 0.003921569, 0.59607846, 0.8627451, 1, 0.015686275, 0.8039216, 0.9764706, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lhala"]
+gradient = SubResource("Gradient_klc45")
 
 [resource]
 script = ExtResource("1_klc45")
@@ -9,4 +17,6 @@ id = "wizard_hat"
 name = "Wizard Hat"
 description = "Legends said pointy hats grant you increadible powers. "
 texture = ExtResource("2_klc45")
+toot_texture = ExtResource("3_2xa7o")
+toot_gradient = SubResource("GradientTexture1D_lhala")
 metadata/_custom_type_script = "uid://bif87h15k681b"

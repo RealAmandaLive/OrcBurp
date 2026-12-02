@@ -431,6 +431,12 @@ func toot() -> void:
 	current_speed_boost = speed_boost
 	velocity.x = TOOT_IMPULSE * last_walk_dir
 	tootSounds.play()
+	if Main.data.active_costume:
+		var costume: CostumeData = CostumeDb.get_costume(Main.data.active_costume)
+		if costume.toot_texture:
+			toot_particles.texture = costume.toot_texture
+		if costume.toot_gradient:
+			toot_particles.color_initial_ramp = costume.toot_gradient.gradient
 	toot_particles.emitting = true
 
 
