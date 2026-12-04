@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bmfhhfqrsmoqc"]
+
+[ext_resource type="Material" uid="uid://d18lqqk12074x" path="res://assets/Particles/butterfly-particle-material.tres" id="1_srdhl"]
+[ext_resource type="Texture2D" uid="uid://c7eb7cc86odpy" path="res://assets/Environment/flyingBookSheet.png" id="2_srdhl"]
+
+[sub_resource type="Gradient" id="Gradient_odypb"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[node name="flyingBooks" type="CPUParticles2D" unique_id=348762517]
+material = ExtResource("1_srdhl")
+scale = Vector2(2, 2)
+amount = 2
+texture = ExtResource("2_srdhl")
+lifetime = 20.0
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 16.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_odypb")
+anim_speed_min = 32.0
+anim_speed_max = 40.0
