@@ -1,6 +1,7 @@
 class_name Barrel extends Area2D
 
 @export var loot_config:LootTable
+@export var always_spawn_this:PackedScene
 
 @onready var _loot_spawner: LootSpawner = $LootSpawner
 
@@ -30,6 +31,12 @@ func _on_body_entered(body: Node2D) -> void:
 		
 		# make chest vanish but wait around while we play the sound
 		if $Sprite2D: $Sprite2D.hide()
+		
+		# spawn a (non loot) particle effect
+		if always_spawn_this: 
+			var fx = always_spawn_this.instantiate()
+			fx.global_position = global_position
+			get_parent().add_child(fx)
 	
 		# spawn stuff outside this event to prevent errors
 		_loot_spawner.spawn.call_deferred(position, get_parent())

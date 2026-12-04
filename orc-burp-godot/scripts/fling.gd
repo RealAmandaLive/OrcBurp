@@ -5,6 +5,8 @@ extends RigidBody2D
 
 @export var fling_strength: float = 600.0
 @export var spin_strength: float = 1200.0
+@export var seconds_until_deleted = 9999.0
+
 
 var prev_vel = Vector2(0,0)
 var minBounceForSound = 40
@@ -21,6 +23,10 @@ func _ready() -> void:
 	# TWIRL!!!!
 	var random_spin = randf_range(-spin_strength, spin_strength)
 	apply_torque_impulse(random_spin)
+	
+	# AUTO DESTROY!!!
+	await get_tree().create_timer(seconds_until_deleted).timeout
+	queue_free() # delete self
 
 func maybe_bounce() -> void:
 	var velDelta = linear_velocity.distance_to(prev_vel)

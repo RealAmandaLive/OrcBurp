@@ -1,7 +1,6 @@
 class_name LootSpawner extends Node
 
-@export
-var config:LootTable
+@export var config:LootTable
 
 func _ready() -> void:
 	assert(config)

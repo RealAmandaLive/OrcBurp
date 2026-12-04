@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://802iwj8g8ar4" path="res://resources/loot_table_entry.gd" id="1_rxego"]
 [ext_resource type="Script" uid="uid://d0ploqmc555cy" path="res://resources/loot_table.gd" id="2_51a3w"]
-[ext_resource type="PackedScene" uid="uid://ccu50fhrnc0j8" path="res://assets/Particles/exploding_barrel.tscn" id="2_jno30"]
+[ext_resource type="PackedScene" uid="uid://c85ri8voce3r8" path="res://scenes/apple.tscn" id="2_jno30"]
 
 [sub_resource type="Resource" id="Resource_jtwxk"]
 script = ExtResource("1_rxego")

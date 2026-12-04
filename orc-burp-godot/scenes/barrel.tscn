@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bw4pu8m0ta25t" path="res://scripts/barrel.gd" id="1_mhtw8"]
 [ext_resource type="Resource" uid="uid://38i73u0pnhed" path="res://resources/loot/exploding_barrel_loot.tres" id="2_mhtw8"]
+[ext_resource type="PackedScene" uid="uid://ccu50fhrnc0j8" path="res://assets/Particles/exploding_barrel.tscn" id="3_gdyii"]
 [ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="3_mhtw8"]
 [ext_resource type="Script" uid="uid://d3hc5udy7uob5" path="res://scripts/loot_spawner.gd" id="4_mhtw8"]
 
@@ -14,6 +15,7 @@ size = Vector2(128, 52)
 [node name="Barrel" type="Area2D" unique_id=1432174647]
 script = ExtResource("1_mhtw8")
 loot_config = ExtResource("2_mhtw8")
+always_spawn_this = ExtResource("3_gdyii")
 metadata/_custom_type_script = "uid://bw4pu8m0ta25t"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1415193596]
@@ -37,5 +39,6 @@ shape = SubResource("RectangleShape2D_kdu0b")
 
 [node name="LootSpawner" type="Node" parent="." unique_id=521192191]
 script = ExtResource("4_mhtw8")
+config = ExtResource("2_mhtw8")
 
 [connection signal="body_entered" from="OpenTriggerArea" to="." method="_on_body_entered"]
