@@ -1,9 +1,26 @@
 [gd_scene format=3 uid="uid://phl2ejbd72da"]
 
 [ext_resource type="Script" uid="uid://dym5oqaoig4vm" path="res://scenes/rat.gd" id="1_acf8p"]
+[ext_resource type="Texture2D" uid="uid://bxn00bc5gwn7p" path="res://assets/Enemies/ratAttack.png" id="2_6s34g"]
 [ext_resource type="Texture2D" uid="uid://dfsrv1q14uewh" path="res://assets/Enemies/ratIdle.png" id="2_acf8p"]
 [ext_resource type="Texture2D" uid="uid://d0tc70fj3qlxn" path="res://assets/Enemies/ratRunning.png" id="3_3csnj"]
 [ext_resource type="Script" uid="uid://cemj7kevlg7h6" path="res://scenes/knockback_applier.gd" id="4_3csnj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kc3ue"]
+atlas = ExtResource("2_6s34g")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ucpu4"]
+atlas = ExtResource("2_6s34g")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myae6"]
+atlas = ExtResource("2_6s34g")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8fq5"]
+atlas = ExtResource("2_6s34g")
+region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6s34g"]
 atlas = ExtResource("2_acf8p")
@@ -39,6 +56,23 @@ region = Rect2(96, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_luolt"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kc3ue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ucpu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myae6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8fq5")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6s34g")
@@ -87,7 +121,7 @@ script = ExtResource("1_acf8p")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2117043791]
 sprite_frames = SubResource("SpriteFrames_luolt")
 animation = &"run"
-autoplay = "idle"
+autoplay = "run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849970943]
 position = Vector2(0, 1)
@@ -104,3 +138,4 @@ script = ExtResource("4_3csnj")
 body = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animation_finished"]

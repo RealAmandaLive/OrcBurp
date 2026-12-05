@@ -9,10 +9,13 @@ const SPEED = 100
 var direction = 1.0
 var tile_map_layer = TileMapLayer
 
+var _starting_animation:StringName
+
 func _ready() -> void:
 	tile_map_layer = _find_tile_map_layer()
 	#print_rich("found tile_map_layer %s" % tile_map_layer)
-	pass
+	# Currently run, though we could have the rat pause occasionally and switch to idle
+	_starting_animation = animated_sprite_2d.animation
 
 func _find_tile_map_layer() -> TileMapLayer:
 	var parent = self.get_parent()
@@ -43,6 +46,14 @@ func _reverse_direction() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		body.take_damage(DAMAGE)
+		animated_sprite_2d.play("attack")
 
 func apply_knockback(horizontal_force:float) -> void:
 	knockback_applier.start(horizontal_force)
+
+
+func _on_animation_finished() -> void:
+	# The idle and run animations loop and the finished signal not emitted there
+	# So using this to detect when one-shot animations finish, currently only attacking
+	print_debug("%s: Attack finished" % name)
+	animated_sprite_2d.animation = _starting_animation
