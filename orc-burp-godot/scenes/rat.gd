@@ -1,7 +1,10 @@
 extends Area2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
 @onready var ray_cast_right: RayCast2D = $RayCastRight
+@onready var ray_cast_attack: RayCast2D = $RayCastAttack
+
 @onready var knockback_applier: KnockbackApplier = $KnockbackApplier
 
 const DAMAGE: int = 1
@@ -32,6 +35,12 @@ func _process(delta: float) -> void:
 			(not knock_align and not ray_cast_left.is_colliding()):
 				knockback_applier.stop()
 		return
+	elif ray_cast_attack.is_colliding():
+		#print_debug("%s: Attack animation started" % name)
+		animated_sprite_2d.play("attack")
+	# Switch from idle back to run after knockback completes
+	elif animated_sprite_2d.animation == "idle":
+		animated_sprite_2d.play("run")
 		
 	position.x += direction * SPEED * delta
 	if direction > 0 and !ray_cast_right.is_colliding():
@@ -42,18 +51,21 @@ func _process(delta: float) -> void:
 func _reverse_direction() -> void:
 	direction *= -1
 	animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
+	# Flip the attack raycast so it faces the forward direction of the sprite
+	ray_cast_attack.rotate(PI)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		body.take_damage(DAMAGE)
-		animated_sprite_2d.play("attack")
 
 func apply_knockback(horizontal_force:float) -> void:
 	knockback_applier.start(horizontal_force)
+	animated_sprite_2d.play("idle")
 
 
 func _on_animation_finished() -> void:
 	# The idle and run animations loop and the finished signal not emitted there
 	# So using this to detect when one-shot animations finish, currently only attacking
-	print_debug("%s: Attack finished" % name)
-	animated_sprite_2d.animation = _starting_animation
+	if animated_sprite_2d.animation == "attack":
+		#print_debug("%s: Attack animation finished" % name)
+		animated_sprite_2d.play(_starting_animation)
