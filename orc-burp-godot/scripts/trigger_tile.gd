@@ -31,7 +31,7 @@ func _ready() -> void:
 	canvas_layer.hide()
 	#interaction_zone.body_entered.connect(_on_interaction_zone_body_entered)
 	#interaction_zone.body_exited.connect(_on_interaction_zone_body_exited)
-	pulse_timer.timeout.connect(_on_pulse_timer_timeout)
+	#pulse_timer.timeout.connect(_on_pulse_timer_timeout)
 	
 	if detail_texture:
 		detail_image.texture = detail_texture

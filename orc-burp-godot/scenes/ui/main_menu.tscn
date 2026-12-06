@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://bflnldu5dsg0m" path="res://scenes/ui/save_slot_button.gd" id="7_btxxm"]
 
 [node name="MainMenu" type="CanvasLayer" unique_id=456276001]
+process_mode = 2
 script = ExtResource("1_uhagc")
 
 [node name="Overlay" type="ColorRect" parent="." unique_id=1195561680]
@@ -104,8 +105,33 @@ layout_mode = 2
 text = "Dev Menu
 "
 
+[node name="PauseMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=771243224]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="Logo" type="TextureRect" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu" unique_id=1890356957]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 22)
+texture = ExtResource("1_fe2o3")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="ReturnToGame" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu" unique_id=495579351]
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Back to Game"
+
+[node name="BackToTitle" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu" unique_id=712367423]
+layout_mode = 2
+text = "Exit to Title"
+
 [node name="DevMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=1617307338]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 alignment = 2
@@ -146,6 +172,7 @@ text = "Back"
 
 [node name="SaveSlotMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=386755770]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme = ExtResource("2_m1kxf")
@@ -198,5 +225,7 @@ text = "Back"
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/LoadGameButton" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/DevMenuButton" to="." method="_on_dev_menu_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu/ReturnToGame" to="." method="_on_return_to_game_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu/BackToTitle" to="." method="_on_back_to_title_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu/HideDevMenu" to="." method="_on_hide_dev_menu_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu/BackButton" to="." method="_on_back_button_pressed"]

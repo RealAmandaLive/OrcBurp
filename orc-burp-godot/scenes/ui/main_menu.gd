@@ -1,3 +1,4 @@
+class_name MainMenu
 extends CanvasLayer
 
 @onready var primary_menu: VBoxContainer = %PrimaryMenu
@@ -5,6 +6,7 @@ extends CanvasLayer
 @onready var save_slot_menu: VBoxContainer = %SaveSlotMenu
 @onready var new_game_button: Button = %NewGameButton
 @onready var load_game_button: Button = %LoadGameButton
+@onready var pause_menu: VBoxContainer = %PauseMenu
 
 func _ready() -> void:
 	update_view_state()
@@ -14,12 +16,31 @@ func update_view_state() -> void:
 	primary_menu.show()
 	dev_menu.hide()
 	save_slot_menu.hide()
+	pause_menu.hide()
 	if Main.get_instance().has_saved_game():
 		load_game_button.show()
 		load_game_button.grab_focus()
 	else:
 		load_game_button.hide()
 		new_game_button.grab_focus()
+
+
+func is_on_pause_menu() -> bool:
+	return pause_menu.visible
+
+
+func show_pause_menu() -> void:
+	show()
+	dev_menu.hide()
+	primary_menu.hide()
+	save_slot_menu.hide()
+	pause_menu.show()
+	pause_menu.get_child(1).grab_focus()
+
+
+func hide_pause_menu() -> void:
+	hide()
+	pause_menu.hide()
 
 
 func _on_new_game_button_pressed() -> void:
@@ -66,3 +87,17 @@ func _on_dev_menu_button_pressed() -> void:
 	primary_menu.hide()
 	dev_menu.show()
 	dev_menu.get_child(1).grab_focus()
+
+
+func _on_return_to_game_pressed() -> void:
+	get_tree().paused = false
+	hide_pause_menu()
+
+
+func _on_back_to_title_pressed() -> void:
+	get_tree().paused = true
+	dev_menu.hide()
+	pause_menu.hide()
+	save_slot_menu.hide()
+	primary_menu.show()
+	primary_menu.get_child(2).grab_focus()

@@ -16,7 +16,7 @@ func replace_tiles_with_scenes() -> void:
 	for cell_coords: Vector2i in get_used_cells():
 		# this is like [5,10] as in what tile TYPE it is
 		var atlas_coords := get_cell_atlas_coords(cell_coords)
-		print(str(cell_coords.x)+","+str(cell_coords.y)+" contains tile "+str(atlas_coords.x)+","+str(atlas_coords.y))
+		#print(str(cell_coords.x)+","+str(cell_coords.y)+" contains tile "+str(atlas_coords.x)+","+str(atlas_coords.y))
 		if tile_to_scene.has(atlas_coords):
 			# print("this tile needs a replacement!")
 			var scene: PackedScene = tile_to_scene[atlas_coords]

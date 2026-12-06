@@ -16,12 +16,12 @@ func _input(event):
 	# for debugging inventory function only
 	# -----
 	
-	if event.is_action_pressed("ui_accept"):
-		if get_tree().paused:
-			for item in ItemDb.items:
-				Main.data.add_item_to_inventory(item.id, 1)
-			for costume in CostumeDb.costumes:
-				Main.data.add_costume_to_collection(costume.id)
+	#if event.is_action_pressed("ui_accept"):
+		#if get_tree().paused:
+			#for item in ItemDb.items:
+				#Main.data.add_item_to_inventory(item.id, 1)
+			#for costume in CostumeDb.costumes:
+				#Main.data.add_costume_to_collection(costume.id)
 
 	# ----
 	# end

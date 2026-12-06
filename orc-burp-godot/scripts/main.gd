@@ -36,7 +36,7 @@ func _ready() -> void:
 	#setup level
 	hud.force_screen_faded()
 	current_level_root = get_node("levelRoot")
-	current_level_root.process_mode = Node.PROCESS_MODE_DISABLED
+	get_tree().paused = true
 	## NOTE we are loading the level twice here--levelRoot is a scene in Main with the level
 	## then we run load level which discards it and loads it again.
 	#await load_level(first_level, true)
@@ -115,6 +115,7 @@ func start_new_game(slot: int) -> void:
 	for c in data.health_changed.get_connections():
 		new_data.health_changed.connect(c["callable"])
 	data = new_data
+	get_tree().paused = false
 	await load_level(first_level, true)
 	data.changed.emit()
 	data.health_changed.emit(data.playerHealth)
@@ -129,6 +130,7 @@ func load_level(level_path: String, first_load: bool = false, fade_color: Color 
 	p("changing level...")
 	is_changing_level = true
 	set_player_frozen(true) ## freeze current scene Gut
+	get_tree().paused = false
 	main_menu.hide()
 
 	#fadeout
