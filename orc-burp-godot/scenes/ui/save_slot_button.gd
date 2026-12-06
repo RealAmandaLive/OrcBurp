@@ -20,7 +20,11 @@ func update_label() -> void:
 	elif m.has_saved_game(slot):
 		show()
 		var data := m.get_save_data(slot)
-		text = "Slot %d - %s\n%s" % [slot, data.levelName, data.last_save_time]
+		text = "Slot %d - %s\n%s" % [
+			slot, 
+			data.get_level_display_name(), 
+			data.last_save_time
+		]
 	elif load_game_mode:
 		hide()
 	else:
@@ -31,8 +35,10 @@ func update_label() -> void:
 func _on_pressed() -> void:
 	var m = Main.get_instance()
 	if m.has_saved_game(slot):
-		if load_game_mode or confirm_mode:
+		if load_game_mode:
 			m.load_game(slot)
+		elif confirm_mode:
+			m.start_new_game(slot)
 		else:
 			confirm_mode = true
 			update_label()

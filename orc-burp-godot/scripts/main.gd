@@ -62,10 +62,23 @@ func has_saved_game(slot: int = 0) -> bool:
 func get_save_data(slot: int = 1) -> GameData:
 	return ResourceLoader.load(SAVE_FILE_PATH % slot)
 
-	
+
+# I can't believe godot doesn't have this built-in. I must be missing something
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+func get_formatted_datetime(dt_dict: Dictionary = {}) -> String:
+	# year, month, day, weekday, hour, minute, and second
+	var now = Time.get_datetime_dict_from_system() if dt_dict.is_empty() else dt_dict.duplicate()
+	now["month"] = MONTHS[now["month"] - 1]
+	now["apm"] = "pm" if now["hour"] > 12 else "am"
+	now["hour"] = wrapi(now["hour"], 1, 13)
+	now["minute"] = "%02d" % now["minute"]
+	now["second"] = "%02d" % now["second"]
+	return "{day} {month}, {year} {hour}:{minute}:{second}{apm}".format(now)
+
+
 func save_game(slot: int = 1) -> void:
 	p("Saving game %d" % slot)
-	data.last_save_time = Time.get_datetime_string_from_system(false, true)
+	data.last_save_time = get_formatted_datetime()
 	ResourceSaver.save(data, SAVE_FILE_PATH % slot)
 
 
@@ -78,7 +91,7 @@ func load_game(slot: int = 1) -> void:
 	for c in data.health_changed.get_connections():
 		new_data.health_changed.connect(c["callable"])
 	data = new_data
-	load_level(level_file, false)
+	await load_level(level_file, false)
 	data.changed.emit()
 	data.health_changed.emit(data.playerHealth)
 
@@ -95,9 +108,16 @@ func _input(event: InputEvent) -> void:
 #-------------
 
 func start_new_game(slot: int) -> void:
-	data = GameData.new()
-	data.save_slot = slot
+	var new_data = GameData.new()
+	new_data.save_slot = slot
+	for c in data.changed.get_connections():
+		new_data.changed.connect(c["callable"])
+	for c in data.health_changed.get_connections():
+		new_data.health_changed.connect(c["callable"])
+	data = new_data
 	await load_level(first_level, true)
+	data.changed.emit()
+	data.health_changed.emit(data.playerHealth)
 
 
 ## Loads a level and fires a signal when finished.

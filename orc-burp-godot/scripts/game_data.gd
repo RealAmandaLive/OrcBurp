@@ -169,3 +169,16 @@ func reset_player_health() -> void:
 
 func get_score() -> int:
 	return 42
+
+
+const LEVEL_NAMES = {
+	"level1": "Test Level 1",
+	"level2": "Test Level 2",
+	"level2_lights": "Test Level 2",
+	"level3": "Test Level 3",
+}
+func get_level_display_name() -> String:
+	return LEVEL_NAMES.get(
+		levelName,
+		levelName.replace("level_", "").replace("_lights", "").capitalize()
+	)

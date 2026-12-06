@@ -7,6 +7,10 @@ extends CanvasLayer
 @onready var load_game_button: Button = %LoadGameButton
 
 func _ready() -> void:
+	update_view_state()
+
+
+func update_view_state() -> void:
 	primary_menu.show()
 	dev_menu.hide()
 	save_slot_menu.hide()
