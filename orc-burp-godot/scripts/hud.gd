@@ -7,6 +7,7 @@ class_name HUD extends CanvasLayer
 @onready var active_trap_count: Label = %ActiveTrapCount
 @onready var key_icon: TextureRect = %KeyIcon
 @onready var key_count: Label = %KeyCount
+@onready var saved_notification: Label = %SavedNotification
 
 
 #------
@@ -16,7 +17,9 @@ var _fade_tween: Tween
 
 func _ready() -> void:
 	Main.data.changed.connect(_on_data_changed)
+	Main.data.saved.connect(_on_data_saved)
 	_on_data_changed()
+	saved_notification.hide()
 
 func _on_data_changed() -> void:
 	apple_label.text = "Apples Collected: %s" % Main.data.applesCollected
@@ -39,6 +42,20 @@ func _on_data_changed() -> void:
 		else:
 			key_icon.hide()
 			key_count.hide()
+
+
+var saved_not_tween: Tween
+func _on_data_saved() -> void:
+	if saved_not_tween and saved_not_tween.is_running():
+		saved_not_tween.stop()
+
+	saved_notification.modulate = Color.WHITE
+	saved_notification.show()
+
+	saved_not_tween = create_tween()
+	saved_not_tween.set_ease(Tween.EASE_IN)
+	saved_not_tween.set_trans(Tween.TRANS_EXPO)
+	saved_not_tween.tween_property(saved_notification, "modulate", Color.TRANSPARENT, 5.0)
 
 
 ## Used to set the screen to e.g. full-black.

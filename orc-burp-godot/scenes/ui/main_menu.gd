@@ -96,8 +96,15 @@ func _on_return_to_game_pressed() -> void:
 
 func _on_back_to_title_pressed() -> void:
 	get_tree().paused = true
+	Main.get_instance().current_level_root.hide()
 	dev_menu.hide()
 	pause_menu.hide()
 	save_slot_menu.hide()
 	primary_menu.show()
 	primary_menu.get_child(2).grab_focus()
+
+
+func _on_save_game_pressed() -> void:
+	Main.get_instance().save_game(Main.data.save_slot)
+	hide_pause_menu()
+	get_tree().paused = false

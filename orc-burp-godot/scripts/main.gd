@@ -80,20 +80,27 @@ func save_game(slot: int = 1) -> void:
 	p("Saving game %d" % slot)
 	data.last_save_time = get_formatted_datetime()
 	ResourceSaver.save(data, SAVE_FILE_PATH % slot)
+	data.saved.emit()
 
 
 func load_game(slot: int = 1) -> void:
 	var new_data: GameData = ResourceLoader.load(SAVE_FILE_PATH % slot)
 	# TODO: this isn't really safe if we start nesting levels, which someone will probably do eventually
 	var level_file: String = "res://scenes/%s.tscn" % [new_data.levelName]
-	for c in data.changed.get_connections():
-		new_data.changed.connect(c["callable"])
-	for c in data.health_changed.get_connections():
-		new_data.health_changed.connect(c["callable"])
+	_preserve_data_signals(new_data, data)
 	data = new_data
-	await load_level(level_file, false)
+	await load_level(level_file, true)
 	data.changed.emit()
 	data.health_changed.emit(data.playerHealth)
+
+
+func _preserve_data_signals(new_data: GameData, old_data: GameData) -> void:
+	for c in old_data.changed.get_connections():
+		new_data.changed.connect(c["callable"])
+	for c in old_data.health_changed.get_connections():
+		new_data.health_changed.connect(c["callable"])
+	for c in old_data.saved.get_connections():
+		new_data.saved.connect(c["callable"])
 
 
 func _input(event: InputEvent) -> void:
@@ -110,10 +117,7 @@ func _input(event: InputEvent) -> void:
 func start_new_game(slot: int) -> void:
 	var new_data = GameData.new()
 	new_data.save_slot = slot
-	for c in data.changed.get_connections():
-		new_data.changed.connect(c["callable"])
-	for c in data.health_changed.get_connections():
-		new_data.health_changed.connect(c["callable"])
+	_preserve_data_signals(new_data, data)
 	data = new_data
 	get_tree().paused = false
 	await load_level(first_level, true)
@@ -126,7 +130,7 @@ func load_level(level_path: String, first_load: bool = false, fade_color: Color 
 	if is_changing_level:
 		push_error("Load Level called while already changing levels.")
 		return
-	
+
 	p("changing level...")
 	is_changing_level = true
 	set_player_frozen(true) ## freeze current scene Gut
@@ -175,7 +179,8 @@ func load_level(level_path: String, first_load: bool = false, fade_color: Color 
 	
 	is_changing_level = false
 	set_player_frozen(false)
-	save_game(data.save_slot)
+	if not first_load:
+		save_game(data.save_slot)
 
 
 func _find_light_switch() -> LevelExit:

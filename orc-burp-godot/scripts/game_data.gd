@@ -3,6 +3,7 @@ extends Resource
 
 signal health_changed(new_health: int)
 signal costume_changed(new_costume: String)
+signal saved
 
 const STARTING_HEALTH = 10
 const MAX_HEALTH = 10

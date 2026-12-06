@@ -38,6 +38,21 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="SavedNotification" type="Label" parent="." unique_id=101890549]
+unique_name_in_owner = true
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -68.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Game saved."
+
 [node name="ApplesCollected" type="Panel" parent="." unique_id=1957061388]
 visible = false
 anchors_preset = 5

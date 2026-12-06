@@ -125,6 +125,11 @@ layout_mode = 2
 theme_type_variation = &"PrimaryButton"
 text = "Back to Game"
 
+[node name="SaveGame" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu" unique_id=785448473]
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Save Game"
+
 [node name="BackToTitle" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu" unique_id=712367423]
 layout_mode = 2
 text = "Exit to Title"
@@ -226,6 +231,7 @@ text = "Back"
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/DevMenuButton" to="." method="_on_dev_menu_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu/ReturnToGame" to="." method="_on_return_to_game_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu/SaveGame" to="." method="_on_save_game_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PauseMenu/BackToTitle" to="." method="_on_back_to_title_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu/HideDevMenu" to="." method="_on_hide_dev_menu_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu/BackButton" to="." method="_on_back_button_pressed"]
