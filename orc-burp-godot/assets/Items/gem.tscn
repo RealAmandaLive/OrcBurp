@@ -10,6 +10,7 @@ size = Vector2(15.556352, 15.556352)
 
 [node name="gem" type="Node2D" unique_id=510127483]
 script = ExtResource("1_fs67x")
+gold_amount = 3
 
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="." unique_id=681979350]
 stream = ExtResource("2_yqhvy")

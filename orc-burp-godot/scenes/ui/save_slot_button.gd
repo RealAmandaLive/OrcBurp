@@ -20,16 +20,17 @@ func update_label() -> void:
 	elif m.has_saved_game(slot):
 		show()
 		var data := m.get_save_data(slot)
-		text = "Slot %d - %s\n%s" % [
+		text = "%d: %s (%d)\n%s" % [
 			slot, 
-			data.get_level_display_name(), 
-			data.last_save_time
+			data.get_level_display_name(),
+			data.get_score(),
+			data.last_save_time,
 		]
 	elif load_game_mode:
 		hide()
 	else:
 		show()
-		text = "Slot %d\n---" % slot
+		text = "Slot %d\n(empty)" % slot
 
 
 func _on_pressed() -> void:

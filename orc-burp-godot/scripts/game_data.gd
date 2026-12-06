@@ -168,7 +168,7 @@ func reset_player_health() -> void:
 
 
 func get_score() -> int:
-	return 42
+	return goldCount
 
 
 const LEVEL_NAMES = {
