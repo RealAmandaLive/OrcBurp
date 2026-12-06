@@ -36,7 +36,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if always_spawn_this: 
 			var fx = always_spawn_this.instantiate()
 			fx.global_position = global_position
-			get_parent().add_child(fx)
+			get_parent().add_child.call_deferred(fx)
 	
 		# spawn stuff outside this event to prevent errors
 		_loot_spawner.spawn.call_deferred(position, get_parent())

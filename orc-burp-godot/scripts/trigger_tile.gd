@@ -29,8 +29,8 @@ func p(args): print_rich("[color=purple]TriggerTile : ", args)
 func _ready() -> void:
 	interaction_label.hide()
 	canvas_layer.hide()
-	interaction_zone.body_entered.connect(_on_interaction_zone_body_entered)
-	interaction_zone.body_exited.connect(_on_interaction_zone_body_exited)
+	#interaction_zone.body_entered.connect(_on_interaction_zone_body_entered)
+	#interaction_zone.body_exited.connect(_on_interaction_zone_body_exited)
 	pulse_timer.timeout.connect(_on_pulse_timer_timeout)
 	
 	if detail_texture:
