@@ -19,7 +19,7 @@ var current_level_root: Node = null
 var is_changing_level: bool = false
 
 @onready var hud: HUD = %HUD
-@onready var health_gui: HealthGUI = %healthGUI
+@onready var main_menu: CanvasLayer = $MainMenu
 
 func p(args): print_rich("[bgcolor=white][color=black]Main : ", args)
 
@@ -36,27 +36,41 @@ func _ready() -> void:
 	#setup level
 	hud.force_screen_faded()
 	current_level_root = get_node("levelRoot")
+	current_level_root.process_mode = Node.PROCESS_MODE_DISABLED
 	## NOTE we are loading the level twice here--levelRoot is a scene in Main with the level
 	## then we run load level which discards it and loads it again.
-	await load_level(first_level, true)
-
+	#await load_level(first_level, true)
+	main_menu.show()
 
 #--------------
 # Save/load game
 #--------------
 
-const SAVE_FILE_PATH = "user://saved_game.tres"
-
-func has_saved_game() -> bool:
-	return ResourceLoader.exists(SAVE_FILE_PATH)
-
-func save_game() -> void:
-	p("Saving game")
-	ResourceSaver.save(data, SAVE_FILE_PATH)
+const NUM_SLOTS = 3
+const SAVE_FILE_PATH = "user://saved_game_%d.tres"
 
 
-func load_game() -> void:
-	var new_data: GameData = ResourceLoader.load(SAVE_FILE_PATH)
+func has_saved_game(slot: int = 0) -> bool:
+	if slot == 0:
+		for i in range(NUM_SLOTS):
+			if has_saved_game(i + 1):
+				return true
+		return false
+	return ResourceLoader.exists(SAVE_FILE_PATH % slot)
+
+
+func get_save_data(slot: int = 1) -> GameData:
+	return ResourceLoader.load(SAVE_FILE_PATH % slot)
+
+	
+func save_game(slot: int = 1) -> void:
+	p("Saving game %d" % slot)
+	data.last_save_time = Time.get_datetime_string_from_system(false, true)
+	ResourceSaver.save(data, SAVE_FILE_PATH % slot)
+
+
+func load_game(slot: int = 1) -> void:
+	var new_data: GameData = ResourceLoader.load(SAVE_FILE_PATH % slot)
 	# TODO: this isn't really safe if we start nesting levels, which someone will probably do eventually
 	var level_file: String = "res://scenes/%s.tscn" % [new_data.levelName]
 	for c in data.changed.get_connections():
@@ -80,6 +94,12 @@ func _input(event: InputEvent) -> void:
 # LEVEL MANAGE
 #-------------
 
+func start_new_game(slot: int) -> void:
+	data = GameData.new()
+	data.save_slot = slot
+	await load_level(first_level, true)
+
+
 ## Loads a level and fires a signal when finished.
 func load_level(level_path: String, first_load: bool = false, fade_color: Color = Color.BLACK) -> void:
 	if is_changing_level:
@@ -89,7 +109,8 @@ func load_level(level_path: String, first_load: bool = false, fade_color: Color 
 	p("changing level...")
 	is_changing_level = true
 	set_player_frozen(true) ## freeze current scene Gut
-	
+	main_menu.hide()
+
 	#fadeout
 	if not first_load:
 		hud.set_fade_color(fade_color)
@@ -132,6 +153,8 @@ func load_level(level_path: String, first_load: bool = false, fade_color: Color 
 	
 	is_changing_level = false
 	set_player_frozen(false)
+	save_game(data.save_slot)
+
 
 func _find_light_switch() -> LevelExit:
 	for node in current_level_root.get_children():

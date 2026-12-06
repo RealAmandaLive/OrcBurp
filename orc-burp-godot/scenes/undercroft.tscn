@@ -19,7 +19,7 @@
 [ext_resource type="Script" uid="uid://ck34npalynw2v" path="res://scripts/hud.gd" id="11_2237o"]
 [ext_resource type="PackedScene" uid="uid://cwxjo1h6jo177" path="res://scenes/controls_hud.tscn" id="11_ly76e"]
 [ext_resource type="PackedScene" uid="uid://phl2ejbd72da" path="res://scenes/rat.tscn" id="11_u2s5j"]
-[ext_resource type="PackedScene" uid="uid://dg20u65m3dgde" path="res://scenes/healthGUI.tscn" id="12_sbk6k"]
+[ext_resource type="PackedScene" uid="uid://dg20u65m3dgde" path="res://scenes/ui/healthGUI.tscn" id="12_sbk6k"]
 [ext_resource type="FontFile" uid="uid://psrbjtoc002x" path="res://assets/Fonts/gijsuy-gijsuy-400.ttf" id="14_5k86l"]
 [ext_resource type="Script" uid="uid://c5d8byhbqnra1" path="res://scripts/debug_stats.gd" id="15_5d5r4"]
 [ext_resource type="PackedScene" uid="uid://dmlv6462nbnby" path="res://scenes/gate/gate.tscn" id="19_pt2i3"]

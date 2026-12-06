@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://c1j4h6o2goh6d"]
+
+[ext_resource type="Script" uid="uid://ck34npalynw2v" path="res://scripts/hud.gd" id="1_gss2c"]
+[ext_resource type="FontFile" uid="uid://psrbjtoc002x" path="res://assets/Fonts/gijsuy-gijsuy-400.ttf" id="2_h022r"]
+[ext_resource type="Script" uid="uid://c5d8byhbqnra1" path="res://scripts/debug_stats.gd" id="3_4jqwt"]
+[ext_resource type="PackedScene" uid="uid://dg20u65m3dgde" path="res://scenes/ui/healthGUI.tscn" id="4_kicr4"]
+[ext_resource type="Texture2D" uid="uid://d1htmqtf5x71j" path="res://assets/Items/blanketTrap.png" id="5_mj13f"]
+[ext_resource type="Theme" uid="uid://4aac2eghy08u" path="res://resources/ui_theme.tres" id="6_0h1do"]
+[ext_resource type="Texture2D" uid="uid://cb5wu7xj2ln44" path="res://assets/Items/key.png" id="7_4d46k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhrd0"]
+bg_color = Color(0.80784315, 0.16862746, 0.14117648, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_choun"]
+atlas = ExtResource("5_mj13f")
+region = Rect2(0, 0, 32, 32)
+
+[node name="HUD" type="CanvasLayer" unique_id=1239800070]
+script = ExtResource("1_gss2c")
+
+[node name="fade" type="ColorRect" parent="." unique_id=1924403251]
+modulate = Color(1, 1, 1, 0)
+light_mask = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ApplesCollected" type="Panel" parent="." unique_id=1957061388]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 100.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dhrd0")
+
+[node name="appleLabel" type="Label" parent="ApplesCollected" unique_id=1520512953]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.0
+offset_top = -12.0
+offset_right = 123.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_h022r")
+theme_override_font_sizes/font_size = 24
+text = "Apples Collected: 0"
+
+[node name="DebugStats" type="Label" parent="." unique_id=895911618]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -468.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-16, -16)
+text = "Debug: 0 burps, 0 toots, 0 jumps, 0 doubles, 0 traps, 0 deaths"
+horizontal_alignment = 2
+script = ExtResource("3_4jqwt")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=619007989]
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 32
+
+[node name="healthGUI" parent="HBoxContainer" unique_id=1412406564 instance=ExtResource("4_kicr4")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ActiveTrapIcon" type="TextureRect" parent="HBoxContainer" unique_id=240414538]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+offset_transform_scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_choun")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="ActiveTrapCount" type="Label" parent="HBoxContainer" unique_id=1681393348]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("6_0h1do")
+text = "x 0"
+
+[node name="KeyIcon" type="TextureRect" parent="HBoxContainer" unique_id=621105023]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+offset_transform_scale = Vector2(2, 2)
+texture = ExtResource("7_4d46k")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="KeyCount" type="Label" parent="HBoxContainer" unique_id=1255787447]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("6_0h1do")
+text = "x 0"
+
+[node name="ScoreLabel" type="Label" parent="HBoxContainer" unique_id=2013496228]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("6_0h1do")
+text = "Score: 0"
+horizontal_alignment = 2

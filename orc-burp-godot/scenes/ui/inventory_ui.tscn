@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://txmaua63f8vq" path="res://assets/Fonts/Jersey10-Regular.ttf" id="2_1dxi5"]
 [ext_resource type="Script" uid="uid://b6huxuja4fd8t" path="res://scripts/inventory_ui/inventory_scroll.gd" id="2_wu2pq"]
 [ext_resource type="Texture2D" uid="uid://dlpgdfhvinqep" path="res://assets/UI/scroll_paper.png" id="3_dqfnd"]
-[ext_resource type="PackedScene" uid="uid://dtdmcvmpvyhq1" path="res://scenes/inventory_ui/item_slot.tscn" id="4_t5bre"]
+[ext_resource type="PackedScene" uid="uid://dtdmcvmpvyhq1" path="res://scenes/ui/item_slot.tscn" id="4_t5bre"]
 [ext_resource type="FontFile" uid="uid://cw5y4r8r2q73b" path="res://assets/Fonts/VT323-Regular.ttf" id="6_cwdri"]
 [ext_resource type="Texture2D" uid="uid://bxc0yqer2jh5o" path="res://assets/UI/button_primary_lg.png" id="7_rg5pf"]
 [ext_resource type="Texture2D" uid="uid://c53ra2xyq2gj2" path="res://assets/UI/button_secondary_lg.png" id="8_rmxcj"]

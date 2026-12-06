@@ -6,4 +6,9 @@
 default_font = ExtResource("1_cviax")
 default_font_size = 48
 Label/constants/outline_size = 8
+MarginContainer/constants/margin_bottom = 30
+MarginContainer/constants/margin_left = 40
+MarginContainer/constants/margin_right = 40
+MarginContainer/constants/margin_top = 30
 TooltipLabel/font_sizes/font_size = 24
+VBoxContainer/constants/separation = 10

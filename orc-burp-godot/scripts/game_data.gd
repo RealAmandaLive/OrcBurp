@@ -26,6 +26,8 @@ var applesCollected: int = 0
 @export var unlockedDoors: Dictionary[String, bool] = {}
 
 @export var levelName: String
+@export var save_slot: int = 1
+@export var last_save_time: String
 
 ## fun stats and counters we can optionally just ignore
 ## todo: persist in game state / use for high scores?

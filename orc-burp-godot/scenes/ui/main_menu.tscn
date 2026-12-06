@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://cx1frvvpyu87w"]
+
+[ext_resource type="Texture2D" uid="uid://cwblmm1mbp4n3" path="res://assets/UI/smallLogoAlt.png" id="1_fe2o3"]
+[ext_resource type="Script" uid="uid://s1waiijygcfs" path="res://scenes/ui/main_menu.gd" id="1_uhagc"]
+[ext_resource type="Texture2D" uid="uid://d5ls5qk70nnq" path="res://assets/UI/scroll_roll.png" id="2_1g8jr"]
+[ext_resource type="Theme" uid="uid://4aac2eghy08u" path="res://resources/ui_theme.tres" id="2_m1kxf"]
+[ext_resource type="Texture2D" uid="uid://dlpgdfhvinqep" path="res://assets/UI/scroll_paper.png" id="4_m1kxf"]
+[ext_resource type="Script" uid="uid://cjadsamnn6b2t" path="res://scenes/ui/load_level_button.gd" id="5_x2yvf"]
+[ext_resource type="Script" uid="uid://bflnldu5dsg0m" path="res://scenes/ui/save_slot_button.gd" id="7_btxxm"]
+
+[node name="MainMenu" type="CanvasLayer" unique_id=456276001]
+script = ExtResource("1_uhagc")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=1195561680]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6156863)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=687094365]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_m1kxf")
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 70
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 70
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1405037397]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=758385052]
+z_index = 1
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(90, 0)
+texture = ExtResource("2_1g8jr")
+expand_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=457681946]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_position = Vector2(-50, 0)
+texture = ExtResource("4_m1kxf")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer/TextureRect3" unique_id=308047019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 90
+theme_override_constants/margin_top = 90
+theme_override_constants/margin_right = 90
+theme_override_constants/margin_bottom = 90
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer" unique_id=1658525519]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PrimaryMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=337539447]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(450, -1)
+layout_mode = 2
+alignment = 1
+
+[node name="Logo" type="TextureRect" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=775345615]
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+texture = ExtResource("1_fe2o3")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="PlayButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=1765367285]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+
+[node name="CreditsButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=2006226256]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+
+[node name="DevMenuButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=1037387546]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dev Menu
+"
+
+[node name="DevMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=1617307338]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=2096738316]
+layout_mode = 2
+text = "TEMP: Dev Menu"
+
+[node name="Level1" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1726537000]
+layout_mode = 2
+text = "Test Level 1"
+script = ExtResource("5_x2yvf")
+target_level = "res://scenes/level1.tscn"
+
+[node name="Undercroft" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1848076916]
+layout_mode = 2
+text = "Undercroft"
+script = ExtResource("5_x2yvf")
+target_level = "res://scenes/undercroft.tscn"
+
+[node name="Rookery" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=2013075938]
+layout_mode = 2
+text = "Rookery"
+script = ExtResource("5_x2yvf")
+target_level = "res://scenes/level_rookery.tscn"
+
+[node name="Courtyard" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=985168733]
+layout_mode = 2
+text = "Courtyard"
+script = ExtResource("5_x2yvf")
+target_level = "res://scenes/level-courtyard.tscn"
+
+[node name="HideDevMenu" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1117069448]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HIDE"
+
+[node name="SaveSlotMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=386755770]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_m1kxf")
+alignment = 1
+
+[node name="Slot 1" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu" unique_id=1929923012]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_m1kxf")
+text = "Slot 1 - Rookery
+Dec 5, 2026 4:06pm
+"
+script = ExtResource("7_btxxm")
+
+[node name="Slot 2" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu" unique_id=1955681509]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_m1kxf")
+text = "Slot 2
+---
+"
+script = ExtResource("7_btxxm")
+slot = 2
+metadata/_custom_type_script = "uid://bflnldu5dsg0m"
+
+[node name="Slot 3" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu" unique_id=1369633613]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_m1kxf")
+text = "Slot 3
+---
+"
+script = ExtResource("7_btxxm")
+slot = 3
+metadata/_custom_type_script = "uid://bflnldu5dsg0m"
+
+[node name="BackButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu" unique_id=1912460127]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_m1kxf")
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/PlayButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/DevMenuButton" to="." method="_on_dev_menu_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu/HideDevMenu" to="." method="_on_hide_dev_menu_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu/BackButton" to="." method="_on_back_button_pressed"]
