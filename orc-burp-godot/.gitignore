@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+export.cfg
+*.ossl
+*.pck
+*.zip
+*.tmp
+.godotlauncher

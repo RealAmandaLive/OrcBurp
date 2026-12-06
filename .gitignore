@@ -1,1 +1,6 @@
 orc-burp-godot/.godotlauncher
+/export/*
+!/export/.gitkeep
+.DS_Store
+.vscode
+.idea/

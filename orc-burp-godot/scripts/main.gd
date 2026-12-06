@@ -145,7 +145,7 @@ func load_level(level_path: String, first_load: bool = false, fade_color: Color 
 	await get_tree().process_frame ## Wait for the objects to be freed
 	
 	#changes level
-	assert(FileAccess.file_exists(level_path), "Not a valid file path to load.")
+	#assert(FileAccess.file_exists(level_path), "Not a valid file path to load.")
 	current_level_path = level_path
 	Main.data.levelName = level_path.get_file().get_basename()
 	current_level_root = load(level_path).instantiate()
