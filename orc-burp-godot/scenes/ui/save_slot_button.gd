@@ -2,22 +2,44 @@ class_name SaveSlotButton
 extends Button
 
 @export var slot: int = 1
+@export var load_game_mode := false
+
+var confirm_mode := false
 
 func _ready() -> void:
-	_update_label()
+	update_label()
 	pressed.connect(_on_pressed)
+	focus_exited.connect(_on_unfocus)
 
 
-func _update_label() -> void:
-	if Main.get_instance().has_saved_game(slot):
-		var data := Main.get_instance().get_save_data(slot)
+func update_label() -> void:
+	var m = Main.get_instance()
+	if confirm_mode:
+		show()
+		text = "Replace slot %d\nAre you sure?" % slot
+	elif m.has_saved_game(slot):
+		show()
+		var data := m.get_save_data(slot)
 		text = "Slot %d - %s\n%s" % [slot, data.levelName, data.last_save_time]
+	elif load_game_mode:
+		hide()
 	else:
+		show()
 		text = "Slot %d\n---" % slot
 
 
 func _on_pressed() -> void:
-	if Main.get_instance().has_saved_game(slot):
-		Main.get_instance().load_game(slot)
+	var m = Main.get_instance()
+	if m.has_saved_game(slot):
+		if load_game_mode or confirm_mode:
+			m.load_game(slot)
+		else:
+			confirm_mode = true
+			update_label()
 	else:
-		Main.get_instance().start_new_game(slot)
+		m.start_new_game(slot)
+
+
+func _on_unfocus() -> void:
+	confirm_mode = false
+	update_label()

@@ -68,24 +68,33 @@ alignment = 1
 [node name="PrimaryMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=337539447]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
-custom_maximum_size = Vector2(450, -1)
 layout_mode = 2
 alignment = 1
 
 [node name="Logo" type="TextureRect" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=775345615]
 custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 22)
 texture = ExtResource("1_fe2o3")
 expand_mode = 1
 stretch_mode = 3
 
-[node name="PlayButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=1765367285]
+[node name="NewGameButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=1765367285]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Play"
+theme_type_variation = &"PrimaryButton"
+text = "New Game"
+
+[node name="LoadGameButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=2011294724]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PrimaryButton"
+text = "Load Game"
 
 [node name="CreditsButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=2006226256]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "Credits"
 
@@ -97,6 +106,7 @@ text = "Dev Menu
 
 [node name="DevMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=1617307338]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 alignment = 2
 
@@ -131,10 +141,12 @@ target_level = "res://scenes/level-courtyard.tscn"
 [node name="HideDevMenu" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1117069448]
 unique_name_in_owner = true
 layout_mode = 2
-text = "HIDE"
+theme_type_variation = &"PrimaryButton"
+text = "Back"
 
 [node name="SaveSlotMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=386755770]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 theme = ExtResource("2_m1kxf")
 alignment = 1
@@ -143,18 +155,22 @@ alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_m1kxf")
+theme_type_variation = &"PrimaryButton"
 text = "Slot 1 - Rookery
 Dec 5, 2026 4:06pm
 "
+alignment = 0
 script = ExtResource("7_btxxm")
 
 [node name="Slot 2" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/SaveSlotMenu" unique_id=1955681509]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_m1kxf")
+theme_type_variation = &"PrimaryButton"
 text = "Slot 2
 ---
 "
+alignment = 0
 script = ExtResource("7_btxxm")
 slot = 2
 metadata/_custom_type_script = "uid://bflnldu5dsg0m"
@@ -163,9 +179,11 @@ metadata/_custom_type_script = "uid://bflnldu5dsg0m"
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_m1kxf")
+theme_type_variation = &"PrimaryButton"
 text = "Slot 3
 ---
 "
+alignment = 0
 script = ExtResource("7_btxxm")
 slot = 3
 metadata/_custom_type_script = "uid://bflnldu5dsg0m"
@@ -176,7 +194,8 @@ layout_mode = 2
 theme = ExtResource("2_m1kxf")
 text = "Back"
 
-[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/PlayButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/LoadGameButton" to="." method="_on_load_game_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu/DevMenuButton" to="." method="_on_dev_menu_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu/HideDevMenu" to="." method="_on_hide_dev_menu_pressed"]

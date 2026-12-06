@@ -1,14 +1,92 @@
 [gd_resource type="Theme" format=3 uid="uid://4aac2eghy08u"]
 
 [ext_resource type="FontFile" uid="uid://txmaua63f8vq" path="res://assets/Fonts/Jersey10-Regular.ttf" id="1_cviax"]
+[ext_resource type="Texture2D" uid="uid://c53ra2xyq2gj2" path="res://assets/UI/button_secondary_lg.png" id="1_yl303"]
+[ext_resource type="Texture2D" uid="uid://bxc0yqer2jh5o" path="res://assets/UI/button_primary_lg.png" id="2_qosx5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yl303"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+texture = ExtResource("1_yl303")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.65882355, 0.43137255, 0.23921569, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qosx5"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+texture = ExtResource("1_yl303")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1, 1, 1, 0.5137255)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btxxm"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+texture = ExtResource("1_yl303")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ufndy"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+texture = ExtResource("2_qosx5")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(0.22352941, 0.4, 0.5137255, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybqih"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+texture = ExtResource("2_qosx5")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1, 1, 1, 0.5176471)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m7jai"]
+content_margin_left = 16.0
+content_margin_right = 16.0
+texture = ExtResource("2_qosx5")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
 
 [resource]
 default_font = ExtResource("1_cviax")
 default_font_size = 48
+Button/colors/font_color = Color(0.6509804, 0.4117647, 0.21176471, 1)
+Button/colors/font_hover_color = Color(0.6392157, 0.3882353, 0.18431373, 1)
+Button/styles/focus = SubResource("StyleBoxTexture_yl303")
+Button/styles/hover = SubResource("StyleBoxTexture_qosx5")
+Button/styles/hover_pressed = SubResource("StyleBoxTexture_yl303")
+Button/styles/normal = SubResource("StyleBoxTexture_btxxm")
+Button/styles/pressed = SubResource("StyleBoxTexture_yl303")
 Label/constants/outline_size = 8
 MarginContainer/constants/margin_bottom = 30
 MarginContainer/constants/margin_left = 40
 MarginContainer/constants/margin_right = 40
 MarginContainer/constants/margin_top = 30
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.16862746, 0.35686275, 0.47843137, 1)
+PrimaryButton/colors/font_focus_color = Color(1, 1, 1, 1)
+PrimaryButton/colors/font_hover_color = Color(0.16862746, 0.35686275, 0.47843137, 1)
+PrimaryButton/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+PrimaryButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+PrimaryButton/styles/focus = SubResource("StyleBoxTexture_ufndy")
+PrimaryButton/styles/hover = SubResource("StyleBoxTexture_ybqih")
+PrimaryButton/styles/hover_pressed = SubResource("StyleBoxTexture_ufndy")
+PrimaryButton/styles/normal = SubResource("StyleBoxTexture_m7jai")
+PrimaryButton/styles/pressed = SubResource("StyleBoxTexture_ufndy")
 TooltipLabel/font_sizes/font_size = 24
 VBoxContainer/constants/separation = 10
