@@ -19,7 +19,8 @@ func _ready() -> void:
 	Main.data.changed.connect(_on_data_changed)
 	Main.data.saved.connect(_on_data_saved)
 	_on_data_changed()
-	saved_notification.hide()
+	if saved_notification:
+		saved_notification.hide()
 
 func _on_data_changed() -> void:
 	apple_label.text = "Apples Collected: %s" % Main.data.applesCollected
@@ -46,6 +47,8 @@ func _on_data_changed() -> void:
 
 var saved_not_tween: Tween
 func _on_data_saved() -> void:
+	if not saved_notification:
+		return
 	if saved_not_tween and saved_not_tween.is_running():
 		saved_not_tween.stop()
 

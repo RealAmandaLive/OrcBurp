@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CostumeData" format=3 uid="uid://b07fspjw0be1n"]
+
+[ext_resource type="Script" uid="uid://bif87h15k681b" path="res://resources/CostumeData.gd" id="1_d2kbf"]
+[ext_resource type="Texture2D" uid="uid://cm36j6646fq24" path="res://assets/Player/hats/bycocket-combined.png" id="2_qyd3x"]
+
+[sub_resource type="Gradient" id="Gradient_ng6fx"]
+colors = PackedColorArray(0, 0.34509805, 0.14901961, 1, 2.1658838e-07, 0.19321752, 0.07157203, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0lqmq"]
+gradient = SubResource("Gradient_ng6fx")
+
+[resource]
+script = ExtResource("1_d2kbf")
+id = "bycocket_hat"
+name = "Bycocket"
+description = "The Robin Hood special"
+texture = ExtResource("2_qyd3x")
+toot_gradient = SubResource("GradientTexture1D_0lqmq")
+metadata/_custom_type_script = "uid://bif87h15k681b"

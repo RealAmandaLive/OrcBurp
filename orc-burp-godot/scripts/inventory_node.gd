@@ -8,9 +8,11 @@ func _input(event):
 		if get_tree().paused:
 			get_tree().paused = false
 			inventory_ui.hide()
+			inventory_ui.process_mode = Node.PROCESS_MODE_DISABLED
 		else:
 			get_tree().paused = true
 			inventory_ui.show()
+			inventory_ui.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	
 	# -----
 	# for debugging inventory function only

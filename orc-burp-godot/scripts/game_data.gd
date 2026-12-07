@@ -3,6 +3,7 @@ extends Resource
 
 signal health_changed(new_health: int)
 signal costume_changed(new_costume: String)
+@warning_ignore("unused_signal")
 signal saved
 
 const STARTING_HEALTH = 10
@@ -44,17 +45,15 @@ var applesCollected: int = 0
 @export var trapCount: int = 0
 @export var killCount: int = 0
 
-@export var active_costume: String = "":
+@export var active_costume: String:
 	set(v):
-		if v == "" or costumes_collection.has(v):
-			active_costume = v
-			costume_changed.emit(v)
+		active_costume = v
+		costume_changed.emit(v)
 
-@export var active_trap: String = "":
+@export var active_trap: String:
 	set(v):
-		if v == "" or inventory_items.has(v):
-			active_trap = v
-			changed.emit()
+		active_trap = v
+		changed.emit()
 
 # Inventory items and costumes data - {item_name: qty}
 @export var inventory_items: Dictionary[String, int] = {}

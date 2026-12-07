@@ -7,3 +7,5 @@ export.cfg
 *.zip
 *.tmp
 .godotlauncher
+.DS_Store
+Thumbs.db

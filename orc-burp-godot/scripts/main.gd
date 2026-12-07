@@ -92,6 +92,7 @@ func load_game(slot: int = 1) -> void:
 	await load_level(level_file, true)
 	data.changed.emit()
 	data.health_changed.emit(data.playerHealth)
+	data.costume_changed.emit(data.active_costume)
 
 
 func _preserve_data_signals(new_data: GameData, old_data: GameData) -> void:
@@ -99,6 +100,8 @@ func _preserve_data_signals(new_data: GameData, old_data: GameData) -> void:
 		new_data.changed.connect(c["callable"])
 	for c in old_data.health_changed.get_connections():
 		new_data.health_changed.connect(c["callable"])
+	for c in old_data.costume_changed.get_connections():
+		new_data.costume_changed.connect(c["callable"])
 	for c in old_data.saved.get_connections():
 		new_data.saved.connect(c["callable"])
 
