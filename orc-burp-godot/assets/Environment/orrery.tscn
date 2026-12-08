@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://duge0vqe5tdjt"]
+
+[ext_resource type="Texture2D" uid="uid://dw1ci28sg6rri" path="res://assets/Environment/orrery-base.png" id="1_7oc83"]
+[ext_resource type="Script" uid="uid://cqomtja8dteff" path="res://scripts/spin_a_sprite.gd" id="2_dua1f"]
+
+[node name="orrery" type="Node2D" unique_id=1333641242]
+
+[node name="orrery-base" type="Sprite2D" parent="." unique_id=513923385]
+position = Vector2(0, -512)
+scale = Vector2(2, 2)
+texture = ExtResource("1_7oc83")
+script = ExtResource("2_dua1f")
