@@ -1,12 +1,121 @@
 [gd_scene format=3 uid="uid://duge0vqe5tdjt"]
 
-[ext_resource type="Texture2D" uid="uid://dw1ci28sg6rri" path="res://assets/Environment/orrery-base.png" id="1_7oc83"]
+[ext_resource type="Texture2D" uid="uid://djj3akxl8r4km" path="res://assets/Environment/orrery-ring-448px.png" id="1_kn4vk"]
 [ext_resource type="Script" uid="uid://cqomtja8dteff" path="res://scripts/spin_a_sprite.gd" id="2_dua1f"]
+[ext_resource type="Texture2D" uid="uid://cthscupjpkbqn" path="res://assets/Environment/orrery-big-planet.png" id="3_esk2f"]
+[ext_resource type="Texture2D" uid="uid://b4bnx0opg5m4w" path="res://assets/Environment/orrery-little-planet.png" id="4_y5peg"]
+[ext_resource type="Texture2D" uid="uid://co61m4rn0nujg" path="res://assets/Environment/orrery-sun-128.png" id="5_esk2f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kdu0b"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vpsdc"]
+radius = 60.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_esk2f"]
+radius = 92.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y5peg"]
+radius = 16.0
 
 [node name="orrery" type="Node2D" unique_id=1333641242]
 
-[node name="orrery-base" type="Sprite2D" parent="." unique_id=513923385]
+[node name="sun" type="Sprite2D" parent="." unique_id=1350834856]
 position = Vector2(0, -512)
 scale = Vector2(2, 2)
-texture = ExtResource("1_7oc83")
+texture = ExtResource("5_esk2f")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="sun" unique_id=1517168076]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sun/StaticBody2D" unique_id=1755592186]
+shape = SubResource("CircleShape2D_kdu0b")
+
+[node name="orrery-ring-inner" type="Sprite2D" parent="." unique_id=668003345]
+position = Vector2(0, -512)
+texture = ExtResource("1_kn4vk")
 script = ExtResource("2_dua1f")
+spin_speed = -5
+
+[node name="little planet" type="Sprite2D" parent="orrery-ring-inner" unique_id=413957288]
+position = Vector2(-220.5, 0)
+texture = ExtResource("4_y5peg")
+script = ExtResource("2_dua1f")
+spin_speed = 32
+
+[node name="StaticBody2D" type="StaticBody2D" parent="orrery-ring-inner/little planet" unique_id=845074373]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orrery-ring-inner/little planet/StaticBody2D" unique_id=1975135903]
+shape = SubResource("CircleShape2D_vpsdc")
+
+[node name="little planet2" type="Sprite2D" parent="orrery-ring-inner" unique_id=819879304]
+position = Vector2(0, 220)
+texture = ExtResource("4_y5peg")
+script = ExtResource("2_dua1f")
+spin_speed = -20
+
+[node name="StaticBody2D" type="StaticBody2D" parent="orrery-ring-inner/little planet2" unique_id=1034928476]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orrery-ring-inner/little planet2/StaticBody2D" unique_id=924020694]
+shape = SubResource("CircleShape2D_vpsdc")
+
+[node name="little planet3" type="Sprite2D" parent="orrery-ring-inner" unique_id=1978393707]
+position = Vector2(128, -185)
+texture = ExtResource("4_y5peg")
+script = ExtResource("2_dua1f")
+spin_speed = 66
+
+[node name="StaticBody2D" type="StaticBody2D" parent="orrery-ring-inner/little planet3" unique_id=2089575898]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orrery-ring-inner/little planet3/StaticBody2D" unique_id=259338802]
+shape = SubResource("CircleShape2D_vpsdc")
+
+[node name="orrery-ring-outer" type="Sprite2D" parent="." unique_id=513923385]
+position = Vector2(0, -512)
+scale = Vector2(2, 2)
+texture = ExtResource("1_kn4vk")
+script = ExtResource("2_dua1f")
+spin_speed = 5
+
+[node name="big planet" type="Sprite2D" parent="orrery-ring-outer" unique_id=89368436]
+position = Vector2(219.5, 0)
+texture = ExtResource("3_esk2f")
+script = ExtResource("2_dua1f")
+spin_speed = 30
+
+[node name="StaticBody2D" type="StaticBody2D" parent="orrery-ring-outer/big planet" unique_id=916585530]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orrery-ring-outer/big planet/StaticBody2D" unique_id=260508220]
+shape = SubResource("CircleShape2D_esk2f")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="orrery-ring-outer/big planet/StaticBody2D" unique_id=1313893254]
+position = Vector2(-64, -64)
+shape = SubResource("CircleShape2D_y5peg")
+
+[node name="little planet2" type="Sprite2D" parent="orrery-ring-outer/big planet" unique_id=1598553789]
+position = Vector2(-88.5, 0)
+texture = ExtResource("4_y5peg")
+script = ExtResource("2_dua1f")
+spin_speed = -45
+
+[node name="StaticBody2D" type="StaticBody2D" parent="orrery-ring-outer/big planet/little planet2" unique_id=726585276]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orrery-ring-outer/big planet/little planet2/StaticBody2D" unique_id=196310231]
+shape = SubResource("CircleShape2D_vpsdc")
+
+[node name="little planet" type="Sprite2D" parent="orrery-ring-outer" unique_id=150719484]
+position = Vector2(-220.5, 0)
+texture = ExtResource("4_y5peg")
+script = ExtResource("2_dua1f")
+spin_speed = -65
+
+[node name="StaticBody2D" type="StaticBody2D" parent="orrery-ring-outer/little planet" unique_id=1030437639]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="orrery-ring-outer/little planet/StaticBody2D" unique_id=431547730]
+shape = SubResource("CircleShape2D_vpsdc")
