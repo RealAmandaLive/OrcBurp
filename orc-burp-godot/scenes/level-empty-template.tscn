@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://d1veo8s8solvm"]
+
+[ext_resource type="Texture2D" uid="uid://4adjtsbyphnc" path="res://assets/Environment/darkBgBrick.png" id="1_g520c"]
+[ext_resource type="TileSet" uid="uid://cg54dud875mgi" path="res://resources/big_tile_set.tres" id="2_xdtq3"]
+[ext_resource type="Script" uid="uid://bdxl3fiobls6m" path="res://scripts/tile_map_inits.gd" id="3_s7di6"]
+[ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="4_qisyi"]
+[ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="5_8gmwr"]
+[ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="6_h2ttu"]
+[ext_resource type="Texture2D" uid="uid://dyaokx03gsfau" path="res://assets/UI/map.png" id="7_2t1rt"]
+[ext_resource type="Texture2D" uid="uid://d5ls5qk70nnq" path="res://assets/UI/scroll_roll.png" id="8_7myxd"]
+[ext_resource type="Texture2D" uid="uid://bco12qfkp54xm" path="res://assets/Particles/shiny-rays.png" id="9_7tuw7"]
+[ext_resource type="Script" uid="uid://cqomtja8dteff" path="res://scripts/spin_a_sprite.gd" id="10_p5qd0"]
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="11_8hcd5"]
+[ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="12_wunhk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5d5ut"]
+size = Vector2(128, 48)
+
+[node name="levelRoot" type="Node2D" unique_id=322404555]
+
+[node name="parallax bg" type="Parallax2D" parent="." unique_id=187293025]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(128, 128)
+repeat_times = 32
+
+[node name="bg" type="Sprite2D" parent="parallax bg" unique_id=42750707]
+scale = Vector2(2, 2)
+texture = ExtResource("1_g520c")
+centered = false
+
+[node name="TileMap_BACKGROUND" type="TileMapLayer" parent="." unique_id=797511631]
+scale = Vector2(2, 2)
+tile_set = ExtResource("2_xdtq3")
+rendering_quadrant_size = 32
+collision_enabled = false
+navigation_enabled = false
+
+[node name="TileMap_FUNCTIONAL" type="TileMapLayer" parent="." unique_id=686981279]
+scale = Vector2(2, 2)
+tile_set = ExtResource("2_xdtq3")
+rendering_quadrant_size = 32
+script = ExtResource("3_s7di6")
+tile_to_scene = Dictionary[Vector2i, PackedScene]({
+Vector2i(7, 6): ExtResource("4_qisyi"),
+Vector2i(9, 6): ExtResource("5_8gmwr")
+})
+
+[node name="TileMap_FOREGROUND" type="TileMapLayer" parent="." unique_id=1636455526]
+scale = Vector2(2, 2)
+tile_set = ExtResource("2_xdtq3")
+rendering_quadrant_size = 32
+
+[node name="map1" parent="." unique_id=905078554 instance=ExtResource("6_h2ttu")]
+position = Vector2(1216, 1024)
+detail_texture = ExtResource("7_2t1rt")
+scroll_title = "Look, a map!"
+
+[node name="Sprite2D" type="Sprite2D" parent="map1" unique_id=2058136932]
+z_index = 1
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="shiny-rays" type="Sprite2D" parent="map1" unique_id=607453685]
+modulate = Color(1, 1, 1, 0.2509804)
+position = Vector2(2, 2)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+texture = ExtResource("9_7tuw7")
+script = ExtResource("10_p5qd0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="map1" unique_id=161036879]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, 2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="Sprite2D4" type="Sprite2D" parent="map1" unique_id=1188840747]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-2, 2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="Sprite2D5" type="Sprite2D" parent="map1" unique_id=265696363]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, -2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="Sprite2D3" type="Sprite2D" parent="map1" unique_id=125239429]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-2, -2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="map2" parent="." unique_id=1332054739 instance=ExtResource("6_h2ttu")]
+position = Vector2(1408, 1024)
+detail_texture = ExtResource("7_2t1rt")
+scroll_title = "Look, a map!"
+
+[node name="Sprite2D" type="Sprite2D" parent="map2" unique_id=1084004939]
+z_index = 1
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="shiny-rays" type="Sprite2D" parent="map2" unique_id=1964617393]
+modulate = Color(1, 1, 1, 0.2509804)
+position = Vector2(2, 2)
+rotation = 1.5707964
+scale = Vector2(2, 2)
+texture = ExtResource("9_7tuw7")
+script = ExtResource("10_p5qd0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="map2" unique_id=973915167]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, 2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="Sprite2D4" type="Sprite2D" parent="map2" unique_id=522709895]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-2, 2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="Sprite2D5" type="Sprite2D" parent="map2" unique_id=1258070846]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(2, -2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="Sprite2D3" type="Sprite2D" parent="map2" unique_id=795647239]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-2, -2)
+rotation = 1.5707964
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_7myxd")
+
+[node name="warp1" type="Area2D" parent="." unique_id=1585187251]
+position = Vector2(768, 1024)
+collision_mask = 2
+script = ExtResource("11_8hcd5")
+target_level = "res://scenes/level1.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="warp1" unique_id=1935490957]
+position = Vector2(21.5, -14)
+shape = SubResource("RectangleShape2D_5d5ut")
+
+[node name="Label" type="Label" parent="warp1" unique_id=1492488852]
+offset_left = -31.0
+offset_top = -130.0
+offset_right = 83.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To bedroom...
+"
+horizontal_alignment = 1
+
+[node name="warp2" type="Area2D" parent="." unique_id=2076439024]
+position = Vector2(1600, 1024)
+collision_mask = 2
+script = ExtResource("11_8hcd5")
+target_level = "res://scenes/level1.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="warp2" unique_id=1552511988]
+position = Vector2(25, -14)
+shape = SubResource("RectangleShape2D_5d5ut")
+
+[node name="Label" type="Label" parent="warp2" unique_id=1853097112]
+offset_left = -31.0
+offset_top = -130.0
+offset_right = 83.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To ballroom...
+"
+horizontal_alignment = 1
+
+[node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("12_wunhk")]
+position = Vector2(1024, 1024)
