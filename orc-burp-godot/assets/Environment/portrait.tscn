@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c7hyifcleiho"]
+
+[ext_resource type="Texture2D" uid="uid://6la3bnt1mkvp" path="res://assets/Environment/32xPORTRAITframe.png" id="1_mj15x"]
+[ext_resource type="Texture2D" uid="uid://cuyynwp4cbxbv" path="res://assets/Player/Gut32xSpritesheet.png" id="2_htb71"]
+
+[sub_resource type="Gradient" id="Gradient_c8334"]
+colors = PackedColorArray(0, 0.6862745, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ingg5"]
+gradient = SubResource("Gradient_c8334")
+width = 32
+height = 48
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+metadata/_snap_enabled = true
+
+[node name="portrait" type="Node2D" unique_id=147819683]
+
+[node name="frame" type="Sprite2D" parent="." unique_id=1212279741]
+scale = Vector2(2, 2)
+texture = ExtResource("1_mj15x")
+
+[node name="bg" type="Sprite2D" parent="." unique_id=954469371]
+texture = SubResource("GradientTexture2D_ingg5")
+
+[node name="painting" type="Sprite2D" parent="." unique_id=1372815666]
+modulate = Color(1, 0.4392157, 0.73333335, 1)
+position = Vector2(0, 2)
+scale = Vector2(2, 2)
+texture = ExtResource("2_htb71")
+region_enabled = true
+region_rect = Rect2(8, 0, 16, 22)
