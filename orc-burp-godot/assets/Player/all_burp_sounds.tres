@@ -1,9 +1,13 @@
 [gd_resource type="AudioStreamRandomizer" format=3 uid="uid://ch3ndpipgbxim"]
 
-[ext_resource type="AudioStream" uid="uid://l7t82ao0x5mu" path="res://assets/Player/orc-sounds/burp-jump.wav" id="1_wdpo1"]
-[ext_resource type="AudioStream" uid="uid://d33f44nrmcgpq" path="res://assets/Player/orc-sounds/burp-wide.wav" id="2_xe6te"]
+[ext_resource type="AudioStream" uid="uid://c5j3rgkqx4qp7" path="res://assets/Audio/Gut/Burp1.wav" id="1_u8ie6"]
+[ext_resource type="AudioStream" uid="uid://ckrj1tkrhj75r" path="res://assets/Audio/Gut/Burp2.wav" id="2_mosou"]
+[ext_resource type="AudioStream" uid="uid://bhoo8orjy6v8d" path="res://assets/Audio/Gut/Burp3.wav" id="3_hdpxe"]
+[ext_resource type="AudioStream" uid="uid://cuue6eautu2xl" path="res://assets/Audio/Gut/Burp4.wav" id="4_ifqtg"]
 
 [resource]
-streams_count = 2
-stream_0/stream = ExtResource("1_wdpo1")
-stream_1/stream = ExtResource("2_xe6te")
+streams_count = 4
+stream_0/stream = ExtResource("1_u8ie6")
+stream_1/stream = ExtResource("2_mosou")
+stream_2/stream = ExtResource("3_hdpxe")
+stream_3/stream = ExtResource("4_ifqtg")
