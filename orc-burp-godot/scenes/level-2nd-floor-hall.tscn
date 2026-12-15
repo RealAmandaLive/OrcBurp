@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="4_dkq61"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="5_d0805"]
 [ext_resource type="PackedScene" uid="uid://dw0bd77g064wy" path="res://assets/Environment/window_light_shaft.tscn" id="6_sqxuk"]
+[ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="6_vxjqe"]
 [ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="7_mxlih"]
 [ext_resource type="Texture2D" uid="uid://dyaokx03gsfau" path="res://assets/UI/map.png" id="8_0atrh"]
 [ext_resource type="Texture2D" uid="uid://d5ls5qk70nnq" path="res://assets/UI/scroll_roll.png" id="9_5lfep"]
@@ -45,6 +46,7 @@ rendering_quadrant_size = 32
 script = ExtResource("3_xanal")
 tile_to_scene = Dictionary[Vector2i, PackedScene]({
 Vector2i(7, 6): ExtResource("4_dkq61"),
+Vector2i(8, 6): ExtResource("6_vxjqe"),
 Vector2i(9, 6): ExtResource("5_d0805")
 })
 

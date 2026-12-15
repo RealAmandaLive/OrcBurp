@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" uid="uid://cg54dud875mgi" path="res://resources/big_tile_set.tres" id="4_ngsjq"]
 [ext_resource type="Script" uid="uid://bdxl3fiobls6m" path="res://scripts/tile_map_inits.gd" id="5_oncgp"]
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="6_7mq80"]
+[ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="6_nw7di"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="7_t2mqj"]
 [ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="8_y0owg"]
 [ext_resource type="Theme" uid="uid://d4jsnr3f4xkx0" path="res://resources/in-game-signs-font-theme.tres" id="9_2figh"]
@@ -64,6 +65,7 @@ rendering_quadrant_size = 32
 script = ExtResource("5_oncgp")
 tile_to_scene = Dictionary[Vector2i, PackedScene]({
 Vector2i(7, 6): ExtResource("6_7mq80"),
+Vector2i(8, 6): ExtResource("6_nw7di"),
 Vector2i(9, 6): ExtResource("7_t2mqj")
 })
 

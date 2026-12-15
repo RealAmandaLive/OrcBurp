@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bdxl3fiobls6m" path="res://scripts/tile_map_inits.gd" id="4_ohgm4"]
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="5_r6gvv"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="6_c618m"]
+[ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="7_cmwre"]
 [ext_resource type="PackedScene" uid="uid://dt05y8puojmjs" path="res://scenes/vfx_fire-with-smoke.tscn" id="7_orvi2"]
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="8_vgote"]
 [ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="9_7m2il"]
@@ -52,6 +53,7 @@ tile_set = ExtResource("3_hjg0k")
 script = ExtResource("4_ohgm4")
 tile_to_scene = Dictionary[Vector2i, PackedScene]({
 Vector2i(7, 6): ExtResource("5_r6gvv"),
+Vector2i(8, 6): ExtResource("7_cmwre"),
 Vector2i(9, 6): ExtResource("6_c618m")
 })
 

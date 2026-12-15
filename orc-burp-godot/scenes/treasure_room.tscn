@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="6_0tocw"]
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="7_7ih38"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="7_ndp0d"]
+[ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="8_p5xdb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_kdu0b"]
 font = ExtResource("2_ndp0d")
@@ -43,6 +44,7 @@ tile_set = ExtResource("4_7ih38")
 script = ExtResource("5_cxiwj")
 tile_to_scene = Dictionary[Vector2i, PackedScene]({
 Vector2i(7, 6): ExtResource("7_7ih38"),
+Vector2i(8, 6): ExtResource("8_p5xdb"),
 Vector2i(9, 6): ExtResource("7_ndp0d")
 })
 
