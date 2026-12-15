@@ -10,7 +10,7 @@ signal puzzle_canceled
 signal puzzle_won
 
 @export var puzzle_scene: PackedScene
-@export var sprite_flash_color: Color = Color.WHITE
+@export var sprite_flash_color: Color = Color.WHITE * 1.5
 
 @onready var label: Label = $Label
 @onready var sprite_2d: Sprite2D = $Sprite2D
@@ -18,6 +18,7 @@ signal puzzle_won
 @onready var background_screen: ColorRect = %BackgroundScreen
 @onready var game_container: Control = %GameContainer
 @onready var collectable_key: CollectableItem = $CollectableKey
+@onready var before_key_sprite: Sprite2D = %BeforeKeySprite
 
 var puzzle_instance: GridLockPuzzle
 var player: Player
@@ -29,6 +30,8 @@ func p(args): print_rich("[color=purple]GridlockTriggerTile : ", args)
 func _ready() -> void:
 	label.hide()
 	collectable_key.enabled = false
+	if Main.data.has_solved_puzzle():
+		before_key_sprite.hide()
 
 
 func _on_interaction_zone_body_entered(body: Node2D) -> void:
@@ -46,7 +49,7 @@ func _on_interaction_zone_body_exited(body: Node2D) -> void:
 func _on_pulse_timer_timeout() -> void:
 	var t = create_tween()
 	sprite_2d.modulate = sprite_flash_color
-	t.tween_property(sprite_2d, "modulate", Color.WHITE, 0.8)
+	t.tween_property(sprite_2d, "modulate", Color.WHITE, 1.5)
 
 
 func _input(event: InputEvent) -> void:
@@ -62,6 +65,7 @@ func _on_puzzle_complete() -> void:
 	puzzle_won.emit.call_deferred()
 	Main.data.record_puzzle_solved()
 	collectable_key.enabled = true
+	before_key_sprite.hide()
 
 
 func show_puzzle() -> void:

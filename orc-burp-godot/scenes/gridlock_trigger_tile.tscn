@@ -2,11 +2,25 @@
 
 [ext_resource type="Script" uid="uid://cifkxjtf0boej" path="res://scripts/gridlock_trigger_tile.gd" id="1_rknjc"]
 [ext_resource type="PackedScene" uid="uid://dcj8sudacr0hx" path="res://scenes/gridlock_puzzle.tscn" id="2_wn0pv"]
+[ext_resource type="Texture2D" uid="uid://43n6ehtq4cqw" path="res://assets/Environment/32xSQUAREframe.png" id="3_b4a6m"]
 [ext_resource type="PackedScene" uid="uid://chagka2o2ctov" path="res://scenes/collectable_item.tscn" id="3_i6y82"]
+[ext_resource type="Texture2D" uid="uid://cb5wu7xj2ln44" path="res://assets/Items/key.png" id="4_b4a6m"]
 [ext_resource type="Resource" uid="uid://b5hv60akxici8" path="res://resources/items/key.tres" id="4_cjxjb"]
+[ext_resource type="Texture2D" uid="uid://bco12qfkp54xm" path="res://assets/Particles/shiny-rays.png" id="7_meld8"]
+[ext_resource type="Script" uid="uid://cqomtja8dteff" path="res://scripts/spin_a_sprite.gd" id="8_yu8sp"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_iynve"]
-size = Vector2(32, 32)
+[sub_resource type="Gradient" id="Gradient_cpjh3"]
+offsets = PackedFloat32Array(0.014450867, 1)
+colors = PackedColorArray(0.09019608, 0.05882353, 0.13725491, 1, 0.15848237, 0.14680809, 0.17861363, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_n00mx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b4a6m"]
+width = 32
+height = 32
+noise = SubResource("FastNoiseLite_n00mx")
+color_ramp = SubResource("Gradient_cpjh3")
+seamless = true
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iynve"]
 radius = 56.0
@@ -15,10 +29,28 @@ radius = 56.0
 process_mode = 3
 script = ExtResource("1_rknjc")
 puzzle_scene = ExtResource("2_wn0pv")
-sprite_flash_color = Color(18.892, 18.892, 18.892, 1)
+
+[node name="Background" type="TextureRect" parent="." unique_id=1862078150]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_b4a6m")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=469718621]
-texture = SubResource("PlaceholderTexture2D_iynve")
+texture = ExtResource("3_b4a6m")
+
+[node name="BeforeKeySprite" type="Sprite2D" parent="Sprite2D" unique_id=437439740]
+unique_name_in_owner = true
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_b4a6m")
 
 [node name="Label" type="Label" parent="." unique_id=1037337675]
 offset_left = -48.0
@@ -68,8 +100,14 @@ color = Color(0, 0, 0, 0.7137255)
 metadata/_edit_use_anchors_ = true
 
 [node name="CollectableKey" parent="." unique_id=830070358 instance=ExtResource("3_i6y82")]
+z_index = 1
 position = Vector2(-80, 0)
 item_data = ExtResource("4_cjxjb")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CollectableKey" unique_id=686153952]
+z_index = -1
+texture = ExtResource("7_meld8")
+script = ExtResource("8_yu8sp")
 
 [connection signal="body_entered" from="InteractionZone" to="." method="_on_interaction_zone_body_entered"]
 [connection signal="body_exited" from="InteractionZone" to="." method="_on_interaction_zone_body_exited"]
