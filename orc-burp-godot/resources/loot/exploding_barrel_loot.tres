@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://802iwj8g8ar4" path="res://resources/loot_table_entry.gd" id="1_rxego"]
 [ext_resource type="Script" uid="uid://d0ploqmc555cy" path="res://resources/loot_table.gd" id="2_51a3w"]
 [ext_resource type="PackedScene" uid="uid://d1acsu3atb1h6" path="res://assets/Items/apple-magnetic.tscn" id="2_jno30"]
+[ext_resource type="PackedScene" uid="uid://cysy6t782s2f2" path="res://assets/Items/beer-magnetic.tscn" id="3_6f4el"]
+[ext_resource type="PackedScene" uid="uid://dgq73jk0syuyb" path="res://assets/Items/bread-magnetic.tscn" id="4_5crc6"]
+[ext_resource type="PackedScene" uid="uid://1duhgeqqld3c" path="res://assets/Items/cheese-magnetic.tscn" id="5_1xyfg"]
+[ext_resource type="PackedScene" uid="uid://cfd4mse3nn72l" path="res://assets/Items/broccoli-magnetic.tscn" id="6_3kyp7"]
+[ext_resource type="PackedScene" uid="uid://blv0fw1lw2qn6" path="res://assets/Items/mushroom-magnetic.tscn" id="7_kidpm"]
+[ext_resource type="PackedScene" uid="uid://boi8rhyt3pcx8" path="res://assets/Items/drumstick-magnetic.tscn" id="8_g2ssw"]
 
 [sub_resource type="Resource" id="Resource_jtwxk"]
 script = ExtResource("1_rxego")
@@ -11,9 +17,35 @@ metadata/_custom_type_script = "uid://802iwj8g8ar4"
 
 [sub_resource type="Resource" id="Resource_yyepm"]
 script = ExtResource("1_rxego")
+item = ExtResource("3_6f4el")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
+[sub_resource type="Resource" id="Resource_a4nim"]
+script = ExtResource("1_rxego")
+item = ExtResource("4_5crc6")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
+[sub_resource type="Resource" id="Resource_ib7gw"]
+script = ExtResource("1_rxego")
+item = ExtResource("5_1xyfg")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
+[sub_resource type="Resource" id="Resource_g16vs"]
+script = ExtResource("1_rxego")
+item = ExtResource("6_3kyp7")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
+[sub_resource type="Resource" id="Resource_dju1o"]
+script = ExtResource("1_rxego")
+item = ExtResource("7_kidpm")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
+[sub_resource type="Resource" id="Resource_d03o4"]
+script = ExtResource("1_rxego")
+item = ExtResource("8_g2ssw")
 metadata/_custom_type_script = "uid://802iwj8g8ar4"
 
 [resource]
 script = ExtResource("2_51a3w")
-entries = Array[ExtResource("1_rxego")]([SubResource("Resource_jtwxk"), SubResource("Resource_yyepm")])
+entries = Array[ExtResource("1_rxego")]([SubResource("Resource_jtwxk"), SubResource("Resource_yyepm"), SubResource("Resource_a4nim"), SubResource("Resource_ib7gw"), SubResource("Resource_g16vs"), SubResource("Resource_dju1o"), SubResource("Resource_d03o4")])
 metadata/_custom_type_script = "uid://d0ploqmc555cy"
