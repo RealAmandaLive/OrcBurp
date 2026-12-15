@@ -5,6 +5,7 @@
 extends Node2D
 
 @export var gold_amount:int = 1
+@export var health_amount:int = 0
 @export var pickup_distance:float = 8.0
 @export var magnet_delay:float = 1.0
 @export var magnet_distance:float = 320.0
@@ -56,6 +57,7 @@ func _process(delta: float) -> void:
 			
 	if dist <= pickup_distance:
 		# print("mini loot picked up!")
-		thePlayer.collect_coin(gold_amount)
+		if gold_amount > 0: thePlayer.collect_coin(gold_amount)
+		if health_amount > 0: thePlayer.collect_apple(gold_amount)
 		myRB.queue_free() 
 		queue_free()

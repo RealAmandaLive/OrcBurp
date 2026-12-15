@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://d1acsu3atb1h6"]
+
+[ext_resource type="Script" uid="uid://br4vbdc0clldo" path="res://scripts/mini_loot_magnetic.gd" id="1_f026x"]
+[ext_resource type="AudioStream" uid="uid://ccc66mo4b5sgp" path="res://assets/Audio/SFX/food-bounce.wav" id="2_f026x"]
+[ext_resource type="Script" uid="uid://kqp3ngfs1nby" path="res://scripts/fling.gd" id="3_71vr7"]
+[ext_resource type="Texture2D" uid="uid://cxrl15owlvrpq" path="res://assets/Items/apple.png" id="4_f026x"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bvmma"]
+radius = 16.0
+
+[node name="apple" type="Node2D" unique_id=510127483]
+script = ExtResource("1_f026x")
+gold_amount = 0
+health_amount = 1
+
+[node name="bounceSound" type="AudioStreamPlayer2D" parent="." unique_id=102407578]
+stream = ExtResource("2_f026x")
+volume_db = -40.0
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=212879617]
+collision_layer = 0
+collision_mask = 16
+lock_rotation = true
+script = ExtResource("3_71vr7")
+fling_strength = 800.0
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=1635969298]
+position = Vector2(-1, -2)
+texture = ExtResource("4_f026x")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1103574871]
+rotation = 0.7853982
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("CircleShape2D_bvmma")

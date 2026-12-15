@@ -471,6 +471,7 @@ volume_db = -20.0
 [node name="EatAppleSound" type="AudioStreamPlayer2D" parent="." unique_id=658300300]
 position = Vector2(3, 1)
 stream = ExtResource("6_kwhhm")
+max_polyphony = 3
 
 [node name="JumpingSound" type="AudioStreamPlayer2D" parent="." unique_id=404341627]
 position = Vector2(3, 1)

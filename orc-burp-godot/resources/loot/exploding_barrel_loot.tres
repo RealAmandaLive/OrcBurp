@@ -2,14 +2,18 @@
 
 [ext_resource type="Script" uid="uid://802iwj8g8ar4" path="res://resources/loot_table_entry.gd" id="1_rxego"]
 [ext_resource type="Script" uid="uid://d0ploqmc555cy" path="res://resources/loot_table.gd" id="2_51a3w"]
-[ext_resource type="PackedScene" uid="uid://c85ri8voce3r8" path="res://scenes/apple.tscn" id="2_jno30"]
+[ext_resource type="PackedScene" uid="uid://d1acsu3atb1h6" path="res://assets/Items/apple-magnetic.tscn" id="2_jno30"]
 
 [sub_resource type="Resource" id="Resource_jtwxk"]
 script = ExtResource("1_rxego")
 item = ExtResource("2_jno30")
 metadata/_custom_type_script = "uid://802iwj8g8ar4"
 
+[sub_resource type="Resource" id="Resource_yyepm"]
+script = ExtResource("1_rxego")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
 [resource]
 script = ExtResource("2_51a3w")
-entries = Array[ExtResource("1_rxego")]([SubResource("Resource_jtwxk")])
+entries = Array[ExtResource("1_rxego")]([SubResource("Resource_jtwxk"), SubResource("Resource_yyepm")])
 metadata/_custom_type_script = "uid://d0ploqmc555cy"
