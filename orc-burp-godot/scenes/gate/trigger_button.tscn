@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://qkh7ccrm8si7"]
 
 [ext_resource type="Script" uid="uid://nt65kagef0cy" path="res://scenes/gate/button.gd" id="1_t30rn"]
-[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="2_ur557"]
+[ext_resource type="Texture2D" uid="uid://di5neoxvq11j8" path="res://assets/Items/buttonFLOOR.png" id="2_t30rn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l7t1d"]
-size = Vector2(36, 20)
+size = Vector2(50, 30)
 
 [node name="TriggerButton" type="Area2D" unique_id=414267978]
 collision_layer = 0
@@ -14,10 +14,10 @@ script = ExtResource("1_t30rn")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=35848250]
 position = Vector2(0, -8)
 scale = Vector2(2, 2)
-texture = ExtResource("2_ur557")
+texture = ExtResource("2_t30rn")
 region_enabled = true
-region_rect = Rect2(392, 174, 18, 8)
+region_rect = Rect2(0.051841736, 17, 31.948158, 14.906227)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=361319497]
-position = Vector2(0, -10)
+position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_l7t1d")
