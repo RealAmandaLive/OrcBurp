@@ -48,4 +48,5 @@ metadata/_custom_type_script = "uid://802iwj8g8ar4"
 [resource]
 script = ExtResource("2_51a3w")
 entries = Array[ExtResource("1_rxego")]([SubResource("Resource_jtwxk"), SubResource("Resource_yyepm"), SubResource("Resource_a4nim"), SubResource("Resource_ib7gw"), SubResource("Resource_g16vs"), SubResource("Resource_dju1o"), SubResource("Resource_d03o4")])
+max_count = 3
 metadata/_custom_type_script = "uid://d0ploqmc555cy"

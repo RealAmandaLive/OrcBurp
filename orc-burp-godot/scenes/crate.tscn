@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dat2smipjak0"]
+
+[ext_resource type="Script" uid="uid://bw4pu8m0ta25t" path="res://scripts/barrel.gd" id="1_1kl6c"]
+[ext_resource type="Resource" uid="uid://38i73u0pnhed" path="res://resources/loot/exploding_barrel_loot.tres" id="2_pji31"]
+[ext_resource type="PackedScene" uid="uid://ccu50fhrnc0j8" path="res://assets/Particles/exploding_barrel.tscn" id="3_dfg3k"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="4_juhn0"]
+[ext_resource type="Script" uid="uid://d3hc5udy7uob5" path="res://scripts/loot_spawner.gd" id="5_ipbef"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kdu0b"]
+size = Vector2(128, 52)
+
+[node name="Crate" type="Area2D" unique_id=1432174647]
+script = ExtResource("1_1kl6c")
+loot_config = ExtResource("2_pji31")
+always_spawn_this = ExtResource("3_dfg3k")
+metadata/_custom_type_script = "uid://bw4pu8m0ta25t"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1415193596]
+scale = Vector2(2, 2)
+texture = ExtResource("4_juhn0")
+region_enabled = true
+region_rect = Rect2(256, 192, 32, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1568273092]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="OpenTriggerArea" type="Area2D" parent="." unique_id=229271711]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OpenTriggerArea" unique_id=2105382295]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_kdu0b")
+
+[node name="openSound" type="AudioStreamPlayer2D" parent="." unique_id=1843778431]
+
+[node name="LootSpawner" type="Node" parent="." unique_id=521192191]
+script = ExtResource("5_ipbef")
+config = ExtResource("2_pji31")
+
+[connection signal="body_entered" from="OpenTriggerArea" to="." method="_on_body_entered"]
