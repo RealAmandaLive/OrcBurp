@@ -108,3 +108,54 @@ func _on_save_game_pressed() -> void:
 	Main.get_instance().save_game(Main.data.save_slot)
 	hide_pause_menu()
 	get_tree().paused = false
+
+# these functions let players use gamepad directions+A
+# or spacebar and arrow keys to navigate menus
+func _on_new_game_button_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_new_game_button_pressed()
+func _on_load_game_button_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_load_game_button_pressed()
+func _on_credits_button_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_credits_button_pressed()
+func _on_dev_menu_button_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_dev_menu_button_pressed()
+func _on_return_to_game_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_return_to_game_pressed()
+func _on_save_game_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_save_game_pressed()
+func _on_back_to_title_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_back_to_title_pressed()
+func _on_slot_1_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		print("FIXME: click slot using spacebar/gamepad")
+func _on_slot_2_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		print("FIXME: click slot using spacebar/gamepad")
+func _on_slot_3_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		print("FIXME: click slot using spacebar/gamepad")
+func _on_back_button_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_back_button_pressed()
+func _on_level_1_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		print("FIXME: click level using spacebar/gamepad")
+func _on_undercroft_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		print("FIXME: click level using spacebar/gamepad")
+func _on_rookery_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		print("FIXME: click level using spacebar/gamepad")
+func _on_courtyard_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		print("FIXME: click level using spacebar/gamepad")
+func _on_hide_dev_menu_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("jump"):
+		_on_dev_menu_button_pressed()
