@@ -9,6 +9,13 @@ enum PieceDir {
 const PIECE_SPEED = 10.0
 const MAX_SPEED = 2000.0
 const STOP_SPEED = 5000.0
+const COLLISION_LOUDEST_V2 = 200.0
+const COLLISION_VOLUME_EASE = 0.5
+const COLLISION_VOLUME_ATTENUATION = 1.0
+const COLLISION_MAX_PARTICLES = 25.0
+const DRAG_VOLUME_EASE = 0.5
+const DRAG_VOLUME_ATTENUATION = 0.8
+
 
 @export var has_key := false
 @export var movement := PieceDir.HORIZONTAL
@@ -17,6 +24,7 @@ const STOP_SPEED = 5000.0
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var collision_particles: CPUParticles2D = %CollisionParticles
 @onready var collision_sound: AudioStreamPlayer2D = %CollisionSound
+@onready var drag_sound: AudioStreamPlayer2D = %DragSound
 
 var grabbed := false
 var last_collision := Vector2.INF
@@ -36,16 +44,21 @@ func _input(event: InputEvent) -> void:
 		var r := collision_shape.shape.get_rect()
 		if event.is_pressed():
 			grabbed = r.has_point(to_local(event.position))
+			drag_sound.play()
+			drag_sound.volume_linear = 0.0
 		else:
 			grabbed = false
 
+var last_move_at: int
 func _physics_process(delta: float) -> void:
 	if puzzle and not puzzle.active:
 		return
 	if velocity.length() > 0:
+		last_move_at = Time.get_ticks_msec()
 		if move_and_slide():
 			var col := get_slide_collision(0)
 			var colrect: Rect2 = collision_shape.shape.get_rect()
+			var intensity := ease(clampf(get_real_velocity().length() / COLLISION_LOUDEST_V2, 0.0, 1.0), COLLISION_VOLUME_EASE)
 			if collision_particles and not col.get_position().is_equal_approx(last_collision):
 				collision_particles.global_position = col.get_position()
 				collision_sound.global_position = col.get_position()
@@ -55,11 +68,15 @@ func _physics_process(delta: float) -> void:
 				else:
 					collision_particles.emission_rect_extents = Vector2(colrect.size.x / 2.0, 1.0)
 					collision_particles.global_position.x = global_position.x
+				collision_particles.amount = roundi(intensity * COLLISION_MAX_PARTICLES) + 1
 				collision_particles.restart()
+				collision_sound.volume_linear = intensity * COLLISION_VOLUME_ATTENUATION
 				collision_sound.play()
 				last_collision = col.get_position()
 		else:
 			last_collision = Vector2.INF
+			drag_sound.volume_linear = ease(velocity.length_squared() / MAX_SPEED, DRAG_VOLUME_EASE) * DRAG_VOLUME_ATTENUATION
+
 	if grabbed:
 		velocity = (get_global_mouse_position() - global_position) * PIECE_SPEED
 		if movement == PieceDir.HORIZONTAL:
@@ -68,5 +85,7 @@ func _physics_process(delta: float) -> void:
 			velocity.x = 0
 		if velocity.length() > MAX_SPEED:
 			velocity = velocity.normalized() * MAX_SPEED
+			
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, delta * STOP_SPEED)
+		drag_sound.volume_linear = move_toward(drag_sound.volume_linear, 0.0, delta)

@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="8_vgote"]
 [ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="9_7m2il"]
 [ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="11_s2tk1"]
-[ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock_trigger_tile.tscn" id="12_ena1y"]
+[ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock/gridlock_trigger_tile.tscn" id="12_ena1y"]
 [ext_resource type="Texture2D" uid="uid://xi8xkgnrls46" path="res://assets/Player/gut_butt1-Sheet.png" id="14_1b8xo"]
 [ext_resource type="Texture2D" uid="uid://dx0l3igha4652" path="res://assets/UI/project-icon.png" id="14_lhala"]
 [ext_resource type="PackedScene" uid="uid://c85ri8voce3r8" path="res://scenes/apple.tscn" id="16_sc5f4"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://16k0qopps38g" path="res://scripts/gridlock_piece.gd" id="1_tpe60"]
 [ext_resource type="Texture2D" uid="uid://dxtjvxnenlb8w" path="res://assets/Gridlock/GridlockBrickUntextured160x80.png" id="2_inykl"]
-[ext_resource type="Script" uid="uid://ceo5vks2o1cub" path="res://scenes/gridlock_editor_updater.gd" id="3_ylxrh"]
+[ext_resource type="Script" uid="uid://ceo5vks2o1cub" path="res://scenes/gridlock/gridlock_editor_updater.gd" id="3_ylxrh"]
 
 [sub_resource type="Gradient" id="Gradient_2q6gc"]
 offsets = PackedFloat32Array(0.58381504, 0.67919075)

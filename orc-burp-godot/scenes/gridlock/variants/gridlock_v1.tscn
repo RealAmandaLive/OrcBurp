@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://dmhq1d0qyhx2h"]
+
+[ext_resource type="PackedScene" uid="uid://dcj8sudacr0hx" path="res://scenes/gridlock/gridlock_puzzle.tscn" id="1_kbnwn"]
+[ext_resource type="Script" uid="uid://16k0qopps38g" path="res://scripts/gridlock_piece.gd" id="2_p7wng"]
+[ext_resource type="Texture2D" uid="uid://bpwlnphqwqns2" path="res://assets/Gridlock/GridlockKeybox160x80.png" id="3_212sv"]
+[ext_resource type="PackedScene" uid="uid://l864t6lop0gt" path="res://scenes/gridlock/gridlock_puzzle_piece.tscn" id="4_aw6nv"]
+[ext_resource type="Texture2D" uid="uid://d0sbeqpj3ek8v" path="res://assets/Gridlock/GridlockBrickCrackOverlayA160x80.png" id="5_tyhg4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bs52d"]
+size = Vector2(80, 160)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_gtg63"]
+friction = 0.0
+rough = true
+bounce = 0.72
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuate"]
+size = Vector2(500, 380)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6d7vu"]
+size = Vector2(380, 500)
+
+[node name="GridLockPuzzle" unique_id=608569186 instance=ExtResource("1_kbnwn")]
+
+[node name="MainPiece" type="CharacterBody2D" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="0" unique_id=1322669810 groups=["gridlock_pieces"]]
+position = Vector2(120, 360)
+collision_layer = 32768
+collision_mask = 32768
+input_pickable = true
+motion_mode = 1
+slide_on_ceiling = false
+wall_min_slide_angle = 1.5707964
+platform_on_leave = 2
+platform_floor_layers = 4294901760
+safe_margin = 2.0
+script = ExtResource("2_p7wng")
+has_key = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Pieces/MainPiece" index="0" unique_id=1205295782]
+texture = ExtResource("3_212sv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece" index="1" unique_id=654393158]
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_bs52d")
+
+[node name="Left Side" type="StaticBody2D" parent="Pieces/MainPiece" index="2" unique_id=1714566777]
+position = Vector2(-80, -40)
+collision_layer = 16384
+collision_mask = 16384
+collision_priority = 10.0
+physics_material_override = SubResource("PhysicsMaterial_gtg63")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Left Side" index="0" unique_id=1356416840]
+position = Vector2(-240, 40)
+shape = SubResource("RectangleShape2D_cuate")
+debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
+
+[node name="Right Side" type="StaticBody2D" parent="Pieces/MainPiece" index="3" unique_id=2017035287]
+position = Vector2(70, -40)
+collision_layer = 16384
+collision_mask = 16384
+collision_priority = 10.0
+physics_material_override = SubResource("PhysicsMaterial_gtg63")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Right Side" index="0" unique_id=626394661]
+position = Vector2(250, 40)
+shape = SubResource("RectangleShape2D_cuate")
+debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
+
+[node name="Top Side" type="StaticBody2D" parent="Pieces/MainPiece" index="4" unique_id=748865839]
+position = Vector2(-80, -40)
+collision_layer = 16384
+collision_mask = 16384
+collision_priority = 10.0
+physics_material_override = SubResource("PhysicsMaterial_gtg63")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Top Side" index="0" unique_id=1879155624]
+position = Vector2(80, -240)
+shape = SubResource("RectangleShape2D_6d7vu")
+debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
+
+[node name="Bottom Side" type="StaticBody2D" parent="Pieces/MainPiece" index="5" unique_id=757829148]
+position = Vector2(-80, 30)
+collision_layer = 16384
+collision_mask = 16384
+collision_priority = 10.0
+physics_material_override = SubResource("PhysicsMaterial_gtg63")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Bottom Side" index="0" unique_id=1850095990]
+position = Vector2(80, 250)
+shape = SubResource("RectangleShape2D_6d7vu")
+debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Pieces/MainPiece/Bottom Side" index="1" unique_id=1282239265]
+polygon = PackedVector2Array(30, -2, 48, 2, 71, -3, 88, 2, 108, -4, 120, 2, 140, -4, 152, 2, 152, 10, 16, 10)
+
+[node name="Piece1" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="1" unique_id=809136505 instance=ExtResource("4_aw6nv")]
+position = Vector2(360, 360)
+wall_min_slide_angle = 1.5707964
+safe_margin = 2.0
+
+[node name="Piece2" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="2" unique_id=170493019 instance=ExtResource("4_aw6nv")]
+position = Vector2(260, 160)
+wall_min_slide_angle = 1.5707964
+safe_margin = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Pieces/Piece2" index="3" unique_id=1501129948]
+position = Vector2(-20, -80)
+texture = ExtResource("5_tyhg4")
+
+[node name="Piece3" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="3" unique_id=1684058331 instance=ExtResource("4_aw6nv")]
+position = Vector2(620, 162)
+wall_min_slide_angle = 1.5707964
+safe_margin = 2.0
+
+[node name="Piece4" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="4" unique_id=1701778297 instance=ExtResource("4_aw6nv")]
+position = Vector2(440, 180)
+wall_min_slide_angle = 1.5707964
+safe_margin = 2.0
+movement = 0
+size = Vector2(240, 80)
+
+[node name="Piece5" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="5" unique_id=2124950197 instance=ExtResource("4_aw6nv")]
+position = Vector2(280, 540)
+wall_min_slide_angle = 1.5707964
+safe_margin = 2.0
+movement = 0
+size = Vector2(240, 80)
+
+[node name="Piece6" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="6" unique_id=1721178806 instance=ExtResource("4_aw6nv")]
+position = Vector2(100, 540)
+wall_min_slide_angle = 1.5707964
+safe_margin = 2.0
+
+[node name="Piece7" parent="Pieces" parent_id_path=PackedInt32Array(1665171088) index="7" unique_id=313255575 instance=ExtResource("4_aw6nv")]
+position = Vector2(420, 640)
+wall_min_slide_angle = 1.5707964
+safe_margin = 2.0
+movement = 0
+size = Vector2(520, 80)

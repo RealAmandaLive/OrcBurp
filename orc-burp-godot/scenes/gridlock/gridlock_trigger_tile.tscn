@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dienwbqy3rey4"]
 
 [ext_resource type="Script" uid="uid://cifkxjtf0boej" path="res://scripts/gridlock_trigger_tile.gd" id="1_rknjc"]
-[ext_resource type="PackedScene" uid="uid://dcj8sudacr0hx" path="res://scenes/gridlock_puzzle.tscn" id="2_wn0pv"]
+[ext_resource type="PackedScene" uid="uid://dmhq1d0qyhx2h" path="res://scenes/gridlock/variants/gridlock_v1.tscn" id="2_qs6x3"]
 [ext_resource type="Texture2D" uid="uid://43n6ehtq4cqw" path="res://assets/Environment/32xSQUAREframe.png" id="3_b4a6m"]
 [ext_resource type="PackedScene" uid="uid://chagka2o2ctov" path="res://scenes/collectable_item.tscn" id="3_i6y82"]
 [ext_resource type="Texture2D" uid="uid://cb5wu7xj2ln44" path="res://assets/Items/key.png" id="4_b4a6m"]
@@ -28,7 +28,7 @@ radius = 56.0
 [node name="GridlockTriggerTile" type="Node2D" unique_id=905078554]
 process_mode = 3
 script = ExtResource("1_rknjc")
-puzzle_scene = ExtResource("2_wn0pv")
+puzzle_variants = Array[PackedScene]([ExtResource("2_qs6x3")])
 
 [node name="Background" type="TextureRect" parent="." unique_id=1862078150]
 anchors_preset = 8

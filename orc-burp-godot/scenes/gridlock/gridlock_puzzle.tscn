@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://dcj8sudacr0hx"]
 
-[ext_resource type="Script" uid="uid://16k0qopps38g" path="res://scripts/gridlock_piece.gd" id="1_50bm2"]
 [ext_resource type="Script" uid="uid://ct1dsosdmg4iv" path="res://scripts/gridlock_puzzle.gd" id="1_j8qjq"]
 [ext_resource type="AudioStream" uid="uid://bprg1j15j4n4k" path="res://assets/Player/orc-sounds/toot-tiny.wav" id="2_6osue"]
-[ext_resource type="PackedScene" uid="uid://l864t6lop0gt" path="res://scenes/gridlock_puzzle_piece.tscn" id="3_6ppqd"]
 [ext_resource type="AudioStream" uid="uid://b3d3wkyhfft3f" path="res://assets/Audio/SFX/splat.wav" id="3_ui5xj"]
 [ext_resource type="Texture2D" uid="uid://cb5wu7xj2ln44" path="res://assets/Items/key.png" id="4_h5rmh"]
 [ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="4_n00mx"]
 [ext_resource type="Texture2D" uid="uid://d0sbeqpj3ek8v" path="res://assets/Gridlock/GridlockBrickCrackOverlayA160x80.png" id="4_nff62"]
 [ext_resource type="Texture2D" uid="uid://43n6ehtq4cqw" path="res://assets/Environment/32xSQUAREframe.png" id="5_kuu1l"]
 [ext_resource type="Texture2D" uid="uid://crbnali4f3c05" path="res://assets/Gridlock/GridlockBrickCrackOverlayB160x80.png" id="5_n00mx"]
-[ext_resource type="Texture2D" uid="uid://bpwlnphqwqns2" path="res://assets/Gridlock/GridlockKeybox160x80.png" id="6_cpjh3"]
+[ext_resource type="Texture2D" uid="uid://bpyyhgt1vf7sj" path="res://assets/Particles/dust-cloud.png" id="6_pktgf"]
+[ext_resource type="AudioStream" uid="uid://ck417tnqls6mp" path="res://assets/Audio/SFX/brickNoise2.wav" id="10_nkvt5"]
+[ext_resource type="AudioStream" uid="uid://dkvb6asrfbob3" path="res://assets/Audio/SFX/Gem bounce.wav" id="10_rrix6"]
+[ext_resource type="AudioStream" uid="uid://b1f4cc5hp08jq" path="res://assets/Audio/SFX/brickNoise3.wav" id="11_cihd2"]
 [ext_resource type="Gradient" uid="uid://bnn775n7f60ie" path="res://resources/toot_rainboo.tres" id="11_rhgof"]
+[ext_resource type="AudioStream" uid="uid://da14gba3em3tm" path="res://assets/Audio/SFX/brickNoise4.wav" id="12_nkvt5"]
 
 [sub_resource type="Gradient" id="Gradient_kuu1l"]
 offsets = PackedFloat32Array(0.014450867, 1)
@@ -62,27 +64,19 @@ region = Rect2(0, 0, 4, 4)
 atlas = ExtResource("4_n00mx")
 region = Rect2(96, 104, 32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kcfs"]
-size = Vector2(64, 160)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6osue"]
-friction = 0.0
-rough = true
-bounce = 0.72
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5rmh"]
-size = Vector2(500, 380)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e8x2s"]
-size = Vector2(380, 500)
-
 [sub_resource type="Gradient" id="Gradient_iynve"]
 offsets = PackedFloat32Array(0.012345679, 0.6851852, 1)
 colors = PackedColorArray(1, 1, 1, 0.5137255, 1, 1, 1, 0.21913582, 1, 1, 1, 0)
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_myu4a"]
+random_pitch = 1.122462
+streams_count = 2
+stream_0/stream = ExtResource("10_nkvt5")
+stream_1/stream = ExtResource("11_cihd2")
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iynve"]
-radius = 8.0
-height = 18.0
+radius = 13.0
+height = 26.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_673tn"]
 radius = 3.0
@@ -93,7 +87,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Winning/Label The:position")
+tracks/0/path = NodePath("Winning/Label Top:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -105,7 +99,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Winning/Label Key:position")
+tracks/1/path = NodePath("Winning/Label Bottom:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -170,26 +164,26 @@ step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Winning/Label The:position")
+tracks/0/path = NodePath("Winning/Label Top:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.75),
 "transitions": PackedFloat32Array(7, 1),
 "update": 0,
-"values": [Vector2(-616, -8), Vector2(80, -8)]
+"values": [Vector2(-616, -8), Vector2(80, 42)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Winning/Label Key:position")
+tracks/1/path = NodePath("Winning/Label Bottom:position")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0.75, 1.5),
 "transitions": PackedFloat32Array(7, 1),
 "update": 0,
-"values": [Vector2(832, 384), Vector2(104, 408)]
+"values": [Vector2(832, 384), Vector2(15, 380)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -490,140 +484,11 @@ flip_v = true
 
 [node name="Pieces" type="Node2D" parent="." unique_id=1665171088]
 
-[node name="MainPiece" type="CharacterBody2D" parent="Pieces" unique_id=1121982186 groups=["gridlock_pieces"]]
-position = Vector2(120, 360)
-collision_layer = 32768
-collision_mask = 32768
-input_pickable = true
-motion_mode = 1
-slide_on_ceiling = false
-platform_on_leave = 2
-platform_floor_layers = 4294901760
-script = ExtResource("1_50bm2")
-has_key = true
-
-[node name="Sprite2D" type="Sprite2D" parent="Pieces/MainPiece" unique_id=205470434]
-texture = ExtResource("6_cpjh3")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece" unique_id=1999716319]
-rotation = 1.5707964
-shape = SubResource("RectangleShape2D_1kcfs")
-
-[node name="Left Side" type="StaticBody2D" parent="Pieces/MainPiece" unique_id=1630438038]
-visible = false
-position = Vector2(-80, -40)
-collision_layer = 16384
-collision_mask = 16384
-collision_priority = 10.0
-physics_material_override = SubResource("PhysicsMaterial_6osue")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Left Side" unique_id=953575969]
-visible = false
-position = Vector2(-240, 40)
-shape = SubResource("RectangleShape2D_h5rmh")
-debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
-
-[node name="ColorRect2" type="ColorRect" parent="Pieces/MainPiece/Left Side" unique_id=99152184]
-custom_minimum_size = Vector2(10, 80)
-offset_right = 10.0
-offset_bottom = 80.0
-color = Color(0.54509807, 0.83137256, 1, 1)
-
-[node name="Right Side" type="StaticBody2D" parent="Pieces/MainPiece" unique_id=1905964320]
-visible = false
-position = Vector2(70, -40)
-collision_layer = 16384
-collision_mask = 16384
-collision_priority = 10.0
-physics_material_override = SubResource("PhysicsMaterial_6osue")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Right Side" unique_id=533428242]
-visible = false
-position = Vector2(250, 40)
-shape = SubResource("RectangleShape2D_h5rmh")
-debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
-
-[node name="ColorRect2" type="ColorRect" parent="Pieces/MainPiece/Right Side" unique_id=1503090300]
-custom_minimum_size = Vector2(10, 80)
-offset_right = 10.0
-offset_bottom = 80.0
-color = Color(0.54509807, 0.83137256, 1, 1)
-
-[node name="Top Side" type="StaticBody2D" parent="Pieces/MainPiece" unique_id=2022556452]
-visible = false
-position = Vector2(-80, -40)
-collision_layer = 16384
-collision_mask = 16384
-collision_priority = 10.0
-physics_material_override = SubResource("PhysicsMaterial_6osue")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Top Side" unique_id=793134538]
-visible = false
-position = Vector2(80, -240)
-shape = SubResource("RectangleShape2D_e8x2s")
-debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
-
-[node name="ColorRect2" type="ColorRect" parent="Pieces/MainPiece/Top Side" unique_id=1096385443]
-custom_minimum_size = Vector2(160, 10)
-offset_right = 160.0
-offset_bottom = 10.0
-color = Color(0.54509807, 0.83137256, 1, 1)
-
-[node name="Bottom Side" type="StaticBody2D" parent="Pieces/MainPiece" unique_id=1742572903]
-visible = false
-position = Vector2(-80, 30)
-collision_layer = 16384
-collision_mask = 16384
-collision_priority = 10.0
-physics_material_override = SubResource("PhysicsMaterial_6osue")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece/Bottom Side" unique_id=201629336]
-visible = false
-position = Vector2(80, 250)
-shape = SubResource("RectangleShape2D_e8x2s")
-debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
-
-[node name="ColorRect2" type="ColorRect" parent="Pieces/MainPiece/Bottom Side" unique_id=369233275]
-custom_minimum_size = Vector2(160, 10)
-offset_right = 160.0
-offset_bottom = 10.0
-color = Color(0.54509807, 0.83137256, 1, 1)
-
-[node name="Piece1" parent="Pieces" unique_id=809136505 instance=ExtResource("3_6ppqd")]
-position = Vector2(360, 360)
-
-[node name="Piece2" parent="Pieces" unique_id=1867055510 instance=ExtResource("3_6ppqd")]
-position = Vector2(260, 160)
-
-[node name="Sprite2D" type="Sprite2D" parent="Pieces/Piece2" unique_id=271755853]
-position = Vector2(-20, -80)
-texture = ExtResource("4_nff62")
-
-[node name="Piece3" parent="Pieces" unique_id=1252575673 instance=ExtResource("3_6ppqd")]
-position = Vector2(620, 162)
-
-[node name="Piece4" parent="Pieces" unique_id=1462237872 instance=ExtResource("3_6ppqd")]
-position = Vector2(440, 180)
-movement = 0
-size = Vector2(240, 80)
-
-[node name="Piece5" parent="Pieces" unique_id=4897959 instance=ExtResource("3_6ppqd")]
-position = Vector2(280, 540)
-movement = 0
-size = Vector2(240, 80)
-
-[node name="Piece6" parent="Pieces" unique_id=533807510 instance=ExtResource("3_6ppqd")]
-position = Vector2(100, 540)
-
-[node name="Piece7" parent="Pieces" unique_id=1728318221 instance=ExtResource("3_6ppqd")]
-position = Vector2(420, 640)
-movement = 0
-size = Vector2(520, 80)
-
 [node name="CollisionParticles" type="CPUParticles2D" parent="." unique_id=2002646759]
 unique_name_in_owner = true
 position = Vector2(-173, 155)
 amount = 25
+texture = ExtResource("6_pktgf")
 lifetime = 0.4
 explosiveness = 1.0
 emission_shape = 3
@@ -634,14 +499,23 @@ gravity = Vector2(0, 0)
 initial_velocity_min = 40.0
 initial_velocity_max = 120.0
 damping_max = 50.0
-scale_amount_min = 2.0
-scale_amount_max = 8.0
+scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_iynve")
+
+[node name="DragSound" type="AudioStreamPlayer2D" parent="." unique_id=1316182119]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_myu4a")
+pitch_scale = 0.5
 
 [node name="CollisionSound" type="AudioStreamPlayer2D" parent="." unique_id=836726963]
 unique_name_in_owner = true
-stream = ExtResource("2_6osue")
+stream = ExtResource("12_nkvt5")
 pitch_scale = 0.4
+
+[node name="KeyBounceSound" type="AudioStreamPlayer2D" parent="." unique_id=1523609203]
+unique_name_in_owner = true
+stream = ExtResource("10_rrix6")
+pitch_scale = 0.6
 
 [node name="Key" type="RigidBody2D" parent="." unique_id=1033252304]
 position = Vector2(104, 354)
@@ -654,15 +528,15 @@ contact_monitor = true
 max_contacts_reported = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Key" unique_id=246510603]
-scale = Vector2(1.0000001, 1.0000001)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("4_h5rmh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Key" unique_id=2111656914]
-position = Vector2(0, -8)
+position = Vector2(0, -11)
 shape = SubResource("CapsuleShape2D_iynve")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Key" unique_id=1180874263]
-position = Vector2(0, 7)
+position = Vector2(0, 13)
 shape = SubResource("CapsuleShape2D_673tn")
 
 [node name="Winning" type="Node2D" parent="." unique_id=1803625257]
@@ -683,25 +557,28 @@ pitch_scale = 0.5
 position = Vector2(945, 511)
 texture = ExtResource("4_h5rmh")
 
-[node name="Label The" type="Label" parent="Winning" unique_id=1027575457]
+[node name="Label Top" type="Label" parent="Winning" unique_id=1027575457]
 offset_left = -600.0
 offset_top = -8.0
-offset_right = -54.0
+offset_right = 1105.0
 offset_bottom = 352.0
 theme_type_variation = &"HeaderLarge"
-theme_override_constants/outline_size = 64
-theme_override_font_sizes/font_size = 263
-text = "YOU"
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 100
+text = "You found
+a key to"
 
-[node name="Label Key" type="Label" parent="Winning" unique_id=709854832]
+[node name="Label Bottom" type="Label" parent="Winning" unique_id=709854832]
 offset_left = 934.0
 offset_top = 352.0
-offset_right = 1469.0005
-offset_bottom = 712.00854
+offset_right = 1649.0
+offset_bottom = 712.00824
 theme_type_variation = &"HeaderLarge"
 theme_override_constants/outline_size = 64
-theme_override_font_sizes/font_size = 263
-text = "DID IT!"
+theme_override_font_sizes/font_size = 100
+text = "the UNDERCROFT!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ConfettiParticles" type="GPUParticles2D" parent="Winning" unique_id=2062705229]
 position = Vector2(368, 408)
@@ -714,3 +591,4 @@ randomness = 0.32
 process_material = SubResource("ParticleProcessMaterial_cpjh3")
 
 [connection signal="body_entered" from="GoalZone" to="." method="_on_puzzle_complete"]
+[connection signal="body_entered" from="Key" to="." method="_on_key_body_entered"]

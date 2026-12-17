@@ -9,7 +9,8 @@ signal puzzle_activated
 signal puzzle_canceled
 signal puzzle_won
 
-@export var puzzle_scene: PackedScene
+@export var key_level_text: String = "the UNDERCROFT!"
+@export var puzzle_variants: Array[PackedScene] = []
 @export var sprite_flash_color: Color = Color.WHITE * 1.5
 
 @onready var label: Label = $Label
@@ -72,9 +73,9 @@ func show_puzzle() -> void:
 	puzzle_activated.emit.call_deferred()
 	player.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 	
-	if puzzle_instance:
+	if puzzle_instance or puzzle_variants.size() == 0:
 		return
-	puzzle_instance = puzzle_scene.instantiate()
+	puzzle_instance = puzzle_variants.pick_random().instantiate()
 	puzzle_instance.completed.connect(_on_puzzle_complete)
 	puzzle_instance.disable()
 	game_container.add_child(puzzle_instance)
@@ -99,6 +100,7 @@ func show_puzzle() -> void:
 	await tween.finished
 	if puzzle_instance:
 		puzzle_instance.enable.call_deferred()
+		puzzle_instance.label_bottom.text = key_level_text
 
 
 func hide_puzzle() -> void:
