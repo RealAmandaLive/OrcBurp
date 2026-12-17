@@ -75,12 +75,12 @@ stream_0/stream = ExtResource("10_nkvt5")
 stream_1/stream = ExtResource("11_cihd2")
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iynve"]
-radius = 13.0
-height = 26.0
+radius = 17.569946
+height = 35.139893
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_673tn"]
 radius = 3.0
-height = 18.0
+height = 57.17453
 
 [sub_resource type="Animation" id="Animation_ui5xj"]
 length = 0.001
@@ -528,11 +528,11 @@ contact_monitor = true
 max_contacts_reported = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="Key" unique_id=246510603]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(3, 3)
 texture = ExtResource("4_h5rmh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Key" unique_id=2111656914]
-position = Vector2(0, -11)
+position = Vector2(-0.6491265, -27.195206)
 shape = SubResource("CapsuleShape2D_iynve")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Key" unique_id=1180874263]
