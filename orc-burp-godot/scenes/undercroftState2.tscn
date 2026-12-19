@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://c5d8byhbqnra1" path="res://scripts/debug_stats.gd" id="25_jrc3x"]
 [ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="27_1vat6"]
 [ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="28_c14tb"]
+[ext_resource type="Texture2D" uid="uid://pv8k7ghbophi" path="res://assets/Environment/blueBook.png" id="28_evmpc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sbk6k"]
 texture = ExtResource("4_57ydk")
@@ -823,7 +824,7 @@ collision_enabled = false
 
 [node name="TileMapLayerDecor3" type="TileMapLayer" parent="decorLayers" unique_id=1954000830]
 position = Vector2(5, 119)
-tile_map_data = PackedByteArray("AAAEAAIAAAAMAAAAAAALAAIAAAAMAAAAAAASAAIAAAAMAAAAAAAWABAAAAAMAAEAAAALABAAAAAMAAEAAAARACYAAAAMAAEAAAAWACYAAAAMAAEAAAAdACIAAQAMAAIAAAApACIAAQAMAAIAAAAdAB8AAQAMAAAAAAApAB8AAQAMAAAAAAAdACAAAQAMAAEAAAAdACEAAQAMAAEAAAApACEAAQAMAAEAAAApACAAAQAMAAEAAAANAAwAAQAPAAYAAAANAA0AAQAPAAcAAAANAA4AAQAPAAcAAAANAA8AAQAPAAcAAAANABAAAQAPAAgAAAAUAAwAAQAPAAYAAAAUAA0AAQAPAAcAAAAUAA4AAQAPAAcAAAAUAA8AAQAPAAcAAAAUABAAAQAPAAgAAAA=")
+tile_map_data = PackedByteArray("AAAEAAIAAAAMAAAAAAALAAIAAAAMAAAAAAASAAIAAAAMAAAAAAAWABAAAAAMAAEAAAALABAAAAAMAAEAAAARACYAAAAMAAEAAAAWACYAAAAMAAEAAAAdACIAAQAMAAIAAAApACIAAQAMAAIAAAAdAB8AAQAMAAAAAAApAB8AAQAMAAAAAAAdACAAAQAMAAEAAAAdACEAAQAMAAEAAAApACEAAQAMAAEAAAApACAAAQAMAAEAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 rendering_quadrant_size = 32
 collision_enabled = false
@@ -1137,12 +1138,28 @@ animation = &"throwSwitch"
 frame = 2
 frame_progress = 1.0
 
-[node name="TriggerTile" parent="." unique_id=905078554 instance=ExtResource("27_1vat6")]
+[node name="OrcWaterBearer" parent="." unique_id=905078554 instance=ExtResource("27_1vat6")]
 position = Vector2(552, 767)
 scroll_title = "Princess Ursella"
 description = "Here lies the Princess Ursella the Strong! She served as Chief Advisor to her brother in his role as King for 50 years!"
 sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="TriggerTile" unique_id=861991208]
+[node name="Sprite2D" type="Sprite2D" parent="OrcWaterBearer" unique_id=861991208]
 position = Vector2(-1, -119)
 texture = ExtResource("3_n51xs")
+
+[node name="MysteriousBook" parent="." unique_id=1322022264 instance=ExtResource("27_1vat6")]
+position = Vector2(1524, 493)
+scale = Vector2(1.2, 1.2)
+detail_texture = ExtResource("28_evmpc")
+scroll_title = "The Rookery"
+description = "\"There was an old Orc with a beard,
+Who said, ‘It is just as I feared –
+Two Owls and a Hen,
+Four Larks and a Wren,
+Have all built their nests in my beard!\""
+sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="MysteriousBook" unique_id=2123851048]
+position = Vector2(1, 0)
+texture = ExtResource("28_evmpc")
