@@ -118,10 +118,13 @@ pause={
 
 [layer_names]
 
+2d_physics/layer_1="Default"
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Enemies"
 2d_physics/layer_4="Abilities"
-2d_physics/layer_5="FloorsAndWalls"
+2d_physics/layer_5="Floors And Walls"
+2d_physics/layer_6="Stairs"
+2d_physics/layer_7="Exploding Barrel Pieces"
 
 [physics]
 

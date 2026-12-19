@@ -400,6 +400,7 @@ stream_2/stream = ExtResource("17_1kcfs")
 
 [node name="Gut" type="CharacterBody2D" unique_id=1676850674 groups=["Player"]]
 collision_layer = 2
+collision_mask = 49
 floor_max_angle = 1.0471976
 floor_snap_length = 16.0
 script = ExtResource("1_mq6y6")
@@ -428,9 +429,19 @@ color_initial_ramp = ExtResource("3_sh8ba")
 unique_name_in_owner = true
 position = Vector2(3, 4)
 sprite_frames = SubResource("SpriteFrames_nkjqi")
-animation = &"hitFront"
+animation = &"running"
 frame = 0
 frame_progress = 0.0
+
+[node name="StairsGroundDetector" type="RayCast2D" parent="AnimatedSprite2D" unique_id=461177506]
+unique_name_in_owner = true
+target_position = Vector2(-20, 20)
+collision_mask = 17
+
+[node name="StairsDetector" type="RayCast2D" parent="AnimatedSprite2D" unique_id=287407798]
+unique_name_in_owner = true
+target_position = Vector2(30, 0)
+collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2112153789]
 visible = false

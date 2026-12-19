@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="2_40li2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_udn8c"]
-size = Vector2(74, 128)
+size = Vector2(105, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_minsa"]
 atlas = ExtResource("2_40li2")
@@ -55,13 +55,14 @@ fade_color = Color(1, 1, 1, 1)
 light_switch = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=621470535]
-position = Vector2(29, 43)
+position = Vector2(13.5, 43)
 shape = SubResource("RectangleShape2D_udn8c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=794587033]
 position = Vector2(36, 41)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"throwSwitch"
 
 [node name="Label" type="Label" parent="." unique_id=738493470]
 offset_left = -18.0

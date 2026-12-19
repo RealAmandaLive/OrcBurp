@@ -19,8 +19,8 @@ script = ExtResource("1_4feuc")
 
 [node name="top-lid" type="RigidBody2D" parent="." unique_id=1112674749]
 scale = Vector2(2, 2)
-collision_layer = 32768
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -41,8 +41,8 @@ stream = ExtResource("5_bfs8j")
 position = Vector2(0, 4)
 rotation = -3.1415925
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -59,8 +59,8 @@ shape = SubResource("RectangleShape2D_kdu0b")
 [node name="wood-plank" type="RigidBody2D" parent="." unique_id=1951667943]
 position = Vector2(-20, 2)
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -79,8 +79,8 @@ stream = ExtResource("5_bfs8j")
 [node name="wood-plank2" type="RigidBody2D" parent="." unique_id=1412584557]
 position = Vector2(0, 2)
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -96,8 +96,8 @@ shape = SubResource("RectangleShape2D_51wqt")
 [node name="wood-plank3" type="RigidBody2D" parent="." unique_id=956548714]
 position = Vector2(20, 2)
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -112,8 +112,8 @@ shape = SubResource("RectangleShape2D_51wqt")
 
 [node name="upper-ring" type="RigidBody2D" parent="." unique_id=1782424429]
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -129,8 +129,8 @@ shape = SubResource("RectangleShape2D_kdu0b")
 
 [node name="lower-ring" type="RigidBody2D" parent="." unique_id=855073776]
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -147,8 +147,8 @@ shape = SubResource("RectangleShape2D_kdu0b")
 [node name="wood-block" type="RigidBody2D" parent="." unique_id=2085543630]
 position = Vector2(0, 2)
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -166,8 +166,8 @@ stream = ExtResource("5_bfs8j")
 [node name="wood-block2" type="RigidBody2D" parent="." unique_id=963862194]
 position = Vector2(20, 2)
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 
@@ -182,8 +182,8 @@ shape = SubResource("RectangleShape2D_qtfpr")
 [node name="wood-block3" type="RigidBody2D" parent="." unique_id=730309201]
 position = Vector2(-20, 2)
 scale = Vector2(2, 2)
-collision_layer = 16
-collision_mask = 16
+collision_layer = 64
+collision_mask = 80
 script = ExtResource("1_tp2vf")
 seconds_until_deleted = 4.0
 

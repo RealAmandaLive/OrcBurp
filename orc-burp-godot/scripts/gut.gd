@@ -65,6 +65,8 @@ var current_speed_boost: float = 0.0
 @onready var toot_particles: CPUParticles2D = $TootParticles
 @onready var damageSound: AudioStreamPlayer2D = $DamageSound
 @onready var climbingSound: AudioStreamPlayer2D = $ClimbingSound
+@onready var stairs_ground_detector: RayCast2D = %StairsGroundDetector
+@onready var stairs_detector: RayCast2D = %StairsDetector
 
 
 func p(args): print_rich("[bgcolor=green][color=black]Player : ", args)
@@ -86,7 +88,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if !alive:
 		return
-	
+
 	## DIRECTION
 	var direction := Input.get_axis("left", "right")
 	if direction:
@@ -98,9 +100,17 @@ func _physics_process(delta: float) -> void:
 	if signf(direction) == 1.0:
 		animated_sprite_2d.flip_h = false
 		last_walk_dir = 1.0
+		stairs_detector.target_position.x = absf(stairs_detector.target_position.x)
+		stairs_ground_detector.target_position.x = -absf(stairs_detector.target_position.x)
 	elif signf(direction) == -1.0:
 		animated_sprite_2d.flip_h = true
 		last_walk_dir = -1.0
+		stairs_detector.target_position.x = -absf(stairs_detector.target_position.x)
+		stairs_ground_detector.target_position.x = absf(stairs_detector.target_position.x)
+	if stairs_detector.is_colliding() and stairs_ground_detector.is_colliding() and not Input.is_action_pressed("climb"):
+		set_collision_mask_value(6 , false)
+	else:
+		set_collision_mask_value(6 , true)
 	
 	var is_on_floor_now = is_on_floor()
 	
