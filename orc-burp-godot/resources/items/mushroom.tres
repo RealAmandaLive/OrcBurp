@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cpq0nt1r6lbkd"]
+
+[ext_resource type="Script" uid="uid://d34t1wwbfowtv" path="res://resources/ItemData.gd" id="1_77tqu"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="2_dg58n"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dg58n"]
+atlas = ExtResource("2_dg58n")
+region = Rect2(576, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_77tqu")
+id = "mushroom"
+name = "Mushroom"
+description = "Um actually, this is just the fruiting body..."
+texture = SubResource("AtlasTexture_dg58n")
+heals_hp = 1
+metadata/_custom_type_script = "uid://d34t1wwbfowtv"

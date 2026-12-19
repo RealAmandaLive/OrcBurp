@@ -10,6 +10,7 @@ extends Node2D
 @export var magnet_delay:float = 1.0
 @export var magnet_distance:float = 320.0
 @export var magnet_power:float = 600.0
+@export var inventory_item_id:String
 
 var age:float = 0.0
 var gut : Node2D
@@ -59,5 +60,6 @@ func _process(delta: float) -> void:
 		# print("mini loot picked up!")
 		if gold_amount > 0: thePlayer.collect_coin(gold_amount)
 		if health_amount > 0: thePlayer.collect_apple(gold_amount)
+		if inventory_item_id: Main.data.add_item_to_inventory(inventory_item_id, 1)
 		myRB.queue_free() 
 		queue_free()

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://q1srl0v64sbh"]
+
+[ext_resource type="Script" uid="uid://d34t1wwbfowtv" path="res://resources/ItemData.gd" id="1_7f8t4"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="2_m50y3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kd4c4"]
+atlas = ExtResource("2_m50y3")
+region = Rect2(416, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_7f8t4")
+id = "bread"
+name = "Bread"
+description = "A little squishy. A little crusty. A soft yeasty aroma. Just like all your favorite people."
+texture = SubResource("AtlasTexture_kd4c4")
+heals_hp = 2
+metadata/_custom_type_script = "uid://d34t1wwbfowtv"

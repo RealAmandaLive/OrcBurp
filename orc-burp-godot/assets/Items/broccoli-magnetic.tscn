@@ -11,7 +11,7 @@ size = Vector2(26.000004, 32.000004)
 [node name="broccoli" type="Node2D" unique_id=510127483]
 script = ExtResource("1_ecmi1")
 gold_amount = 0
-health_amount = 1
+inventory_item_id = "broccoli"
 
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="." unique_id=102407578]
 stream = ExtResource("2_e0ktb")

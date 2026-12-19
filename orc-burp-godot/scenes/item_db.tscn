@@ -6,7 +6,14 @@
 [ext_resource type="Resource" uid="uid://d074ed0tow40f" path="res://resources/items/potion.tres" id="4_0sgfb"]
 [ext_resource type="Resource" uid="uid://cac4g2n20bafy" path="res://resources/items/basket_trap.tres" id="5_0sgfb"]
 [ext_resource type="Resource" uid="uid://bidr43qchmn86" path="res://resources/items/blanket_trap.tres" id="6_l6nm3"]
+[ext_resource type="Resource" uid="uid://b38bl48x5usy4" path="res://resources/items/cheese.tres" id="7_11bk3"]
+[ext_resource type="Resource" uid="uid://cmesakwd4p8qb" path="res://resources/items/apple.tres" id="8_d8f1u"]
+[ext_resource type="Resource" uid="uid://b5p8koyumm2mh" path="res://resources/items/beer.tres" id="9_kd4c4"]
+[ext_resource type="Resource" uid="uid://q1srl0v64sbh" path="res://resources/items/bread.tres" id="10_gogc7"]
+[ext_resource type="Resource" uid="uid://irwfwhteigy0" path="res://resources/items/broccoli.tres" id="11_2vexu"]
+[ext_resource type="Resource" uid="uid://2dgekjpbgute" path="res://resources/items/drumstick.tres" id="12_6gs8i"]
+[ext_resource type="Resource" uid="uid://cpq0nt1r6lbkd" path="res://resources/items/mushroom.tres" id="13_rm5a7"]
 
 [node name="ItemDb" type="Node" unique_id=1928764216]
 script = ExtResource("1_7t4ug")
-items = Array[ExtResource("2_j3cp2")]([ExtResource("3_qby4j"), ExtResource("4_0sgfb"), ExtResource("5_0sgfb"), ExtResource("6_l6nm3")])
+items = Array[ExtResource("2_j3cp2")]([ExtResource("3_qby4j"), ExtResource("4_0sgfb"), ExtResource("5_0sgfb"), ExtResource("6_l6nm3"), ExtResource("7_11bk3"), ExtResource("8_d8f1u"), ExtResource("9_kd4c4"), ExtResource("10_gogc7"), ExtResource("11_2vexu"), ExtResource("12_6gs8i"), ExtResource("13_rm5a7")])

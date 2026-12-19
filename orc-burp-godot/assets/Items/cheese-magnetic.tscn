@@ -11,7 +11,7 @@ size = Vector2(28.000004, 28.000004)
 [node name="cheese" type="Node2D" unique_id=510127483]
 script = ExtResource("1_vgfjb")
 gold_amount = 0
-health_amount = 1
+inventory_item_id = "cheese"
 
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="." unique_id=102407578]
 stream = ExtResource("2_nafw3")

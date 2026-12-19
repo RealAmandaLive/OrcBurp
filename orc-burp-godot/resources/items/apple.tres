@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cmesakwd4p8qb"]
+
+[ext_resource type="Script" uid="uid://d34t1wwbfowtv" path="res://resources/ItemData.gd" id="1_2oqkr"]
+[ext_resource type="Texture2D" uid="uid://cxrl15owlvrpq" path="res://assets/Items/apple.png" id="2_yw5el"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdj3i"]
+atlas = ExtResource("2_yw5el")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_2oqkr")
+id = "apple"
+name = "Apple"
+description = "Keep the doctor away"
+texture = SubResource("AtlasTexture_xdj3i")
+heals_hp = 1
+metadata/_custom_type_script = "uid://d34t1wwbfowtv"

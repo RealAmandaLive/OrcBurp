@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b5p8koyumm2mh"]
+
+[ext_resource type="Script" uid="uid://d34t1wwbfowtv" path="res://resources/ItemData.gd" id="1_76u2k"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="2_do0bk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j14wq"]
+atlas = ExtResource("2_do0bk")
+region = Rect2(512, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_76u2k")
+id = "beer"
+name = "Beer"
+description = "Ah, the sweet juice of the barley."
+texture = SubResource("AtlasTexture_j14wq")
+metadata/_custom_type_script = "uid://d34t1wwbfowtv"

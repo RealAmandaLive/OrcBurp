@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://2dgekjpbgute"]
+
+[ext_resource type="Script" uid="uid://d34t1wwbfowtv" path="res://resources/ItemData.gd" id="1_1rvtk"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="2_v76xh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm5a7"]
+atlas = ExtResource("2_v76xh")
+region = Rect2(608, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_1rvtk")
+id = "drumstick"
+name = "Drumstick"
+description = "Best not try it on an actual drum, but it tastes good."
+texture = SubResource("AtlasTexture_rm5a7")
+heals_hp = 2
+metadata/_custom_type_script = "uid://d34t1wwbfowtv"

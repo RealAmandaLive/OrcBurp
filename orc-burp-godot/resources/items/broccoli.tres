@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://irwfwhteigy0"]
+
+[ext_resource type="Script" uid="uid://d34t1wwbfowtv" path="res://resources/ItemData.gd" id="1_xdr2d"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="2_rybi3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gogc7"]
+atlas = ExtResource("2_rybi3")
+region = Rect2(480, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_xdr2d")
+id = "broccoli"
+name = "Broccoli"
+description = "Scourge of the young in every world. You come around to it as an adult but you can never shake the feeling it looks a little like your grandma."
+texture = SubResource("AtlasTexture_gogc7")
+heals_hp = 1
+metadata/_custom_type_script = "uid://d34t1wwbfowtv"

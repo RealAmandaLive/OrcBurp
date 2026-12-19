@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b38bl48x5usy4"]
+
+[ext_resource type="Script" uid="uid://d34t1wwbfowtv" path="res://resources/ItemData.gd" id="1_y5ljc"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="2_blmuv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f4el"]
+atlas = ExtResource("2_blmuv")
+region = Rect2(544, 32, 32, 32)
+
+[resource]
+script = ExtResource("1_y5ljc")
+id = "cheese"
+name = "Cheese"
+description = "Ah, cheese. The odor wafting off of this makes your toes curl a little, which tells you this is a good one."
+texture = SubResource("AtlasTexture_6f4el")
+heals_hp = 2
+metadata/_custom_type_script = "uid://d34t1wwbfowtv"
