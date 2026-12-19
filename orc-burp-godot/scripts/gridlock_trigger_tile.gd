@@ -20,6 +20,7 @@ signal puzzle_won
 @onready var game_container: Control = %GameContainer
 @onready var collectable_key: CollectableItem = $CollectableKey
 @onready var before_key_sprite: Sprite2D = %BeforeKeySprite
+@onready var glow_effect: TextureRect = $GlowEffect
 
 var puzzle_instance: GridLockPuzzle
 var player: Player
@@ -33,6 +34,7 @@ func _ready() -> void:
 	collectable_key.enabled = false
 	if Main.data.has_solved_puzzle():
 		before_key_sprite.hide()
+		glow_effect.hide()
 
 
 func _on_interaction_zone_body_entered(body: Node2D) -> void:
@@ -67,6 +69,7 @@ func _on_puzzle_complete() -> void:
 	Main.data.record_puzzle_solved()
 	collectable_key.enabled = true
 	before_key_sprite.hide()
+	glow_effect.hide()
 
 
 func show_puzzle() -> void:

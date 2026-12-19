@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cifkxjtf0boej" path="res://scripts/gridlock_trigger_tile.gd" id="1_rknjc"]
 [ext_resource type="PackedScene" uid="uid://dmhq1d0qyhx2h" path="res://scenes/gridlock/variants/gridlock_v1.tscn" id="2_qs6x3"]
+[ext_resource type="Shader" uid="uid://te6i5hpffgaf" path="res://scenes/trigger_tile.gdshader" id="3_4tmxe"]
 [ext_resource type="Texture2D" uid="uid://43n6ehtq4cqw" path="res://assets/Environment/32xSQUAREframe.png" id="3_b4a6m"]
 [ext_resource type="PackedScene" uid="uid://chagka2o2ctov" path="res://scenes/collectable_item.tscn" id="3_i6y82"]
 [ext_resource type="Texture2D" uid="uid://cb5wu7xj2ln44" path="res://assets/Items/key.png" id="4_b4a6m"]
@@ -21,6 +22,15 @@ height = 32
 noise = SubResource("FastNoiseLite_n00mx")
 color_ramp = SubResource("Gradient_cpjh3")
 seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qs6x3"]
+shader = ExtResource("3_4tmxe")
+shader_parameter/outline_width_min = 4.0
+shader_parameter/outline_width_max = 8.0
+shader_parameter/outline_color = Vector4(1, 1, 1, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_iynve"]
+viewport_path = NodePath("GlowEffect/SubViewport")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iynve"]
 radius = 56.0
@@ -44,10 +54,43 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("NoiseTexture2D_b4a6m")
 
+[node name="GlowEffect" type="TextureRect" parent="." unique_id=1359325920]
+material = SubResource("ShaderMaterial_qs6x3")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_iynve")
+
+[node name="SubViewport" type="SubViewport" parent="GlowEffect" unique_id=1321365057]
+transparent_bg = true
+size = Vector2i(64, 64)
+
+[node name="ColorRect" type="ColorRect" parent="GlowEffect/SubViewport" unique_id=1219395166]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10845109, 0.06588419, 0.18416291, 1)
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=469718621]
 texture = ExtResource("3_b4a6m")
 
-[node name="BeforeKeySprite" type="Sprite2D" parent="Sprite2D" unique_id=437439740]
+[node name="BeforeKeySprite" type="Sprite2D" parent="Sprite2D" unique_id=1165656522]
 unique_name_in_owner = true
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("4_b4a6m")
@@ -64,6 +107,7 @@ text = "E to interact"
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=526895726]
+visible = false
 shape = SubResource("CircleShape2D_iynve")
 
 [node name="PulseTimer" type="Timer" parent="." unique_id=253221847]
