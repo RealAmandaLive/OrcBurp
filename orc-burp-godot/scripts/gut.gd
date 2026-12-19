@@ -328,7 +328,7 @@ func throw_trap() -> void:
 	const THROW_IMPULSE_VELOCITY: float = 768.0 ## pixels per second
 	const THROWN_COLLISION_RADIUS: float = 16.0 ## pixels; we could also just get this from the sprite...
 	
-	if !Main.data.active_trap or Main.data.inventory_items.get(Main.data.active_trap, 0) <= 0:
+	if Main.data.get_trap_count() <= 0:
 		p("No traps to throw")
 		return
 

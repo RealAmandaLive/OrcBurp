@@ -50,7 +50,7 @@ var applesCollected: int = 0
 		active_costume = v
 		costume_changed.emit(v)
 
-@export var active_trap: String:
+@export var active_trap: String = "basket_trap":
 	set(v):
 		active_trap = v
 		changed.emit()
@@ -170,6 +170,19 @@ func reset_player_health() -> void:
 func get_score() -> int:
 	return goldCount
 
+
+func get_food_count() -> int:
+	var n := 0
+	for id in inventory_items:
+		if inventory_items[id] > 0:
+			var item_data: ItemData = ItemDb.get_item(id)
+			if item_data.heals_hp > 0:
+				n += inventory_items[id]
+	return n
+
+
+func get_trap_count() -> int:
+	return inventory_items.get("basket_trap", 0)
 
 const LEVEL_NAMES = {
 	"level1": "Test Level 1",

@@ -13,4 +13,5 @@ id = "beer"
 name = "Beer"
 description = "Ah, the sweet juice of the barley."
 texture = SubResource("AtlasTexture_j14wq")
+heals_hp = 1
 metadata/_custom_type_script = "uid://d34t1wwbfowtv"

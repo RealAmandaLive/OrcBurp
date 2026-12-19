@@ -23,6 +23,5 @@ func apply_item_effect() -> bool:
 		Main.data.playerHealth += heals_hp
 		return true
 	if trap_scene:
-		Main.data.active_trap = self.id
 		return false
 	return true

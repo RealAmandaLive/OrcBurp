@@ -8,7 +8,8 @@ class_name HUD extends CanvasLayer
 @onready var key_icon: TextureRect = %KeyIcon
 @onready var key_count: Label = %KeyCount
 @onready var saved_notification: Label = %SavedNotification
-
+@onready var food_icon: TextureRect = %FoodIcon
+@onready var food_count: Label = %FoodCount
 
 #------
 # FADE
@@ -27,11 +28,10 @@ func _on_data_changed() -> void:
 	if score_label:
 		score_label.text = "Score: %d" % Main.data.get_score()
 	if active_trap_count:
-		if Main.data.active_trap:
+		if Main.data.get_trap_count() > 0:
 			active_trap_count.show()
 			active_trap_icon.show()
-			active_trap_count.text = "x %d" % Main.data.inventory_items.get(Main.data.active_trap, 0)
-			active_trap_icon.texture = ItemDb.get_item(Main.data.active_trap).texture
+			active_trap_count.text = "x %d" % Main.data.get_trap_count()
 		else:
 			active_trap_count.hide()
 			active_trap_icon.hide()
@@ -43,6 +43,14 @@ func _on_data_changed() -> void:
 		else:
 			key_icon.hide()
 			key_count.hide()
+	if food_count:
+		if Main.data.get_food_count() > 0:
+			food_count.show()
+			food_icon.show()
+			food_count.text = "x %d" % Main.data.get_food_count()
+		else:
+			food_count.hide()
+			food_icon.hide()
 
 
 var saved_not_tween: Tween

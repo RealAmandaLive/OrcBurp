@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cfd4mse3nn72l" path="res://assets/Items/broccoli-magnetic.tscn" id="6_3kyp7"]
 [ext_resource type="PackedScene" uid="uid://blv0fw1lw2qn6" path="res://assets/Items/mushroom-magnetic.tscn" id="7_kidpm"]
 [ext_resource type="PackedScene" uid="uid://boi8rhyt3pcx8" path="res://assets/Items/drumstick-magnetic.tscn" id="8_g2ssw"]
+[ext_resource type="PackedScene" uid="uid://dkrlqs8iskhoo" path="res://assets/Items/basket-trap-magnetic.tscn" id="9_5crc6"]
 
 [sub_resource type="Resource" id="Resource_jtwxk"]
 script = ExtResource("1_rxego")
@@ -45,8 +46,18 @@ script = ExtResource("1_rxego")
 item = ExtResource("8_g2ssw")
 metadata/_custom_type_script = "uid://802iwj8g8ar4"
 
+[sub_resource type="Resource" id="Resource_aakll"]
+script = ExtResource("1_rxego")
+item = ExtResource("9_5crc6")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
+[sub_resource type="Resource" id="Resource_5crc6"]
+script = ExtResource("1_rxego")
+item = ExtResource("9_5crc6")
+metadata/_custom_type_script = "uid://802iwj8g8ar4"
+
 [resource]
 script = ExtResource("2_51a3w")
-entries = Array[ExtResource("1_rxego")]([SubResource("Resource_jtwxk"), SubResource("Resource_yyepm"), SubResource("Resource_a4nim"), SubResource("Resource_ib7gw"), SubResource("Resource_g16vs"), SubResource("Resource_dju1o"), SubResource("Resource_d03o4")])
+entries = Array[ExtResource("1_rxego")]([SubResource("Resource_jtwxk"), SubResource("Resource_yyepm"), SubResource("Resource_a4nim"), SubResource("Resource_ib7gw"), SubResource("Resource_g16vs"), SubResource("Resource_dju1o"), SubResource("Resource_d03o4"), SubResource("Resource_aakll"), SubResource("Resource_5crc6")])
 max_count = 3
 metadata/_custom_type_script = "uid://d0ploqmc555cy"

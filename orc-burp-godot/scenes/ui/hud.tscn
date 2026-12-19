@@ -4,9 +4,10 @@
 [ext_resource type="FontFile" uid="uid://psrbjtoc002x" path="res://assets/Fonts/gijsuy-gijsuy-400.ttf" id="2_h022r"]
 [ext_resource type="Script" uid="uid://c5d8byhbqnra1" path="res://scripts/debug_stats.gd" id="3_4jqwt"]
 [ext_resource type="PackedScene" uid="uid://dg20u65m3dgde" path="res://scenes/ui/healthGUI.tscn" id="4_kicr4"]
-[ext_resource type="Texture2D" uid="uid://d1htmqtf5x71j" path="res://assets/Items/blanketTrap.png" id="5_mj13f"]
+[ext_resource type="Texture2D" uid="uid://dde3brad2vns3" path="res://assets/Items/basketTrap.png" id="5_gss2c"]
 [ext_resource type="Theme" uid="uid://4aac2eghy08u" path="res://resources/ui_theme.tres" id="6_0h1do"]
 [ext_resource type="Texture2D" uid="uid://cb5wu7xj2ln44" path="res://assets/Items/key.png" id="7_4d46k"]
+[ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="8_h022r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhrd0"]
 bg_color = Color(0.80784315, 0.16862746, 0.14117648, 1)
@@ -20,9 +21,13 @@ corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 shadow_size = 5
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_choun"]
-atlas = ExtResource("5_mj13f")
-region = Rect2(0, 0, 32, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm5a7"]
+atlas = ExtResource("5_gss2c")
+region = Rect2(0, 10, 32, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gss2c"]
+atlas = ExtResource("8_h022r")
+region = Rect2(416, 42, 32, 22)
 
 [node name="HUD" type="CanvasLayer" unique_id=1239800070]
 script = ExtResource("1_gss2c")
@@ -119,8 +124,8 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(20, 0)
 offset_transform_scale = Vector2(2, 2)
-texture = SubResource("AtlasTexture_choun")
-expand_mode = 3
+texture = SubResource("AtlasTexture_rm5a7")
+expand_mode = 2
 stretch_mode = 3
 
 [node name="ActiveTrapCount" type="Label" parent="HBoxContainer" unique_id=1681393348]
@@ -140,6 +145,22 @@ expand_mode = 3
 stretch_mode = 3
 
 [node name="KeyCount" type="Label" parent="HBoxContainer" unique_id=1255787447]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("6_0h1do")
+text = "x 0"
+
+[node name="FoodIcon" type="TextureRect" parent="HBoxContainer" unique_id=1733337836]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(20, 0)
+offset_transform_scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_gss2c")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="FoodCount" type="Label" parent="HBoxContainer" unique_id=1028687063]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("6_0h1do")
