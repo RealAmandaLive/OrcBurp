@@ -23,7 +23,7 @@ env:
   GODOT_VERSION: 4.7.2
   GODOT_CHANNEL: stable
   GODOT_PROJECT_LOCATION: project.godot
-  WORKING_DIRECTORY: .
+  WORKING_DIRECTORY: ./orc-burp-godot
   EXPORT_FOLDER_WEB: ./export
   EXPORT_RELEASE_NAME: Web
   ITCH_USER: realamanda
