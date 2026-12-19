@@ -22,11 +22,8 @@ func _on_body_entered(body) -> void:
 func _enter_door(body: Player) -> void:
 	transporting = true
 	var t: Tween = create_tween()
-	t.tween_property(body, "modulate", Color.TRANSPARENT, 0.5)
+	t.tween_property(body.animated_sprite_2d, "modulate", Color.TRANSPARENT, 0.2)
+	t.tween_property(body, "global_position", target.global_position + target.offset, 0.1)
+	t.tween_property(body.animated_sprite_2d, "modulate", Color.WHITE, 0.2)
 	await t.finished
-	body.global_position = target.global_position + target.offset
-	body.modulate = Color.TRANSPARENT
-	var t2: Tween = create_tween()
-	t2.tween_property(body, "modulate", Color.WHITE, 0.5)
-	await t2.finished
 	transporting = false

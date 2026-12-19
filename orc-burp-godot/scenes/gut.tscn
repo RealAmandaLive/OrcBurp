@@ -451,8 +451,7 @@ shape = SubResource("CapsuleShape2D_dhrd0")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=826353914]
 process_mode = 3
 zoom = Vector2(1.4, 1.4)
-limit_left = 0
-limit_top = 0
+editor_draw_limits = true
 script = ExtResource("7_83d0j")
 
 [node name="LandingFX" type="CPUParticles2D" parent="." unique_id=314591769]
