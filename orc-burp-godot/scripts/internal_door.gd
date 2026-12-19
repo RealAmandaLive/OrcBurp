@@ -4,6 +4,8 @@ extends Area2D
 ## Where does the door lead?
 @export var target: InternalDoor
 
+@export var offset := Vector2(0.0, -32.0)
+
 # NOTE: this variable applies to all doors on the map
 static var transporting := false
 
@@ -22,7 +24,7 @@ func _enter_door(body: Player) -> void:
 	var t: Tween = create_tween()
 	t.tween_property(body, "modulate", Color.TRANSPARENT, 0.5)
 	await t.finished
-	body.global_position = target.global_position
+	body.global_position = target.global_position + target.offset
 	body.modulate = Color.TRANSPARENT
 	var t2: Tween = create_tween()
 	t2.tween_property(body, "modulate", Color.WHITE, 0.5)

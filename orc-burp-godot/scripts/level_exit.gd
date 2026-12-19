@@ -14,6 +14,9 @@ signal player_entered(next_level: String)
 ## press the interact button
 @export var label: Label
 
+## Only needed for light switches
+@export var animated_sprite: AnimatedSprite2D
+
 var original_text: String
 
 func _ready() -> void:
@@ -24,6 +27,10 @@ func _ready() -> void:
 	if label:
 		label.hide()
 		original_text = label.text
+	if not animated_sprite:
+		animated_sprite = get_node_or_null("AnimatedSprite2D")
+	if animated_sprite:
+		animated_sprite.play(&"default")
 
 func _can_open() -> bool:
 	return (
@@ -62,6 +69,8 @@ func _travel_to_target() -> void:
 	if requires_key:
 		Main.data.remove_item_from_inventory("key", 1)
 		Main.data.record_unlocked_door(self)
+	if animated_sprite:
+		animated_sprite.play(&"throwSwitch")
 	Main.data.record_location(Main.get_player().global_position)
 	player_entered.emit.call_deferred(target_level)
 	Main.get_instance().load_level.call_deferred(target_level, false, fade_color)

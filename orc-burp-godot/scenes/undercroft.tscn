@@ -994,7 +994,7 @@ buttons = [NodePath("../TriggerButtonC")]
 position = Vector2(101, 1393)
 
 [node name="endLevelSwitch" parent="." unique_id=646079175 instance=ExtResource("24_0dpew")]
-position = Vector2(1891, 1997)
+position = Vector2(1913, 1997)
 
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("3_ydwlj")]
 position = Vector2(140, 692)

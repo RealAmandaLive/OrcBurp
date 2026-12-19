@@ -62,9 +62,6 @@ shape = SubResource("RectangleShape2D_udn8c")
 position = Vector2(36, 41)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
-animation = &"throwSwitch"
-frame = 2
-frame_progress = 1.0
 
 [node name="Label" type="Label" parent="." unique_id=738493470]
 offset_left = -18.0
