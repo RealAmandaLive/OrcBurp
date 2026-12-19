@@ -724,7 +724,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="levelRoot" type="Node2D" unique_id=322404555]
+[node name="levelRoot2" type="Node2D" unique_id=322404555]
 
 [node name="decorLayers" type="Node2D" parent="." unique_id=362974133]
 
@@ -989,6 +989,33 @@ use_parent_material = true
 position = Vector2(-1, -119)
 texture = ExtResource("3_n51xs")
 
+[node name="OrcWaterBearer" parent="." unique_id=589644548 instance=ExtResource("27_1vat6")]
+position = Vector2(552, 767)
+scroll_title = "Princess Ursella"
+description = "Here lies the Princess Ursella the Strong! She served as Chief Advisor to her brother in his role as King for 50 years!"
+sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="OrcWaterBearer" unique_id=734854416]
+position = Vector2(-1, -119)
+texture = ExtResource("3_n51xs")
+
+[node name="MysteriousBook" parent="." unique_id=1322022264 instance=ExtResource("27_1vat6")]
+position = Vector2(1524, 493)
+scale = Vector2(1.2, 1.2)
+detail_texture = ExtResource("28_evmpc")
+scroll_title = "The Rookery"
+description = "\"There was an old Orc with a beard,
+Who said, ‘It is just as I feared –
+Two Owls and a Hen,
+Four Larks and a Wren,
+Have all built their nests in my beard!\""
+sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="MysteriousBook" unique_id=2123851048]
+use_parent_material = true
+position = Vector2(1, 0)
+texture = ExtResource("28_evmpc")
+
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("10_sdj6y")]
 position = Vector2(140, 692)
 
@@ -1064,30 +1091,5 @@ animation = &"throwSwitch"
 frame = 2
 frame_progress = 1.0
 
-[node name="OrcWaterBearer" parent="." unique_id=905078554 instance=ExtResource("27_1vat6")]
-position = Vector2(552, 767)
-scroll_title = "Princess Ursella"
-description = "Here lies the Princess Ursella the Strong! She served as Chief Advisor to her brother in his role as King for 50 years!"
-sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="OrcWaterBearer" unique_id=861991208]
-position = Vector2(-1, -119)
-texture = ExtResource("3_n51xs")
-
-[node name="MysteriousBook" parent="." unique_id=1322022264 instance=ExtResource("27_1vat6")]
-position = Vector2(1524, 493)
-scale = Vector2(1.2, 1.2)
-detail_texture = ExtResource("28_evmpc")
-scroll_title = "The Rookery"
-description = "\"There was an old Orc with a beard,
-Who said, ‘It is just as I feared –
-Two Owls and a Hen,
-Four Larks and a Wren,
-Have all built their nests in my beard!\""
-sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="MysteriousBook" unique_id=2123851048]
-position = Vector2(1, 0)
-texture = ExtResource("28_evmpc")
 [node name="tempHUD" parent="." unique_id=1239800070 instance=ExtResource("23_ikl7f")]
 unique_name_in_owner = true
