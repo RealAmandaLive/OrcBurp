@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cup63oaytir2i"]
+
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="1_kxuns"]
+[ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="2_40li2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udn8c"]
+size = Vector2(74, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_minsa"]
+atlas = ExtResource("2_40li2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exx6w"]
+atlas = ExtResource("2_40li2")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhafn"]
+atlas = ExtResource("2_40li2")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfurw"]
+atlas = ExtResource("2_40li2")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_minsa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.8,
+"texture": SubResource("AtlasTexture_exx6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhafn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfurw")
+}],
+"loop": 0,
+"name": &"throwSwitch",
+"speed": 5.0
+}]
+
+[node name="endLevelSwitch" type="Area2D" unique_id=646079175]
+collision_mask = 2
+script = ExtResource("1_kxuns")
+target_level = "res://scenes/undercroftState2.tscn"
+fade_color = Color(1, 1, 1, 1)
+light_switch = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=621470535]
+position = Vector2(29, 43)
+shape = SubResource("RectangleShape2D_udn8c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=794587033]
+position = Vector2(36, 41)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+animation = &"throwSwitch"
+frame = 2
+frame_progress = 1.0
+
+[node name="Label" type="Label" parent="." unique_id=738493470]
+offset_left = -18.0
+offset_top = -53.0
+offset_right = 90.0
+offset_bottom = -1.0
+theme_type_variation = &"TooltipLabel"
+text = "E to activate"

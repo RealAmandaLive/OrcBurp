@@ -24,8 +24,8 @@
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="16_0dpew"]
 [ext_resource type="PackedScene" uid="uid://dmlv6462nbnby" path="res://scenes/gate/gate.tscn" id="19_pt2i3"]
 [ext_resource type="PackedScene" uid="uid://qkh7ccrm8si7" path="res://scenes/gate/trigger_button.tscn" id="20_47ik3"]
+[ext_resource type="PackedScene" uid="uid://cup63oaytir2i" path="res://scenes/end_level_switch.tscn" id="24_0dpew"]
 [ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="26_0dpew"]
-[ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="28_udn8c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sbk6k"]
 texture = ExtResource("1_08ffw")
@@ -675,47 +675,6 @@ size = Vector2(32, 669)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_g4v7s"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_minsa"]
-atlas = ExtResource("28_udn8c")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_exx6w"]
-atlas = ExtResource("28_udn8c")
-region = Rect2(0, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lhafn"]
-atlas = ExtResource("28_udn8c")
-region = Rect2(32, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lfurw"]
-atlas = ExtResource("28_udn8c")
-region = Rect2(64, 0, 32, 32)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_minsa")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 0.8,
-"texture": SubResource("AtlasTexture_exx6w")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lhafn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lfurw")
-}],
-"loop": 0,
-"name": &"throwSwitch",
-"speed": 5.0
-}]
-
 [node name="levelRoot" type="Node2D" unique_id=322404555]
 
 [node name="InfiniteParallaxBackground" parent="." unique_id=410498437 instance=ExtResource("1_5d5r4")]
@@ -843,9 +802,6 @@ scale = Vector2(0.5, 0.5)
 [node name="TinyFireVFX11" parent="lightVFX" unique_id=89207441 instance=ExtResource("4_mfnak")]
 position = Vector2(725, 635)
 scale = Vector2(0.5, 0.5)
-
-[node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("3_ydwlj")]
-position = Vector2(140, 692)
 
 [node name="Ladder" type="Area2D" parent="." unique_id=1996122522]
 position = Vector2(695, 232)
@@ -1033,18 +989,11 @@ buttons = [NodePath("../TriggerButtonC")]
 [node name="TriggerButtonC" parent="buttonsAndGates" unique_id=287766712 instance=ExtResource("20_47ik3")]
 position = Vector2(101, 1393)
 
-[node name="endLevelSwitch" type="Area2D" parent="." unique_id=396258242]
+[node name="endLevelSwitch" parent="." unique_id=646079175 instance=ExtResource("24_0dpew")]
 position = Vector2(1891, 1997)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="endLevelSwitch" unique_id=415212609]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="endLevelSwitch" unique_id=1053144098]
-position = Vector2(36, 41)
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_yf5fn")
-animation = &"throwSwitch"
-frame = 2
-frame_progress = 1.0
+[node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("3_ydwlj")]
+position = Vector2(140, 692)
 
 [node name="tempHUD" parent="." unique_id=1239800070 instance=ExtResource("26_0dpew")]
 unique_name_in_owner = true
