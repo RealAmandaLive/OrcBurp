@@ -157,7 +157,7 @@ func load_level(level_path: String, first_load: bool = false, fade_color: Color 
 	Main.data.levelName = level_path.get_file().get_basename()
 	current_level_root = load(level_path).instantiate()
 	p("loaded %s (%s)" % [level_path, Main.data.levelName])
-
+	
 	add_child(current_level_root)
 	current_level_root.name = "levelRoot"
 	_setup_level(current_level_root)
@@ -194,6 +194,10 @@ func _find_light_switch() -> LevelExit:
 
 func _setup_level(level_root: Node) -> void:
 	p("setting up level...")
+
+	var temp_hud: Node = level_root.get_node_or_null("tempHUD")
+	if temp_hud:
+		temp_hud.queue_free()
 
 	#connect apples
 	var apples = level_root.get_node_or_null("Apples")

@@ -14,8 +14,10 @@
 [ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock/gridlock_trigger_tile.tscn" id="12_ena1y"]
 [ext_resource type="Texture2D" uid="uid://xi8xkgnrls46" path="res://assets/Player/gut_butt1-Sheet.png" id="14_1b8xo"]
 [ext_resource type="Texture2D" uid="uid://dx0l3igha4652" path="res://assets/UI/project-icon.png" id="14_lhala"]
+[ext_resource type="Shader" uid="uid://te6i5hpffgaf" path="res://scenes/trigger_tile.gdshader" id="15_jpr2m"]
 [ext_resource type="PackedScene" uid="uid://c85ri8voce3r8" path="res://scenes/apple.tscn" id="16_sc5f4"]
 [ext_resource type="Script" uid="uid://b1v47klesm0x1" path="res://scripts/area-ko-player.gd" id="17_lgr5o"]
+[ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="18_pc170"]
 
 [sub_resource type="Curve2D" id="Curve2D_cqal4"]
 _data = {
@@ -31,9 +33,17 @@ size = Vector2(45, 48)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6ep0u"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jpr2m"]
+shader = ExtResource("15_jpr2m")
+shader_parameter/outline_width_min = 16.0
+shader_parameter/outline_width_max = 24.0
+shader_parameter/outline_color = Vector4(1, 1, 1, 1)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_s2tk1"]
 atlas = ExtResource("14_1b8xo")
 region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nnojf"]
 
 [node name="levelRoot" type="Node2D" unique_id=867802413]
 
@@ -140,11 +150,17 @@ shape = SubResource("WorldBoundaryShape2D_6ep0u")
 position = Vector2(419, 277)
 
 [node name="PointOfInterestTriggerTile" parent="." unique_id=905078554 instance=ExtResource("11_s2tk1")]
+material = SubResource("ShaderMaterial_jpr2m")
 position = Vector2(789, 542)
 detail_texture = SubResource("AtlasTexture_s2tk1")
 scroll_title = "Look, a thing!"
 description = "asd fjklasd kasjl dfjakls djfasdkl fhash fsadlf jsadkl jflasd jfasd fhalsjkdfjlaskh fwaeoicnoiwecansdnx,zasdf aljk fa ulwfajalksd fhweouf ablcajbcawioe ahsdf lajskhf jlasweuio lbb dsaflhasufa"
 
 [node name="Sprite2D" type="Sprite2D" parent="PointOfInterestTriggerTile" unique_id=1538125172]
-scale = Vector2(0.1, 0.1)
+material = SubResource("ShaderMaterial_nnojf")
+use_parent_material = true
+scale = Vector2(0.2, 0.2)
 texture = ExtResource("14_lhala")
+
+[node name="tempHUD" parent="." unique_id=1239800070 instance=ExtResource("18_pc170")]
+unique_name_in_owner = true

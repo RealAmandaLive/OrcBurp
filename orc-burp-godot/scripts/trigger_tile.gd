@@ -32,17 +32,22 @@ func _ready() -> void:
 	#interaction_zone.body_entered.connect(_on_interaction_zone_body_entered)
 	#interaction_zone.body_exited.connect(_on_interaction_zone_body_exited)
 	#pulse_timer.timeout.connect(_on_pulse_timer_timeout)
-	
-	if detail_texture:
-		detail_image.texture = detail_texture
-	scroll_title_label.text = scroll_title
-	description_label.text = description
-	
+		
 	if not target_sprite:
 		for n in get_children():
 			if n is Sprite2D:
 				target_sprite = n
 				break
+	if target_sprite:
+		target_sprite.use_parent_material = true
+		if not detail_texture:
+			detail_texture = target_sprite.texture
+	if material and material is ShaderMaterial:
+		(material as ShaderMaterial).set_shader_parameter("outline_color", sprite_flash_color)
+	if detail_texture:
+		detail_image.texture = detail_texture
+	scroll_title_label.text = scroll_title
+	description_label.text = description
 
 
 func _on_interaction_zone_body_entered(body: Node2D) -> void:

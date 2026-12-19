@@ -20,11 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="13_uk2cs"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="14_g56fr"]
 [ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="15_4428n"]
-[ext_resource type="Script" uid="uid://ck34npalynw2v" path="res://scripts/hud.gd" id="21_vveqn"]
-[ext_resource type="PackedScene" uid="uid://cwxjo1h6jo177" path="res://scenes/controls_hud.tscn" id="22_41s78"]
-[ext_resource type="PackedScene" uid="uid://dg20u65m3dgde" path="res://scenes/ui/healthGUI.tscn" id="23_36lpr"]
-[ext_resource type="FontFile" uid="uid://psrbjtoc002x" path="res://assets/Fonts/gijsuy-gijsuy-400.ttf" id="24_n1u8h"]
-[ext_resource type="Script" uid="uid://c5d8byhbqnra1" path="res://scripts/debug_stats.gd" id="25_jrc3x"]
+[ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="23_ikl7f"]
 [ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="27_1vat6"]
 [ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="28_c14tb"]
 
@@ -686,18 +682,6 @@ size = Vector2(32, 676)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5k86l"]
 size = Vector2(32, 564.7501)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r15af"]
-bg_color = Color(0.80784315, 0.16862746, 0.14117648, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_size = 5
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_minsa"]
 atlas = ExtResource("28_c14tb")
 region = Rect2(0, 0, 32, 32)
@@ -993,6 +977,17 @@ Vector2i(8, 6): ExtResource("15_4428n"),
 Vector2i(9, 6): ExtResource("14_g56fr")
 })
 
+[node name="TriggerTile" parent="." unique_id=905078554 instance=ExtResource("27_1vat6")]
+position = Vector2(552, 767)
+scroll_title = "Princess Ursella"
+description = "Here lies the Princess Ursella the Strong! She served as Chief Advisor to her brother in his role as King for 50 years!"
+sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="TriggerTile" unique_id=861991208]
+use_parent_material = true
+position = Vector2(-1, -119)
+texture = ExtResource("3_n51xs")
+
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("10_sdj6y")]
 position = Vector2(140, 692)
 
@@ -1055,75 +1050,6 @@ metadata/_edit_group_ = true
 position = Vector2(-7, 383.62494)
 shape = SubResource("RectangleShape2D_5k86l")
 
-[node name="tempHUD" type="CanvasLayer" parent="." unique_id=35240996]
-unique_name_in_owner = true
-visible = false
-script = ExtResource("21_vveqn")
-
-[node name="fade" type="ColorRect" parent="tempHUD" unique_id=656119185]
-modulate = Color(1, 1, 1, 0)
-light_mask = 0
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 9.0
-offset_right = 4.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
-[node name="controlsHUD" parent="tempHUD" unique_id=1941250957 instance=ExtResource("22_41s78")]
-offset_left = 1182.0
-offset_top = 228.0
-offset_right = 1222.0
-offset_bottom = 268.0
-
-[node name="healthGUI" parent="tempHUD" unique_id=598769528 instance=ExtResource("23_36lpr")]
-unique_name_in_owner = true
-
-[node name="ApplesCollected" type="Panel" parent="tempHUD" unique_id=313982570]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -150.0
-offset_top = 100.0
-offset_right = 150.0
-offset_bottom = 150.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r15af")
-
-[node name="appleLabel" type="Label" parent="tempHUD/ApplesCollected" unique_id=1938254400]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -123.0
-offset_top = -12.0
-offset_right = 123.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("24_n1u8h")
-theme_override_font_sizes/font_size = 24
-text = "Apples Collected: 0"
-
-[node name="DebugStats" type="Label" parent="tempHUD" unique_id=1719945233]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -468.0
-offset_bottom = 23.0
-grow_horizontal = 0
-text = "Debug: 0 burps, 0 toots, 0 jumps, 0 doubles, 0 traps, 0 deaths"
-horizontal_alignment = 2
-script = ExtResource("25_jrc3x")
-
 [node name="endLevelSwitch" type="Area2D" parent="." unique_id=396258242]
 position = Vector2(1891, 1997)
 
@@ -1137,12 +1063,5 @@ animation = &"throwSwitch"
 frame = 2
 frame_progress = 1.0
 
-[node name="TriggerTile" parent="." unique_id=905078554 instance=ExtResource("27_1vat6")]
-position = Vector2(552, 767)
-scroll_title = "Princess Ursella"
-description = "Here lies the Princess Ursella the Strong! She served as Chief Advisor to her brother in his role as King for 50 years!"
-sprite_flash_color = Color(1.7949125, 1.6174715, 0.7287898, 1)
-
-[node name="Sprite2D" type="Sprite2D" parent="TriggerTile" unique_id=861991208]
-position = Vector2(-1, -119)
-texture = ExtResource("3_n51xs")
+[node name="tempHUD" parent="." unique_id=1239800070 instance=ExtResource("23_ikl7f")]
+unique_name_in_owner = true

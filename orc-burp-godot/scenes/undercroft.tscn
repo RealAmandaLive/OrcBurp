@@ -19,16 +19,12 @@
 [ext_resource type="Script" uid="uid://bdxl3fiobls6m" path="res://scripts/tile_map_inits.gd" id="9_exx6w"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="10_r15af"]
 [ext_resource type="PackedScene" uid="uid://bflsgfeaj3op" path="res://scenes/ghost.tscn" id="11_5k86l"]
-[ext_resource type="Script" uid="uid://ck34npalynw2v" path="res://scripts/hud.gd" id="11_2237o"]
-[ext_resource type="PackedScene" uid="uid://cwxjo1h6jo177" path="res://scenes/controls_hud.tscn" id="11_ly76e"]
 [ext_resource type="PackedScene" uid="uid://phl2ejbd72da" path="res://scenes/rat.tscn" id="11_u2s5j"]
 [ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="12_lhafn"]
-[ext_resource type="PackedScene" uid="uid://dg20u65m3dgde" path="res://scenes/ui/healthGUI.tscn" id="12_sbk6k"]
-[ext_resource type="FontFile" uid="uid://psrbjtoc002x" path="res://assets/Fonts/gijsuy-gijsuy-400.ttf" id="14_5k86l"]
-[ext_resource type="Script" uid="uid://c5d8byhbqnra1" path="res://scripts/debug_stats.gd" id="15_5d5r4"]
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="16_0dpew"]
 [ext_resource type="PackedScene" uid="uid://dmlv6462nbnby" path="res://scenes/gate/gate.tscn" id="19_pt2i3"]
 [ext_resource type="PackedScene" uid="uid://qkh7ccrm8si7" path="res://scenes/gate/trigger_button.tscn" id="20_47ik3"]
+[ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="26_0dpew"]
 [ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="28_udn8c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sbk6k"]
@@ -679,18 +675,6 @@ size = Vector2(32, 669)
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_g4v7s"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r15af"]
-bg_color = Color(0.80784315, 0.16862746, 0.14117648, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-shadow_size = 5
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_minsa"]
 atlas = ExtResource("28_udn8c")
 region = Rect2(0, 0, 32, 32)
@@ -1026,75 +1010,6 @@ position = Vector2(569, 1181)
 [node name="ghost2" parent="enemies" unique_id=2138921631 instance=ExtResource("11_5k86l")]
 position = Vector2(1063, 1858)
 
-[node name="tempHUD" type="CanvasLayer" parent="." unique_id=35240996]
-unique_name_in_owner = true
-visible = false
-script = ExtResource("11_2237o")
-
-[node name="fade" type="ColorRect" parent="tempHUD" unique_id=656119185]
-modulate = Color(1, 1, 1, 0)
-light_mask = 0
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 4.0
-offset_top = 9.0
-offset_right = 4.0
-offset_bottom = 9.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
-[node name="controlsHUD" parent="tempHUD" unique_id=1941250957 instance=ExtResource("11_ly76e")]
-offset_left = 1182.0
-offset_top = 228.0
-offset_right = 1222.0
-offset_bottom = 268.0
-
-[node name="healthGUI" parent="tempHUD" unique_id=598769528 instance=ExtResource("12_sbk6k")]
-unique_name_in_owner = true
-
-[node name="ApplesCollected" type="Panel" parent="tempHUD" unique_id=313982570]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -150.0
-offset_top = 100.0
-offset_right = 150.0
-offset_bottom = 150.0
-grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r15af")
-
-[node name="appleLabel" type="Label" parent="tempHUD/ApplesCollected" unique_id=1938254400]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -123.0
-offset_top = -12.0
-offset_right = 123.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("14_5k86l")
-theme_override_font_sizes/font_size = 24
-text = "Apples Collected: 0"
-
-[node name="DebugStats" type="Label" parent="tempHUD" unique_id=1719945233]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -468.0
-offset_bottom = 23.0
-grow_horizontal = 0
-text = "Debug: 0 burps, 0 toots, 0 jumps, 0 doubles, 0 traps, 0 deaths"
-horizontal_alignment = 2
-script = ExtResource("15_5d5r4")
-
 [node name="buttonsAndGates" type="Node2D" parent="." unique_id=2065334187]
 
 [node name="GateA" parent="buttonsAndGates" unique_id=545575167 node_paths=PackedStringArray("buttons") instance=ExtResource("19_pt2i3")]
@@ -1130,3 +1045,6 @@ sprite_frames = SubResource("SpriteFrames_yf5fn")
 animation = &"throwSwitch"
 frame = 2
 frame_progress = 1.0
+
+[node name="tempHUD" parent="." unique_id=1239800070 instance=ExtResource("26_0dpew")]
+unique_name_in_owner = true
