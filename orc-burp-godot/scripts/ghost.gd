@@ -19,9 +19,12 @@ func _on_timer_timeout() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player:
-		body.take_damage(DAMAGE)
-
+	if body is not Player:
+		return
+		
+	# Immobilize first since take_damage will initiate iframes and prevent immobilization from ever triggering
+	body.immobilize()
+	body.take_damage(DAMAGE)
 
 func apply_knockback(horizontal_force:float) -> void:
 	knockback_applier.start(horizontal_force)

@@ -52,6 +52,10 @@ var remaining_iframe_time: float = 0.0
 var last_walk_dir: float = 1.0
 var current_speed_boost: float = 0.0
 
+var immobilized:bool:
+	get:
+		return not _immobilization_timer.is_stopped()
+		
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var landingFX: CPUParticles2D = $LandingFX
 @onready var landingSound: AudioStreamPlayer2D = $LandingSound
@@ -67,6 +71,8 @@ var current_speed_boost: float = 0.0
 @onready var climbingSound: AudioStreamPlayer2D = $ClimbingSound
 @onready var stairs_ground_detector: RayCast2D = %StairsGroundDetector
 @onready var stairs_detector: RayCast2D = %StairsDetector
+
+@onready var _immobilization_timer: Timer = %ImmobilizationTimer
 
 
 func p(args): print_rich("[bgcolor=green][color=black]Player : ", args)
@@ -139,6 +145,9 @@ func _physics_process(delta: float) -> void:
 	was_on_floor_last_frame = is_on_floor_now
 
 func _process_input(delta:float, is_on_floor_now:bool) -> void:
+	if immobilized:
+		return
+		
 	## DIRECTION
 	var direction := Input.get_axis("left", "right")
 	if direction:
@@ -453,7 +462,15 @@ func toot() -> void:
 			toot_particles.color_initial_ramp = costume.toot_gradient.gradient
 	toot_particles.emitting = true
 
-
+func immobilize() -> void:
+	# Don't refresh timer if already immobilized
+	# Don't trigger immobilization during iframes
+	if not can_take_damage or not _immobilization_timer.is_stopped():
+		return
+	
+	velocity = Vector2.ZERO	
+	_immobilization_timer.start()
+	
 func _on_toot_timer_timeout() -> void:
 	can_toot = true
 	can_take_damage = true

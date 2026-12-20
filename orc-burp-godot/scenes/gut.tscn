@@ -526,6 +526,11 @@ unique_name_in_owner = true
 wait_time = 3.0
 one_shot = true
 
+[node name="ImmobilizationTimer" type="Timer" parent="." unique_id=1964064802]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true
+
 [node name="CostumeSprite" type="Sprite2D" parent="." unique_id=1564200387]
 position = Vector2(5, -30)
 scale = Vector2(2, 2)
