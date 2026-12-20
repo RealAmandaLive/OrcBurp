@@ -20,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://ba6ao30btfq8k" path="res://assets/Audio/SFX/damage-1.wav" id="15_nkjqi"]
 [ext_resource type="AudioStream" uid="uid://dl0iatxo3ljll" path="res://assets/Audio/SFX/damage-2.wav" id="16_83d0j"]
 [ext_resource type="AudioStream" uid="uid://ciiegindeus00" path="res://assets/Audio/SFX/damage-3.wav" id="17_1kcfs"]
+[ext_resource type="Script" uid="uid://dtqab0j8qs3xi" path="res://scripts/container_sweeper.gd" id="21_t5wrc"]
 
 [sub_resource type="Curve" id="Curve_lqax3"]
 _data = [Vector2(0, 1), 0.0, -0.042799283, 0, 0, Vector2(0.9897959, 0), 0.06840326, 0.0, 0, 0]
@@ -404,6 +405,8 @@ collision_mask = 49
 floor_max_angle = 1.0471976
 floor_snap_length = 16.0
 script = ExtResource("1_mq6y6")
+_burp_loot_reach = Vector2(250, 50)
+_toot_loot_reach = Vector2(200, 50)
 
 [node name="TootParticles" type="CPUParticles2D" parent="." unique_id=489928265]
 position = Vector2(0, 16)
@@ -540,3 +543,8 @@ hframes = 3
 [node name="DamageSound" type="AudioStreamPlayer2D" parent="." unique_id=80583310]
 stream = SubResource("AudioStreamRandomizer_eslq1")
 bus = &"SFX"
+
+[node name="LootContainerSweeper" type="Node" parent="." unique_id=499268737]
+unique_name_in_owner = true
+script = ExtResource("21_t5wrc")
+metadata/_custom_type_script = "uid://dtqab0j8qs3xi"

@@ -16,34 +16,36 @@ func _ready() -> void:
 	if Main.data.is_item_taken(self):
 		hide()
 		queue_free()
-		
+	
+func trigger() -> void:
+	if currentlyOpen: return # can only be opened once
+	
+	currentlyOpen = true
+	
+	# play a sound effect
+	if $openSound: $openSound.play()
+	
+	# make chest vanish but wait around while we play the sound
+	if $Sprite2D: $Sprite2D.hide()
+	
+	# spawn a (non loot) particle effect
+	if always_spawn_this: 
+		var fx = always_spawn_this.instantiate()
+		fx.global_position = global_position
+		get_parent().add_child.call_deferred(fx)
+
+	# spawn stuff outside this event to prevent errors
+	_loot_spawner.spawn.call_deferred(position, get_parent())
+	
+	Main.data.record_item_taken(self)
+	
+	# destroy self but wait for enough time to play the sound in full
+	await get_tree().create_timer(2.0).timeout
+	queue_free()
+			
 func _on_body_entered(body: Node2D) -> void:
-		
-		if currentlyOpen: return # can only be opened once
-		
 		# TODO: maybe we should check that this truly is the player
 		# however this area2d has a collision mask of 2 (player only)
-		print(body.name+" is opening a treasure chest!")
-		currentlyOpen = true
-		
-		# play a sound effect
-		if $openSound: $openSound.play()
-		
-		# make chest vanish but wait around while we play the sound
-		if $Sprite2D: $Sprite2D.hide()
-		
-		# spawn a (non loot) particle effect
-		if always_spawn_this: 
-			var fx = always_spawn_this.instantiate()
-			fx.global_position = global_position
-			get_parent().add_child.call_deferred(fx)
-	
-		# spawn stuff outside this event to prevent errors
-		_loot_spawner.spawn.call_deferred(position, get_parent())
-		
-		Main.data.record_item_taken(self)
-		
-		# destroy self but wait for enough time to play the sound in full
-		await get_tree().create_timer(2.0).timeout
-		queue_free()
-	
+		if not currentlyOpen:
+			print(body.name+ " is opening a treasure chest!")
+			trigger()

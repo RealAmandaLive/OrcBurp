@@ -35,6 +35,9 @@ var exploding_barrel_scene = preload("res://assets/Particles/exploding_barrel.ts
 
 @export var speed_boost := 200
 
+@export var _burp_loot_reach:Vector2 = Vector2(100.0, 10.0)
+@export var _toot_loot_reach:Vector2 = Vector2(100.0,10.0)
+
 var active_costume: CostumeData = null
 var player_state = PlayerStates.IDLE: set = _set_state
 var alive: bool = true
@@ -73,6 +76,7 @@ var immobilized:bool:
 @onready var stairs_detector: RayCast2D = %StairsDetector
 
 @onready var _immobilization_timer: Timer = %ImmobilizationTimer
+@onready var _container_sweeper: ContainerSweeper = %LootContainerSweeper
 
 
 func p(args): print_rich("[bgcolor=green][color=black]Player : ", args)
@@ -461,6 +465,8 @@ func toot() -> void:
 		if costume.toot_gradient:
 			toot_particles.color_initial_ramp = costume.toot_gradient.gradient
 	toot_particles.emitting = true
+	
+	_container_sweeper.loot_sweep(global_position, _toot_loot_reach, Vector2(-last_walk_dir, 0.0))
 
 func immobilize() -> void:
 	# Don't refresh timer if already immobilized
@@ -513,6 +519,9 @@ func burp(direction: float) -> void:
 	if signf(direction) >= 0.0:
 		burp_instance.rotation = PI
 		burp_instance.direction = 1.0
+		
+	_container_sweeper.loot_sweep(global_position, _burp_loot_reach, Vector2(last_walk_dir, 0.0))
+	
 	burp_hit_check(direction)
 
 func _on_burp_timer_timeout() -> void:

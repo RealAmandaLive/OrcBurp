@@ -18,24 +18,27 @@ func _ready() -> void:
 		_open_chest()
 
 func _on_body_entered(body: Node2D) -> void:
-		
-		if currentlyOpen: return # can only be opened once
-		
-		# TODO: maybe we should check that this truly is the player
-		# however this area2d has a collision mask of 2 (player only)
+	# TODO: maybe we should check that this truly is the player
+	# however this area2d has a collision mask of 2 (player only)
+	if not currentlyOpen:
 		print(body.name+" is opening a treasure chest!")
-		currentlyOpen = true
-		
-		# play a sound effect
-		if $openSound: $openSound.play()
-		
-		_open_chest()
-	
-		# spawn stuff outside this event to prevent errors
-		_loot_spawner.spawn.call_deferred(position, get_parent())
-		
-		Main.data.record_item_taken(self)
+		trigger()
 
+func trigger() -> void:
+	if currentlyOpen: return # can only be opened once
+	
+	currentlyOpen = true
+	
+	# play a sound effect
+	if $openSound: $openSound.play()
+	
+	_open_chest()
+
+	# spawn stuff outside this event to prevent errors
+	_loot_spawner.spawn.call_deferred(position, get_parent())
+	
+	Main.data.record_item_taken(self)
+		
 func _open_chest() -> void:
 	# trigger the chest opening animation
 	if $AnimatedSprite2D: $AnimatedSprite2D.play("open")
