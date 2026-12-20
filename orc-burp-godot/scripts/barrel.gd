@@ -1,6 +1,9 @@
 class_name Barrel extends Area2D
 
+# if true, just walking nearby is enough to trigger the chest/barrel/crate
+# if false, then you need to toot or burp it open
 @export var destroyed_if_gut_walks_near = false
+
 @export var loot_config:LootTable
 @export var always_spawn_this:PackedScene
 @onready var _loot_spawner: LootSpawner = $LootSpawner
