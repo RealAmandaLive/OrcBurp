@@ -77,3 +77,4 @@ text = "E to activate"
 stream = ExtResource("3_40li2")
 volume_db = 6.0
 pitch_scale = 0.5
+bus = &"SFX"

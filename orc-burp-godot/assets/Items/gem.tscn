@@ -14,6 +14,7 @@ gold_amount = 3
 
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="." unique_id=681979350]
 stream = ExtResource("2_yqhvy")
+bus = &"SFX"
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=212879617]
 collision_layer = 0

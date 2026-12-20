@@ -16,6 +16,7 @@ inventory_item_id = "apple"
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="." unique_id=102407578]
 stream = ExtResource("2_f026x")
 volume_db = -40.0
+bus = &"SFX"
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=212879617]
 collision_layer = 0

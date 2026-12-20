@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://dcj8sudacr0hx"]
 
 [ext_resource type="Script" uid="uid://ct1dsosdmg4iv" path="res://scripts/gridlock_puzzle.gd" id="1_j8qjq"]
-[ext_resource type="AudioStream" uid="uid://bprg1j15j4n4k" path="res://assets/Player/orc-sounds/toot-tiny.wav" id="2_6osue"]
-[ext_resource type="AudioStream" uid="uid://b3d3wkyhfft3f" path="res://assets/Audio/SFX/splat.wav" id="3_ui5xj"]
 [ext_resource type="Texture2D" uid="uid://cb5wu7xj2ln44" path="res://assets/Items/key.png" id="4_h5rmh"]
 [ext_resource type="Texture2D" uid="uid://b5yb3nsk6mt6b" path="res://assets/Environment/Tilemap32x32.png" id="4_n00mx"]
 [ext_resource type="Texture2D" uid="uid://d0sbeqpj3ek8v" path="res://assets/Gridlock/GridlockBrickCrackOverlayA160x80.png" id="4_nff62"]
@@ -231,15 +229,15 @@ tracks/5/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_ui5xj")
+"stream": ExtResource("12_nkvt5")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_ui5xj")
+"stream": ExtResource("12_nkvt5")
 }, {
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("3_ui5xj")
+"stream": ExtResource("12_nkvt5")
 }],
 "times": PackedFloat32Array(0.6666667, 1.4166667, 2.0833335)
 }
@@ -506,16 +504,19 @@ color_ramp = SubResource("Gradient_iynve")
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_myu4a")
 pitch_scale = 0.5
+bus = &"SFX"
 
 [node name="CollisionSound" type="AudioStreamPlayer2D" parent="." unique_id=836726963]
 unique_name_in_owner = true
 stream = ExtResource("12_nkvt5")
 pitch_scale = 0.4
+bus = &"SFX"
 
 [node name="KeyBounceSound" type="AudioStreamPlayer2D" parent="." unique_id=1523609203]
 unique_name_in_owner = true
 stream = ExtResource("10_rrix6")
 pitch_scale = 0.6
+bus = &"SFX"
 
 [node name="Key" type="RigidBody2D" parent="." unique_id=1033252304]
 position = Vector2(104, 354)
@@ -547,11 +548,13 @@ libraries/ = SubResource("AnimationLibrary_ui5xj")
 playback_auto_capture = false
 
 [node name="WinSound" type="AudioStreamPlayer2D" parent="Winning" unique_id=2137763356]
-stream = ExtResource("2_6osue")
+stream = ExtResource("12_nkvt5")
 pitch_scale = 0.5
+bus = &"SFX"
 
 [node name="WinSound2" type="AudioStreamPlayer2D" parent="Winning" unique_id=325861561]
 pitch_scale = 0.5
+bus = &"SFX"
 
 [node name="AnimatedKey" type="Sprite2D" parent="Winning" unique_id=357926528]
 position = Vector2(945, 511)
@@ -571,8 +574,8 @@ a key to"
 [node name="Label Bottom" type="Label" parent="Winning" unique_id=709854832]
 offset_left = 934.0
 offset_top = 352.0
-offset_right = 1649.0
-offset_bottom = 712.00824
+offset_right = 1649.0002
+offset_bottom = 712.0083
 theme_type_variation = &"HeaderLarge"
 theme_override_constants/outline_size = 64
 theme_override_font_sizes/font_size = 100

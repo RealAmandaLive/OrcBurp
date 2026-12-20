@@ -6,7 +6,23 @@
 [ext_resource type="PackedScene" uid="uid://cx1frvvpyu87w" path="res://scenes/ui/main_menu.tscn" id="7_o6xl0"]
 [ext_resource type="Script" uid="uid://c4xanjeq74cpd" path="res://scripts/pause_node.gd" id="7_tipki"]
 [ext_resource type="Script" uid="uid://b6a7a13ftdbup" path="res://scripts/inventory_node.gd" id="8_85g3d"]
+[ext_resource type="AudioStream" uid="uid://b45ddfy03ryfl" path="res://assets/Audio/Music/ORChard.ogg" id="8_choun"]
+[ext_resource type="Script" uid="uid://c7m6mo1rw4teh" path="res://scripts/background_music.gd" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://b6fea3qf5x286" path="res://scenes/ui/inventory_ui.tscn" id="9_85g3d"]
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_85g3d"]
+clip_count = 1
+clip_0/name = &"orchard"
+clip_0/stream = ExtResource("8_choun")
+clip_0/auto_advance = 0
+_transitions = {
+Vector2i(-1, -1): {
+"fade_beats": 2.0,
+"fade_mode": 3,
+"from_time": 0,
+"to_time": 1
+}
+}
 
 [node name="main" type="Node2D" unique_id=576664166]
 script = ExtResource("1_0wfyh")
@@ -29,3 +45,10 @@ script = ExtResource("8_85g3d")
 visible = false
 
 [node name="MainMenu" parent="." unique_id=456276001 instance=ExtResource("7_o6xl0")]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=568634747]
+process_mode = 3
+stream = SubResource("AudioStreamInteractive_85g3d")
+autoplay = true
+bus = &"Music"
+script = ExtResource("8_tipki")

@@ -28,8 +28,10 @@ shape = SubResource("RectangleShape2D_l7t1d")
 process_mode = 3
 stream = ExtResource("3_ur557")
 volume_db = -6.0
+bus = &"SFX"
 
 [node name="RearmSFX" type="AudioStreamPlayer2D" parent="." unique_id=1332075725]
 process_mode = 3
 stream = ExtResource("4_xe5g4")
 volume_db = -12.0
+bus = &"SFX"

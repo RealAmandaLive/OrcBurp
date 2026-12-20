@@ -122,6 +122,7 @@ scale = Vector2(1, 1)
 stream = ExtResource("8_8g4ke")
 volume_db = -14.093
 autoplay = true
+bus = &"SFX"
 
 [node name="Hazards" type="Node2D" parent="." unique_id=1505172853]
 position = Vector2(881, 535)
@@ -133,6 +134,7 @@ position = Vector2(-35, -32.5)
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Hazards/steamHazard" unique_id=216973596]
 stream = SubResource("AudioStreamRandomizer_8g4ke")
 volume_db = -14.094
+bus = &"SFX"
 
 [node name="Apples" type="Node2D" parent="." unique_id=1166098253]
 

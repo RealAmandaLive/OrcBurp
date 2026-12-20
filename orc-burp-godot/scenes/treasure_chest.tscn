@@ -104,6 +104,7 @@ shape = SubResource("RectangleShape2D_kdu0b")
 
 [node name="openSound" type="AudioStreamPlayer2D" parent="." unique_id=1843778431]
 stream = ExtResource("3_4lyqs")
+bus = &"SFX"
 
 [node name="LootSpawner" type="Node" parent="." unique_id=1799556324]
 script = ExtResource("5_tymi3")

@@ -23,7 +23,9 @@ shape = SubResource("RectangleShape2D_iynve")
 [node name="OpenSFX" type="AudioStreamPlayer2D" parent="." unique_id=1481111769]
 stream = ExtResource("3_7pidu")
 pitch_scale = 0.5
+bus = &"SFX"
 
 [node name="CloseSFX" type="AudioStreamPlayer2D" parent="." unique_id=1789377151]
 stream = ExtResource("3_7pidu")
 pitch_scale = 0.5
+bus = &"SFX"

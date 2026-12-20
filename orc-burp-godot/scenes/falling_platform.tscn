@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://wdb7y4ibf4mx" path="res://scripts/falling_platform.gd" id="1_eyv7q"]
 [ext_resource type="Texture2D" uid="uid://bh46qxa8t3hee" path="res://assets/Environment/beam32x10.png" id="1_l3rcd"]
+[ext_resource type="AudioStream" uid="uid://blc12owdq08bu" path="res://assets/Audio/SFX/crinkleRoughPaper.wav" id="3_rehgp"]
+[ext_resource type="AudioStream" uid="uid://b4q5u0e2v6kuc" path="res://assets/Audio/SFX/fall_1.wav" id="4_4u4ee"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(64, 20)
@@ -35,6 +37,17 @@ shape = SubResource("RectangleShape2D_57qmd")
 [node name="ReappearTimer" type="Timer" parent="." unique_id=289538004]
 wait_time = 30.0
 one_shot = true
+
+[node name="ShakingSFX" type="AudioStreamPlayer2D" parent="." unique_id=788194817]
+stream = ExtResource("3_rehgp")
+volume_db = -12.0
+pitch_scale = 0.8
+bus = &"SFX"
+
+[node name="FallSFX" type="AudioStreamPlayer2D" parent="." unique_id=1600812821]
+stream = ExtResource("4_4u4ee")
+volume_db = -12.0
+bus = &"SFX"
 
 [connection signal="body_entered" from="playerDetectionZone" to="." method="_on_player_detection_zone_body_entered"]
 [connection signal="body_exited" from="playerDetectionZone" to="." method="_on_player_detection_zone_body_exited"]

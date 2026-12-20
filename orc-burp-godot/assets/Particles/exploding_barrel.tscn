@@ -36,6 +36,7 @@ shape = SubResource("RectangleShape2D_kdu0b")
 
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="top-lid" unique_id=1053447531]
 stream = ExtResource("5_bfs8j")
+bus = &"SFX"
 
 [node name="bottom-lid" type="RigidBody2D" parent="." unique_id=673359194]
 position = Vector2(0, 4)
@@ -75,6 +76,7 @@ shape = SubResource("RectangleShape2D_51wqt")
 
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="wood-plank" unique_id=1381875862]
 stream = ExtResource("5_bfs8j")
+bus = &"SFX"
 
 [node name="wood-plank2" type="RigidBody2D" parent="." unique_id=1412584557]
 position = Vector2(0, 2)
@@ -162,6 +164,7 @@ shape = SubResource("RectangleShape2D_qtfpr")
 
 [node name="bounceSound" type="AudioStreamPlayer2D" parent="wood-block" unique_id=845667285]
 stream = ExtResource("5_bfs8j")
+bus = &"SFX"
 
 [node name="wood-block2" type="RigidBody2D" parent="." unique_id=963862194]
 position = Vector2(20, 2)

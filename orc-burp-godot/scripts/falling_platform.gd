@@ -15,6 +15,8 @@ var shake_timer: float = 0
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var initial_sprite_pos: Vector2 = sprite.position
 @onready var reappear_timer: Timer = $ReappearTimer
+@onready var shaking_sfx: AudioStreamPlayer2D = $ShakingSFX
+@onready var fall_sfx: AudioStreamPlayer2D = $FallSFX
 
 var initial_gpos: Vector2
 
@@ -38,18 +40,21 @@ func _physics_process(delta: float) -> void:
 			sprite.rotation = 0
 			is_falling = true
 			reappear_timer.start()
+			fall_sfx.play()
 			#$CollisionShape2D.disabled = true
 
 func _on_player_detection_zone_body_entered(body: Node2D) -> void:
 	if body is Player and not is_triggered:
 		is_triggered = true
 		shake_timer = shake_duration
+		shaking_sfx.play()
 
 func _on_player_detection_zone_body_exited(body: Node2D) -> void:
 	if body is Player and not is_falling and cancel_on_exit:
 		is_triggered = false
 		sprite.position = initial_sprite_pos
 		sprite.rotation = 0
+		shaking_sfx.stop()
 
 func _on_reappear_timeout() -> void:
 	var t = create_tween()
