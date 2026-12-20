@@ -1,8 +1,8 @@
 class_name Barrel extends Area2D
 
+@export var destroyed_if_gut_walks_near = false
 @export var loot_config:LootTable
 @export var always_spawn_this:PackedScene
-
 @onready var _loot_spawner: LootSpawner = $LootSpawner
 
 var currentlyOpen = false
@@ -44,8 +44,12 @@ func trigger() -> void:
 	queue_free()
 			
 func _on_body_entered(body: Node2D) -> void:
-		# TODO: maybe we should check that this truly is the player
-		# however this area2d has a collision mask of 2 (player only)
-		if not currentlyOpen:
-			print(body.name+ " is opening a treasure chest!")
-			trigger()
+	# ignore the player standing nearby and
+	# do nothing if (so only burps and toots destroy)
+	if not destroyed_if_gut_walks_near: return
+	
+	# TODO: maybe we should check that this truly is the player
+	# however this area2d has a collision mask of 2 (player only)
+	if not currentlyOpen:
+		print(body.name+ " is opening a treasure chest!")
+		trigger()
