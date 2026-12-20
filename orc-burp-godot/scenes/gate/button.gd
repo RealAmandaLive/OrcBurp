@@ -12,6 +12,7 @@ signal rearmed
 @export var can_toggle: bool = false
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 var starting_region: Rect2
 
@@ -19,12 +20,14 @@ var starting_region: Rect2
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	starting_region = sprite_2d.region_rect
+	_update_sprite.call_deferred()
 
 func _on_body_entered(_body) -> void:
 	if not is_triggered:
 		is_triggered = true
 		_update_sprite()
 		triggered.emit()
+		sfx.play()
 		if rearm_seconds > 0.0:
 			get_tree().create_timer(rearm_seconds).timeout.connect(_rearm)
 	elif can_toggle:
@@ -35,12 +38,10 @@ func _rearm() -> void:
 		is_triggered = false
 		_update_sprite()
 		rearmed.emit()
+		sfx.play(0.6)
 
 func _update_sprite() -> void:
 	if is_triggered:
-		sprite_2d.region_rect = Rect2(starting_region)
-		sprite_2d.region_rect.size.y = starting_region.size.y / 2.0
-		sprite_2d.offset.y = starting_region.size.y - sprite_2d.region_rect.size.y
+		sprite_2d.frame = 1
 	else:
-		sprite_2d.region_rect = Rect2(starting_region)
-		sprite_2d.offset.y = 0.0
+		sprite_2d.frame = 0
