@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://crvrxy00jbvb4" path="res://scenes/gate/gate.gd" id="1_316ya"]
 [ext_resource type="Texture2D" uid="uid://c00pkguviuhi4" path="res://assets/Environment/gate.png" id="2_7pidu"]
+[ext_resource type="AudioStream" uid="uid://da14gba3em3tm" path="res://assets/Audio/SFX/brickNoise4.wav" id="3_7pidu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iynve"]
 size = Vector2(52, 128)
 
 [node name="Gate" type="StaticBody2D" unique_id=545575167 node_paths=PackedStringArray("buttons")]
 script = ExtResource("1_316ya")
-buttons = [NodePath("")]
+buttons = [null]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1939782106]
 position = Vector2(0, -64)
@@ -18,3 +19,11 @@ texture = ExtResource("2_7pidu")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=321898642]
 position = Vector2(-2, -64)
 shape = SubResource("RectangleShape2D_iynve")
+
+[node name="OpenSFX" type="AudioStreamPlayer2D" parent="." unique_id=1481111769]
+stream = ExtResource("3_7pidu")
+pitch_scale = 0.5
+
+[node name="CloseSFX" type="AudioStreamPlayer2D" parent="." unique_id=1789377151]
+stream = ExtResource("3_7pidu")
+pitch_scale = 0.5

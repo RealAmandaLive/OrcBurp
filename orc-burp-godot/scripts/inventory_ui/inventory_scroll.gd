@@ -21,6 +21,8 @@ func set_items(items):
 	var keys = items.keys()
 	
 	for i in range(keys.size()):
+		if i >= item_slots.size():
+			break
 		var item_slot = item_slots[i]
 		var item_data = ItemDb.get_item(keys[i])
 		var item = {

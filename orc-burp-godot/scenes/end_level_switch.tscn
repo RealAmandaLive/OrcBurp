@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="1_kxuns"]
 [ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="2_40li2"]
+[ext_resource type="AudioStream" uid="uid://dnxgh6v7ecrjd" path="res://assets/Audio/SFX/lidCloseCeramic1.wav" id="3_40li2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_udn8c"]
 size = Vector2(105, 128)
@@ -71,3 +72,8 @@ offset_right = 90.0
 offset_bottom = -1.0
 theme_type_variation = &"TooltipLabel"
 text = "E to activate"
+
+[node name="ActivateSFX" type="AudioStreamPlayer2D" parent="." unique_id=2015384211]
+stream = ExtResource("3_40li2")
+volume_db = 6.0
+pitch_scale = 0.5

@@ -5,14 +5,15 @@ signal triggered
 signal rearmed
 
 ## If this is is set to zero, the button will never re-arm
-@export var rearm_seconds: float = 1.0
+@export var rearm_seconds: float = 2.0
 ## Is the button currently in the triggered state?
 @export var is_triggered: bool = false
 ## If the player steps on the button while it's triggered, does it rearm?
 @export var can_toggle: bool = false
 
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var sfx: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var trigger_sfx: AudioStreamPlayer2D = $TriggerSFX
+@onready var rearm_sfx: AudioStreamPlayer2D = $RearmSFX
 
 var starting_region: Rect2
 
@@ -27,7 +28,7 @@ func _on_body_entered(_body) -> void:
 		is_triggered = true
 		_update_sprite()
 		triggered.emit()
-		sfx.play()
+		trigger_sfx.play()
 		if rearm_seconds > 0.0:
 			get_tree().create_timer(rearm_seconds).timeout.connect(_rearm)
 	elif can_toggle:
@@ -38,7 +39,7 @@ func _rearm() -> void:
 		is_triggered = false
 		_update_sprite()
 		rearmed.emit()
-		sfx.play(0.6)
+		rearm_sfx.play()
 
 func _update_sprite() -> void:
 	if is_triggered:

@@ -16,6 +16,9 @@ extends StaticBody2D
 ## How long should the gate take to move when opening and closing?
 @export var tween_seconds: float = 0.5
 
+@onready var open_sfx: AudioStreamPlayer2D = $OpenSFX
+@onready var close_sfx: AudioStreamPlayer2D = $CloseSFX
+
 var tween: Tween
 var starting_pos: Vector2
 
@@ -52,11 +55,13 @@ func open() -> void:
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_EXPO)
 	tween.tween_property(self, "position", starting_pos + open_offset, tween_seconds)
+	open_sfx.play()
 	await tween.finished
 
 func close() -> void:
 	if tween and tween.is_running():
 		tween.stop()
+	close_sfx.play()
 	tween = create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)
 	tween.set_trans(Tween.TRANS_EXPO)

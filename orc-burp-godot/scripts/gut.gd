@@ -253,9 +253,9 @@ func _is_on_one_way_floor() -> bool:
 	var body: TileMapLayer = last_collision.get_collider()
 	var map_coords: Vector2i = body.local_to_map(body.to_local(last_collision.get_position()))
 	var tile_data: TileData = body.get_cell_tile_data(map_coords)
-	if not tile_data or tile_data.get_collision_polygons_count(0) == 0:
+	if not tile_data or tile_data.get_collision_polygons_count(1) == 0:
 		return false
-	return tile_data.is_collision_polygon_one_way(0, 0)
+	return tile_data.is_collision_polygon_one_way(1, 0)
 
 
 func _set_state(state: PlayerStates) -> void:

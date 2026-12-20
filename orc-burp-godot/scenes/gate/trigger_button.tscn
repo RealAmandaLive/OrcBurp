@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://nt65kagef0cy" path="res://scenes/gate/button.gd" id="1_t30rn"]
 [ext_resource type="Texture2D" uid="uid://di5neoxvq11j8" path="res://assets/Items/buttonFLOOR.png" id="2_t30rn"]
-[ext_resource type="AudioStream" uid="uid://cdlq6dfk2min6" path="res://assets/Audio/SFX/treasure-chest-open.wav" id="3_ur557"]
+[ext_resource type="AudioStream" uid="uid://dnxgh6v7ecrjd" path="res://assets/Audio/SFX/lidCloseCeramic1.wav" id="3_ur557"]
+[ext_resource type="AudioStream" uid="uid://bc6cghx0t3tq8" path="res://assets/Audio/SFX/lidCloseCeramic2.wav" id="4_xe5g4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l7t1d"]
 size = Vector2(50, 30)
@@ -23,7 +24,12 @@ region_rect = Rect2(0.051841736, 17, 31.948158, 14.906227)
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_l7t1d")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2111254293]
+[node name="TriggerSFX" type="AudioStreamPlayer2D" parent="." unique_id=2111254293]
 process_mode = 3
 stream = ExtResource("3_ur557")
-pitch_scale = 2.0
+volume_db = -6.0
+
+[node name="RearmSFX" type="AudioStreamPlayer2D" parent="." unique_id=1332075725]
+process_mode = 3
+stream = ExtResource("4_xe5g4")
+volume_db = -12.0
