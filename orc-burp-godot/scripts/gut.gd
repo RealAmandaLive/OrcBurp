@@ -88,7 +88,57 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if !alive:
 		return
+	
+	if stairs_detector.is_colliding() and stairs_ground_detector.is_colliding() and not Input.is_action_pressed("climb"):
+		set_collision_mask_value(6 , false)
+	else:
+		set_collision_mask_value(6 , true)
+	
+	var is_on_floor_now := is_on_floor()
+	
+	_process_input(delta, is_on_floor_now)
 
+
+	## STATE DETERMINATION
+	if (
+		player_state == PlayerStates.TOOTING 
+		or player_state == PlayerStates.BURPING 
+		or player_state == PlayerStates.DAMAGE_IFRAMES
+	):
+		pass
+	elif velocity == Vector2.ZERO:
+		player_state = PlayerStates.IDLE
+	elif velocity.x != 0 and velocity.y == 0:
+		player_state = PlayerStates.WALKING
+	elif velocity.y != 0 and not climbing: 
+		player_state = PlayerStates.JUMPING
+	elif velocity.y != 0 and climbing:
+		player_state = PlayerStates.CLIMBING
+	elif velocity.y != 0 and can_double_jump: 
+		player_state = PlayerStates.DOUBLEJUMPING
+
+	## FOOTSTEPS
+	if player_state == PlayerStates.WALKING and is_on_floor_now:
+		if not walkingSound.playing: # don't play too often
+			walkingSound.play() # uses random pitch variation
+
+	## LADDER FOOTSTEPS
+	if player_state == PlayerStates.CLIMBING:
+		if not climbingSound.playing:
+			climbingSound.play()
+			
+	## GRAVITY
+	if not can_climb and player_state != PlayerStates.TOOTING:
+		velocity += get_gravity() * delta
+	elif can_climb and not climbing:
+		velocity.y = 0
+		player_state = PlayerStates.ON_LADDER
+
+	move_and_slide()
+	
+	was_on_floor_last_frame = is_on_floor_now
+
+func _process_input(delta:float, is_on_floor_now:bool) -> void:
 	## DIRECTION
 	var direction := Input.get_axis("left", "right")
 	if direction:
@@ -96,7 +146,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED * DECEL_FACTOR * delta * remap(absf(velocity.x), 0.0, 300.0, 1.0, DECEL_SCALE_FACTOR))
 
-	
 	if signf(direction) == 1.0:
 		animated_sprite_2d.flip_h = false
 		last_walk_dir = 1.0
@@ -107,13 +156,7 @@ func _physics_process(delta: float) -> void:
 		last_walk_dir = -1.0
 		stairs_detector.target_position.x = -absf(stairs_detector.target_position.x)
 		stairs_ground_detector.target_position.x = absf(stairs_detector.target_position.x)
-	if stairs_detector.is_colliding() and stairs_ground_detector.is_colliding() and not Input.is_action_pressed("climb"):
-		set_collision_mask_value(6 , false)
-	else:
-		set_collision_mask_value(6 , true)
-	
-	var is_on_floor_now = is_on_floor()
-	
+		
 	## JUMPING
 	if Input.is_action_just_pressed("jump") and is_on_floor_now:
 		if Input.is_action_pressed("descend") and _is_on_one_way_floor():
@@ -151,35 +194,7 @@ func _physics_process(delta: float) -> void:
 		climbing = false
 	if Input.is_action_just_released("descend"):
 		climbing = false
-
-	## STATE DETERMINATION
-	if (
-		player_state == PlayerStates.TOOTING 
-		or player_state == PlayerStates.BURPING 
-		or player_state == PlayerStates.DAMAGE_IFRAMES
-	):
-		pass
-	elif velocity == Vector2.ZERO:
-		player_state = PlayerStates.IDLE
-	elif velocity.x != 0 and velocity.y == 0:
-		player_state = PlayerStates.WALKING
-	elif velocity.y != 0 and not climbing: 
-		player_state = PlayerStates.JUMPING
-	elif velocity.y != 0 and climbing:
-		player_state = PlayerStates.CLIMBING
-	elif velocity.y != 0 and can_double_jump: 
-		player_state = PlayerStates.DOUBLEJUMPING
-
-	## FOOTSTEPS
-	if player_state == PlayerStates.WALKING and is_on_floor_now:
-		if not walkingSound.playing: # don't play too often
-			walkingSound.play() # uses random pitch variation
-
-	## LADDER FOOTSTEPS
-	if player_state == PlayerStates.CLIMBING:
-		if not climbingSound.playing:
-			climbingSound.play()
-			
+		
 	## TOOTS
 	if Input.is_action_just_pressed("toot") and can_toot:
 		toot()
@@ -187,17 +202,6 @@ func _physics_process(delta: float) -> void:
 	## BURPS
 	if Input.is_action_just_pressed("burp") and can_burp:
 		burp(last_walk_dir)
-
-	## GRAVITY
-	if not can_climb and player_state != PlayerStates.TOOTING:
-		velocity += get_gravity() * delta
-	elif can_climb and not climbing:
-		velocity.y = 0
-		player_state = PlayerStates.ON_LADDER
-
-	move_and_slide()
-	
-	was_on_floor_last_frame = is_on_floor_now
 
 func _process(delta: float) -> void:
 	if can_take_damage:
