@@ -199,6 +199,11 @@ func _setup_level(level_root: Node) -> void:
 	if temp_hud:
 		temp_hud.queue_free()
 
+	if level_root.has_meta("music"):
+		BackgroundMusic.switch(level_root.get_meta("music"))
+	else:
+		BackgroundMusic.switch("action")
+
 	#connect apples
 	var apples = level_root.get_node_or_null("Apples")
 	if apples: 

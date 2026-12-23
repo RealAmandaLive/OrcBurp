@@ -9,12 +9,32 @@
 [ext_resource type="AudioStream" uid="uid://b45ddfy03ryfl" path="res://assets/Audio/Music/ORChard.ogg" id="8_choun"]
 [ext_resource type="Script" uid="uid://c7m6mo1rw4teh" path="res://scripts/background_music.gd" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://b6fea3qf5x286" path="res://scenes/ui/inventory_ui.tscn" id="9_85g3d"]
+[ext_resource type="AudioStream" uid="uid://cxf2l1lrnkr65" path="res://assets/Audio/Music/orc_burp_action_track_v1.ogg" id="9_choun"]
+[ext_resource type="AudioStream" uid="uid://ib5u6wt5416e" path="res://assets/Audio/Music/ORChard_high.ogg" id="10_a8y0u"]
+[ext_resource type="AudioStream" uid="uid://bn00i8c0jneag" path="res://assets/Audio/Music/ORChard_low.ogg" id="11_jkv2x"]
+[ext_resource type="AudioStream" uid="uid://wswkhfcn5mal" path="res://assets/Audio/Music/mORCh_high.ogg" id="12_jbj1t"]
+[ext_resource type="AudioStream" uid="uid://r68hii2050n" path="res://assets/Audio/Music/mORCh_low.ogg" id="13_muem4"]
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_85g3d"]
-clip_count = 1
+clip_count = 6
 clip_0/name = &"orchard"
 clip_0/stream = ExtResource("8_choun")
 clip_0/auto_advance = 0
+clip_1/name = &"action"
+clip_1/stream = ExtResource("9_choun")
+clip_1/auto_advance = 0
+clip_2/name = &"orchard_high"
+clip_2/stream = ExtResource("10_a8y0u")
+clip_2/auto_advance = 0
+clip_3/name = &"orchard_low"
+clip_3/stream = ExtResource("11_jkv2x")
+clip_3/auto_advance = 0
+clip_4/name = &"morch_high"
+clip_4/stream = ExtResource("12_jbj1t")
+clip_4/auto_advance = 0
+clip_5/name = &"morch_low"
+clip_5/stream = ExtResource("13_muem4")
+clip_5/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
 "fade_beats": 2.0,
