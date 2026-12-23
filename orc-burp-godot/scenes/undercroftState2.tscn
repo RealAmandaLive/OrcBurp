@@ -20,7 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="14_g56fr"]
 [ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="15_4428n"]
 [ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="23_ikl7f"]
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="25_g56fr"]
 [ext_resource type="Script" uid="uid://cpui15mw3s1jd" path="res://scripts/internal_door.gd" id="25_uk2cs"]
+[ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock/gridlock_trigger_tile.tscn" id="26_g56fr"]
 [ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="27_1vat6"]
 [ext_resource type="Texture2D" uid="uid://gp16rsrgabf8" path="res://assets/Items/leverWALL.png" id="28_c14tb"]
 [ext_resource type="Texture2D" uid="uid://pv8k7ghbophi" path="res://assets/Environment/blueBook.png" id="28_evmpc"]
@@ -77,6 +79,9 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g56fr"]
 size = Vector2(19, 51)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4428n"]
+size = Vector2(30.5, 48)
 
 [node name="levelRoot2" type="Node2D" unique_id=322404555]
 metadata/music = "morch_low"
@@ -466,3 +471,27 @@ offset = Vector2(0, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InternalDoor2" unique_id=1208797224]
 position = Vector2(-0.5, -4.5)
 shape = SubResource("RectangleShape2D_g56fr")
+
+[node name="Doorway back" type="Area2D" parent="." unique_id=138033939]
+position = Vector2(140, 718)
+collision_mask = 2
+script = ExtResource("25_g56fr")
+target_level = "res://scenes/level1.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorway back" unique_id=104591079]
+position = Vector2(-55.25, -14)
+shape = SubResource("RectangleShape2D_4428n")
+
+[node name="Label" type="Label" parent="Doorway back" unique_id=557994022]
+offset_left = -66.0
+offset_top = -84.0
+offset_right = 56.0
+offset_bottom = -9.0
+theme_type_variation = &"TooltipLabel"
+text = "To entryway...
+"
+horizontal_alignment = 1
+
+[node name="GridlockTriggerTile" parent="Doorway back" unique_id=976677808 instance=ExtResource("26_g56fr")]
+position = Vector2(1423, -472)
+key_level_text = "the TBD!"

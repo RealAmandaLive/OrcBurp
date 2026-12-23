@@ -28,6 +28,8 @@
 [ext_resource type="PackedScene" uid="uid://cup63oaytir2i" path="res://scenes/end_level_switch.tscn" id="24_0dpew"]
 [ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="26_0dpew"]
 [ext_resource type="Script" uid="uid://cpui15mw3s1jd" path="res://scripts/internal_door.gd" id="27_3iygm"]
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="29_exx6w"]
+[ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock/gridlock_trigger_tile.tscn" id="30_lhafn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sbk6k"]
 texture = ExtResource("1_08ffw")
@@ -680,6 +682,9 @@ size = Vector2(32, 669)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0dpew"]
 size = Vector2(19, 51)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfurw"]
+size = Vector2(30.5, 48)
+
 [node name="levelRoot" type="Node2D" unique_id=322404555]
 
 [node name="InfiniteParallaxBackground" parent="." unique_id=410498437 instance=ExtResource("1_5d5r4")]
@@ -1024,3 +1029,27 @@ target = NodePath("../InternalDoor")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InternalDoor2" unique_id=958826899]
 position = Vector2(-0.5, -4.5)
 shape = SubResource("RectangleShape2D_0dpew")
+
+[node name="Doorway back" type="Area2D" parent="." unique_id=940061425]
+position = Vector2(140, 718)
+collision_mask = 2
+script = ExtResource("29_exx6w")
+target_level = "res://scenes/level1.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Doorway back" unique_id=523513430]
+position = Vector2(-55.25, -14)
+shape = SubResource("RectangleShape2D_lfurw")
+
+[node name="Label" type="Label" parent="Doorway back" unique_id=440930396]
+offset_left = -66.0
+offset_top = -84.0
+offset_right = 56.0
+offset_bottom = -9.0
+theme_type_variation = &"TooltipLabel"
+text = "To entryway...
+"
+horizontal_alignment = 1
+
+[node name="GridlockTriggerTile" parent="Doorway back" unique_id=905078554 instance=ExtResource("30_lhafn")]
+position = Vector2(1423, -472)
+key_level_text = "the TBD!"
