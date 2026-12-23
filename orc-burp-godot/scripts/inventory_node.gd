@@ -7,10 +7,12 @@ func _input(event):
 		get_viewport().set_input_as_handled()
 		if get_tree().paused:
 			get_tree().paused = false
+			BackgroundMusic.set_muffled(false)
 			inventory_ui.hide()
 			inventory_ui.process_mode = Node.PROCESS_MODE_DISABLED
 		else:
 			get_tree().paused = true
+			BackgroundMusic.set_muffled(true)
 			inventory_ui.show()
 			inventory_ui.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	

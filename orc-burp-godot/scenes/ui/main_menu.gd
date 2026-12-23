@@ -10,6 +10,7 @@ extends CanvasLayer
 
 func _ready() -> void:
 	update_view_state()
+	BackgroundMusic.set_muffled(false)
 
 
 func update_view_state() -> void:
@@ -36,11 +37,13 @@ func show_pause_menu() -> void:
 	save_slot_menu.hide()
 	pause_menu.show()
 	pause_menu.get_child(1).grab_focus()
+	BackgroundMusic.set_muffled(true)
 
 
 func hide_pause_menu() -> void:
 	hide()
 	pause_menu.hide()
+	BackgroundMusic.set_muffled(false)
 
 
 func _on_new_game_button_pressed() -> void:
@@ -102,6 +105,8 @@ func _on_back_to_title_pressed() -> void:
 	save_slot_menu.hide()
 	primary_menu.show()
 	primary_menu.get_child(2).grab_focus()
+	BackgroundMusic.set_muffled(false)
+	BackgroundMusic.switch("title")
 
 
 func _on_save_game_pressed() -> void:

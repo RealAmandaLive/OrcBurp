@@ -17,7 +17,7 @@
 
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_85g3d"]
 clip_count = 6
-clip_0/name = &"orchard"
+clip_0/name = &"title"
 clip_0/stream = ExtResource("8_choun")
 clip_0/auto_advance = 0
 clip_1/name = &"action"
@@ -37,8 +37,8 @@ clip_5/stream = ExtResource("13_muem4")
 clip_5/auto_advance = 0
 _transitions = {
 Vector2i(-1, -1): {
-"fade_beats": 2.0,
-"fade_mode": 3,
+"fade_beats": 1.0,
+"fade_mode": 2,
 "from_time": 0,
 "to_time": 1
 }

@@ -79,7 +79,7 @@ animations = [{
 size = Vector2(19, 51)
 
 [node name="levelRoot2" type="Node2D" unique_id=322404555]
-metadata/music = "orchard"
+metadata/music = "morch_low"
 
 [node name="decorLayers" type="Node2D" parent="." unique_id=362974133]
 
