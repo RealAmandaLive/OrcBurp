@@ -26,6 +26,8 @@ var applesCollected: int = 0
 @export var turnedOnLights: Dictionary[String, bool] = {}
 @export var lastLocation: Dictionary[String, Vector2] = {}
 @export var unlockedDoors: Dictionary[String, bool] = {}
+# true=open, false=closed
+@export var gateStates: Dictionary[String, bool] = {}
 
 @export var levelName: String
 @export var save_slot: int = 1
@@ -58,6 +60,9 @@ var applesCollected: int = 0
 # Inventory items and costumes data - {item_name: qty}
 @export var inventory_items: Dictionary[String, int] = {}
 @export var costumes_collection: Dictionary[String, int] = {}
+
+# For keys from gridlock puzzles that lead to specific rooms
+@export var room_keys: Array[String] = []
 
 var player_is_full_health:bool:
 	get:
@@ -125,21 +130,36 @@ func has_last_location() -> bool:
 	return lastLocation.has(levelName)
 
 
-func _get_door_key(node: LevelExit) -> String:
+func _get_level_bounded_state_id(node: Node) -> String:
 	return "%s:%s" % [levelName, _get_item_key(node)]
 
-
 func has_unlocked_door(exitNode: LevelExit) -> bool:
-	return unlockedDoors.get(_get_door_key(exitNode), false)
+	return unlockedDoors.get(_get_level_bounded_state_id(exitNode), false)
 
 
 func record_unlocked_door(exitNode: LevelExit) -> void:
-	unlockedDoors[_get_door_key(exitNode)] = true
+	unlockedDoors[_get_level_bounded_state_id(exitNode)] = true
+
+
+func get_gate_state(gateNode: Gate, default_state: bool = false) -> bool:
+	return gateStates.get(_get_level_bounded_state_id(gateNode), default_state)
+
+
+func record_gate_state(gateNode: Gate) -> void:
+	gateStates[_get_level_bounded_state_id(gateNode)] = gateNode.is_open
+	emit_changed()
 
 
 func get_key_count() -> int:
 	return inventory_items.get("key", 0)
 
+
+func has_room_key(key_id: String) -> bool:
+	return room_keys.has(key_id)
+
+func register_room_key(key_id: String) -> void:
+	room_keys.append(key_id)
+	emit_changed()
 
 func add_item_to_inventory(item_name, qty) -> void:
 	if inventory_items.has(item_name):

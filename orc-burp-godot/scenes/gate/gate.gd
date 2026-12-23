@@ -28,6 +28,9 @@ func _ready() -> void:
 			b.triggered.connect(_on_button_trigger)
 			b.rearmed.connect(_on_button_rearm)
 	starting_pos = position
+	is_open = Main.data.get_gate_state(self, is_open)
+	if is_open:
+		position = starting_pos + open_offset
 
 func _on_button_trigger() -> void:
 	if not is_open:
@@ -49,6 +52,7 @@ func open_with_camera_pan() -> void:
 		open()
 
 func open() -> void:
+	Main.data.record_gate_state(self)
 	if tween and tween.is_running():
 		tween.stop()
 	tween = create_tween()
@@ -59,6 +63,7 @@ func open() -> void:
 	await tween.finished
 
 func close() -> void:
+	Main.data.record_gate_state(self)
 	if tween and tween.is_running():
 		tween.stop()
 	close_sfx.play()

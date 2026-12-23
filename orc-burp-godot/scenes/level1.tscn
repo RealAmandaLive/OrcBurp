@@ -78,6 +78,7 @@ scale = Vector2(2, 2)
 
 [node name="GridlockTriggerTile" parent="." unique_id=905078554 instance=ExtResource("7_ejswk")]
 position = Vector2(743, 483)
+key_to_room = "undercroft"
 
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("3_m7ahb")]
 unique_name_in_owner = true
@@ -108,6 +109,7 @@ position = Vector2(-368, 634)
 collision_mask = 2
 script = ExtResource("7_bbk5w")
 target_level = "res://scenes/level_rookery.tscn"
+requires_key = "rookery"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rookery_exit" unique_id=2031254899]
 position = Vector2(21.5, -14)
@@ -168,6 +170,7 @@ position = Vector2(1520, 240)
 collision_mask = 2
 script = ExtResource("7_bbk5w")
 target_level = "res://scenes/undercroft.tscn"
+requires_key = "undercroft"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit2" unique_id=1880614044]
 position = Vector2(21.5, -14)

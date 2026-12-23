@@ -9,6 +9,7 @@ signal puzzle_activated
 signal puzzle_canceled
 signal puzzle_won
 
+@export var key_to_room: String = "any"
 @export var key_level_text: String = "the UNDERCROFT!"
 @export var puzzle_variants: Array[PackedScene] = []
 @export var sprite_flash_color: Color = Color.WHITE * 1.5
@@ -67,6 +68,8 @@ func _on_puzzle_complete() -> void:
 	hide_puzzle()
 	puzzle_won.emit.call_deferred()
 	Main.data.record_puzzle_solved()
+	if key_to_room != "any":
+		Main.data.register_room_key(key_to_room)
 	collectable_key.enabled = true
 	before_key_sprite.hide()
 	glow_effect.hide()

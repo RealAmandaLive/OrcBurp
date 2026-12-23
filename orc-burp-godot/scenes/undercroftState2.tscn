@@ -472,6 +472,11 @@ offset = Vector2(0, 0)
 position = Vector2(-0.5, -4.5)
 shape = SubResource("RectangleShape2D_g56fr")
 
+[node name="GridlockTriggerTile" parent="." unique_id=976677808 instance=ExtResource("26_g56fr")]
+position = Vector2(1563, 246)
+key_to_room = "rookery"
+key_level_text = "the rookery!"
+
 [node name="Doorway back" type="Area2D" parent="." unique_id=138033939]
 position = Vector2(140, 718)
 collision_mask = 2
@@ -491,7 +496,3 @@ theme_type_variation = &"TooltipLabel"
 text = "To entryway...
 "
 horizontal_alignment = 1
-
-[node name="GridlockTriggerTile" parent="Doorway back" unique_id=976677808 instance=ExtResource("26_g56fr")]
-position = Vector2(1423, -472)
-key_level_text = "the TBD!"

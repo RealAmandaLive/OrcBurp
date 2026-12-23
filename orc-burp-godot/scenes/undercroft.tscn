@@ -29,7 +29,6 @@
 [ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="26_0dpew"]
 [ext_resource type="Script" uid="uid://cpui15mw3s1jd" path="res://scripts/internal_door.gd" id="27_3iygm"]
 [ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="29_exx6w"]
-[ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock/gridlock_trigger_tile.tscn" id="30_lhafn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sbk6k"]
 texture = ExtResource("1_08ffw")
@@ -981,6 +980,10 @@ position = Vector2(1063, 1858)
 [node name="GateA" parent="buttonsAndGates" unique_id=545575167 node_paths=PackedStringArray("buttons") instance=ExtResource("19_pt2i3")]
 position = Vector2(1198, 730)
 buttons = [NodePath("../TriggerButtonA")]
+is_open = null
+autoclose = null
+open_offset = null
+tween_seconds = null
 
 [node name="TriggerButtonA" parent="buttonsAndGates" unique_id=414267978 instance=ExtResource("20_47ik3")]
 position = Vector2(100, 246)
@@ -988,6 +991,10 @@ position = Vector2(100, 246)
 [node name="GateB" parent="buttonsAndGates" unique_id=1261350425 node_paths=PackedStringArray("buttons") instance=ExtResource("19_pt2i3")]
 position = Vector2(1639, 1401)
 buttons = [NodePath("../TriggerButtonB")]
+is_open = null
+autoclose = null
+open_offset = null
+tween_seconds = null
 
 [node name="TriggerButtonB" parent="buttonsAndGates" unique_id=342931054 instance=ExtResource("20_47ik3")]
 position = Vector2(1951, 145)
@@ -995,6 +1002,10 @@ position = Vector2(1951, 145)
 [node name="GateC" parent="buttonsAndGates" unique_id=1379512235 node_paths=PackedStringArray("buttons") instance=ExtResource("19_pt2i3")]
 position = Vector2(1827, 2103)
 buttons = [NodePath("../TriggerButtonC")]
+is_open = null
+autoclose = null
+open_offset = null
+tween_seconds = null
 
 [node name="TriggerButtonC" parent="buttonsAndGates" unique_id=287766712 instance=ExtResource("20_47ik3")]
 position = Vector2(101, 1393)
@@ -1049,7 +1060,3 @@ theme_type_variation = &"TooltipLabel"
 text = "To entryway...
 "
 horizontal_alignment = 1
-
-[node name="GridlockTriggerTile" parent="Doorway back" unique_id=905078554 instance=ExtResource("30_lhafn")]
-position = Vector2(1423, -472)
-key_level_text = "the TBD!"

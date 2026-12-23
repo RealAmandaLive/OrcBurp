@@ -5,8 +5,11 @@ signal player_entered(next_level: String)
 
 @export_file_path("*.tscn") var target_level: String
 
+## we generally want to use black for normal doors and white for light switches
 @export var fade_color := Color.BLACK
-@export var requires_key := false
+## this needs to match the key_id from the gridlock puzzle or "any" for generic keys
+@export var requires_key := ""
+## adds some extra behavior for light switches (setting game state)
 @export var light_switch := false
 
 ## If this is set or if there's a child node called "Label" the
@@ -39,7 +42,8 @@ func _can_open() -> bool:
 	return (
 		not requires_key 
 		or Main.data.has_unlocked_door(self)
-		or Main.data.get_key_count() > 0
+		or Main.data.has_room_key(requires_key)
+		or (requires_key == "any" and Main.data.get_key_count() > 0)
 	)
 
 func _on_body_entered(body) -> void:
