@@ -1,4 +1,4 @@
-class_name Barrel extends Area2D
+class_name Barrel extends StaticBody2D
 
 # if true, just walking nearby is enough to trigger the chest/barrel/crate
 # if false, then you need to toot or burp it open
@@ -49,7 +49,7 @@ func trigger() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	# ignore the player standing nearby and
 	# do nothing if (so only burps and toots destroy)
-	if not destroyed_if_gut_walks_near: return
+	if not destroyed_if_gut_walks_near and not body.tooting: return
 	
 	# TODO: maybe we should check that this truly is the player
 	# however this area2d has a collision mask of 2 (player only)

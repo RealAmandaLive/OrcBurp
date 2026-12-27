@@ -406,8 +406,8 @@ collision_mask = 49
 floor_max_angle = 1.0471976
 floor_snap_length = 16.0
 script = ExtResource("1_mq6y6")
-_burp_loot_reach = Vector2(250, 50)
-_toot_loot_reach = Vector2(200, 50)
+_burp_loot_reach = Vector2(50, 50)
+_toot_loot_reach = Vector2(50, 50)
 
 [node name="TootParticles" type="CPUParticles2D" parent="." unique_id=489928265]
 position = Vector2(0, 16)
@@ -527,7 +527,7 @@ one_shot = true
 
 [node name="BurpTimer" type="Timer" parent="." unique_id=990167523]
 unique_name_in_owner = true
-wait_time = 3.0
+wait_time = 0.4
 one_shot = true
 
 [node name="ImmobilizationTimer" type="Timer" parent="." unique_id=1964064802]

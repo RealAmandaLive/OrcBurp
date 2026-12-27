@@ -58,7 +58,13 @@ var current_speed_boost: float = 0.0
 var immobilized:bool:
 	get:
 		return not _immobilization_timer.is_stopped()
-		
+var tooting:bool:
+	get:
+		return player_state == PlayerStates.TOOTING
+var burping:bool:
+	get:
+		return player_state == PlayerStates.BURPING
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var landingFX: CPUParticles2D = $LandingFX
 @onready var landingSound: AudioStreamPlayer2D = $LandingSound
@@ -217,21 +223,16 @@ func _process_input(delta:float, is_on_floor_now:bool) -> void:
 		burp(last_walk_dir)
 
 func _process(delta: float) -> void:
-	if can_take_damage:
-		modulate = Color.WHITE
-	else:
-		#modulate.a = 0.4
-		#modulate.a = inverse_lerp(-1.0, 1.0, sin(remaining_iframe_time * IFRAMES_FLASH_SPEED))
-		#modulate.a = ease(inverse_lerp(-1.0, 1.0, sin(remaining_iframe_time * IFRAMES_FLASH_SPEED)), -5.0) * 0.5
-		#modulate.a = 0.0 if sin(remaining_iframe_time * IFRAMES_FLASH_SPEED) < 0.0 else 0.5
-		modulate.r = move_toward(modulate.r, 1.0, delta * TOOT_WHITE_BOOST)
-		modulate.g = move_toward(modulate.g, 1.0, delta * TOOT_WHITE_BOOST)
-		modulate.b = move_toward(modulate.b, 1.0, delta * TOOT_WHITE_BOOST)
-		modulate.a = move_toward(modulate.a, 1.0, delta * 0.5)
+	if !immobilized and can_take_damage:
+		modulate.r = move_toward(modulate.r, 1.0, delta / 0.4)
+		modulate.g = move_toward(modulate.g, 1.0, delta / 0.4)
+		modulate.b = move_toward(modulate.b, 1.0, delta / 0.4)
+		modulate.a = move_toward(modulate.a, 1.0, delta / 0.4)
+	if !can_take_damage:
 		remaining_iframe_time -= delta
 		if remaining_iframe_time < 0.0:
 			stop_iframes()
-		
+
 	if active_costume:
 		if (
 			animated_sprite_2d.animation == "climbing" or
@@ -331,7 +332,7 @@ func take_damage(amount: int) -> void:
 	else:
 		can_take_damage = false
 		remaining_iframe_time = DAMAGE_IFRAMES_SEC
-		modulate = Color.REBECCA_PURPLE
+		modulate = Color.GREEN_YELLOW
 		modulate.a = 0.5
 		player_state = PlayerStates.DAMAGE_IFRAMES
 
@@ -453,7 +454,7 @@ func toot() -> void:
 	await get_tree().create_timer(0.3).timeout
 	can_take_damage = false
 	remaining_iframe_time = TOOT_IFRAMES_SEC
-	modulate = Color(TOOT_WHITE_BOOST, TOOT_WHITE_BOOST, TOOT_WHITE_BOOST)
+	modulate = Color(TOOT_WHITE_BOOST, TOOT_WHITE_BOOST, TOOT_WHITE_BOOST, 1.0)
 	VFX.shake(VFX.LONG, VFX.TREMOR)
 	current_speed_boost = speed_boost
 	velocity.x = TOOT_IMPULSE * last_walk_dir
@@ -474,7 +475,7 @@ func immobilize() -> void:
 	if not can_take_damage or not _immobilization_timer.is_stopped():
 		return
 	
-	velocity = Vector2.ZERO	
+	velocity = Vector2.ZERO
 	_immobilization_timer.start()
 	
 func _on_toot_timer_timeout() -> void:
@@ -513,8 +514,9 @@ func burp(direction: float) -> void:
 	Main.data.inc("burpCount")
 	await get_tree().create_timer(0.2).timeout
 	burpSounds.play()
+
 	var burp_instance = BURP_CLOUD.instantiate()
-	burp_instance.global_position = global_position + Vector2(0, -10)
+	burp_instance.global_position = global_position
 	add_sibling(burp_instance)
 	if signf(direction) >= 0.0:
 		burp_instance.rotation = PI

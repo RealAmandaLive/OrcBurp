@@ -12,9 +12,10 @@ func _enter_tree() -> void:
 	# Assign in enter tree so it is valid when ready is called
 	# Cannot refer to @onready variable as it is set in ready which is too late since child ready already fired
 	$LootSpawner.config = loot_config
-	label.visible = false
-	
+
+
 func _ready() -> void:
+	label.visible = false
 	if Main.data.is_item_taken(self):
 		currentlyOpen = true
 		_open_chest()

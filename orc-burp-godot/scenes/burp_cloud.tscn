@@ -39,6 +39,7 @@ colors = PackedColorArray(1, 1, 1, 0.29803923, 1, 1, 1, 0)
 collision_layer = 8
 collision_mask = 4
 script = ExtResource("1_uic2d")
+speed = 400.0
 
 [node name="ShockwaveEffect" type="ColorRect" parent="." unique_id=8719665]
 z_index = 2
@@ -48,10 +49,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -128.0
-offset_top = -128.0
-offset_right = 128.0
-offset_bottom = 128.0
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -59,12 +60,14 @@ grow_vertical = 2
 shape = SubResource("RectangleShape2D_le5v6")
 
 [node name="Timer" type="Timer" parent="." unique_id=835396629]
-wait_time = 3.0
+wait_time = 0.1
 one_shot = true
 autostart = true
 
 [node name="StenchParticles" type="CPUParticles2D" parent="." unique_id=374369205]
+visible = false
 position = Vector2(-23, 0)
+emitting = false
 amount = 40
 texture = ExtResource("3_61ekc")
 lifetime = 3.0
@@ -83,8 +86,10 @@ color_ramp = SubResource("Gradient_iynve")
 color_initial_ramp = SubResource("Gradient_bqurq")
 
 [node name="BubbleParticles" type="CPUParticles2D" parent="." unique_id=1518238010]
+visible = false
 material = SubResource("CanvasItemMaterial_61ekc")
 position = Vector2(-2, 0)
+emitting = false
 amount = 24
 texture = ExtResource("4_bqurq")
 lifetime = 3.0
