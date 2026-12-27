@@ -3,12 +3,15 @@ extends Area2D
 
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
 @onready var ray_cast_right: RayCast2D = $RayCastRight
+@onready var ray_cast_floor: RayCast2D = $RayCastFloor
+@onready var ray_cast_wall: RayCast2D = $RayCastWall
 @onready var ray_cast_attack: RayCast2D = $RayCastAttack
 
 @onready var knockback_applier: KnockbackApplier = $KnockbackApplier
 
 const DAMAGE: int = 1
-const SPEED = 100
+const SPEED = 100.0
+const FALL_SPEED = 200.0
 var direction = 1.0
 var tile_map_layer = TileMapLayer
 
@@ -27,7 +30,7 @@ func _find_tile_map_layer() -> TileMapLayer:
 		return level.find_child("TileMapLayer")
 	return null
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if knockback_applier.active:
 		# Make sure knocking isn't going to cause falling off (unless we want this later)
 		var knock_align:float = knockback_applier.direction * direction
@@ -42,8 +45,17 @@ func _process(delta: float) -> void:
 	elif animated_sprite_2d.animation == "idle":
 		animated_sprite_2d.play("run")
 		
+	if ray_cast_floor.is_colliding():
+		# stuck in the floor
+		position.y -= FALL_SPEED * delta
+	elif !ray_cast_left.is_colliding() and !ray_cast_right.is_colliding():
+		# falling
+		position.y += FALL_SPEED * delta
+		return
 	position.x += direction * SPEED * delta
-	if direction > 0 and !ray_cast_right.is_colliding():
+	if ray_cast_wall.is_colliding():
+		_reverse_direction()
+	elif direction > 0 and !ray_cast_right.is_colliding():
 		_reverse_direction()
 	elif direction < 0 and !ray_cast_left.is_colliding():
 		_reverse_direction()
@@ -53,6 +65,7 @@ func _reverse_direction() -> void:
 	animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
 	# Flip the attack raycast so it faces the forward direction of the sprite
 	ray_cast_attack.rotate(PI)
+	ray_cast_wall.rotate(PI)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
