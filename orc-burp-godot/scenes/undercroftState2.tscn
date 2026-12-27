@@ -380,6 +380,7 @@ texture = ExtResource("28_evmpc")
 position = Vector2(1891, 2068)
 
 [node name="railing1" type="TextureRect" parent="." unique_id=473356001]
+z_index = 2
 offset_left = 1429.0
 offset_top = 501.99997
 offset_right = 1685.0
@@ -389,6 +390,7 @@ texture = ExtResource("12_2brk7")
 expand_mode = 5
 
 [node name="railing2" type="TextureRect" parent="." unique_id=1754927048]
+z_index = 2
 offset_left = 1429.0
 offset_top = 373.99997
 offset_right = 1685.0

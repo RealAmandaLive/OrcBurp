@@ -400,6 +400,7 @@ stream_1/stream = ExtResource("16_83d0j")
 stream_2/stream = ExtResource("17_1kcfs")
 
 [node name="Gut" type="CharacterBody2D" unique_id=1676850674 groups=["Player"]]
+z_index = 1
 collision_layer = 2
 collision_mask = 49
 floor_max_angle = 1.0471976
