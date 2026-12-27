@@ -10,7 +10,6 @@
 size = Vector2(64, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kdu0b"]
-size = Vector2(128, 52)
 size = Vector2(180, 52)
 
 [node name="Barrel" type="StaticBody2D" unique_id=1400011495 groups=["Container", "Triggerable"]]
