@@ -57,9 +57,9 @@ func _on_pulse_timer_timeout() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and label.visible:
+	if event.is_action_pressed(&"interact") and label.visible:
 		show_puzzle()
-	elif puzzle_instance and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
+	elif puzzle_instance and (event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_cancel")):
 		hide_puzzle()
 		puzzle_canceled.emit.call_deferred()
 

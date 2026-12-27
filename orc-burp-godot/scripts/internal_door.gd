@@ -37,7 +37,7 @@ func _on_body_exited(body) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if label.visible and (event.is_action_pressed("interact") or event.is_action_pressed("climb")):
+	if label.visible and event.is_action_pressed(&"interact"):
 		_enter_door.call_deferred(get_tree().get_first_node_in_group(Main.PLAYER_GROUP))
 
 

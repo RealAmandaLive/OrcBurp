@@ -58,11 +58,7 @@ func _on_body_entered(body) -> void:
 			_travel_to_target()
 
 func _input(event: InputEvent) -> void:
-	if label and _can_open() and label.visible and (
-		event.is_action_pressed("interact")
-		or event.is_action_pressed("climb")
-		or event.is_action_pressed("descend")
-	):
+	if label and _can_open() and label.visible and event.is_action_pressed(&"interact"):
 		_travel_to_target()
 
 func _on_body_exited(body) -> void:

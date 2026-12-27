@@ -70,9 +70,9 @@ func _on_pulse_timer_timeout() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not canvas_layer.visible and (event.is_action_pressed("interact") or event.is_action_pressed("climb")) and interaction_label.visible:
+	if not canvas_layer.visible and event.is_action_pressed(&"interact") and interaction_label.visible:
 		show_scroll()
-	elif canvas_layer.visible and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel") or event.is_action_pressed("descend")):
+	elif canvas_layer.visible and (event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_cancel")):
 		hide_scroll()
 
 

@@ -28,7 +28,7 @@ func _on_body_entered(_body: Node2D) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if label.visible and (event.is_action_pressed("interact") or event.is_action_pressed("climb")):
+	if label.visible and event.is_action_pressed(&"interact"):
 		trigger()
 
 
