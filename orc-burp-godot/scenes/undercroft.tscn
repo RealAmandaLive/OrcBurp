@@ -1030,6 +1030,14 @@ target = NodePath("../InternalDoor2")
 position = Vector2(-0.5, -4.5)
 shape = SubResource("RectangleShape2D_0dpew")
 
+[node name="Label" type="Label" parent="InternalDoor" unique_id=2099717787]
+offset_left = -13.0
+offset_top = -82.0
+offset_right = 72.0
+offset_bottom = -30.0
+theme_type_variation = &"TooltipLabel"
+text = "E to enter"
+
 [node name="InternalDoor2" type="Area2D" parent="." unique_id=891293236 node_paths=PackedStringArray("target")]
 position = Vector2(53, 2082)
 collision_layer = 0
@@ -1040,6 +1048,14 @@ target = NodePath("../InternalDoor")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InternalDoor2" unique_id=958826899]
 position = Vector2(-0.5, -4.5)
 shape = SubResource("RectangleShape2D_0dpew")
+
+[node name="Label" type="Label" parent="InternalDoor2" unique_id=1331495219]
+offset_left = -13.0
+offset_top = -82.0
+offset_right = 72.0
+offset_bottom = -30.0
+theme_type_variation = &"TooltipLabel"
+text = "E to enter"
 
 [node name="Doorway back" type="Area2D" parent="." unique_id=940061425]
 position = Vector2(140, 718)

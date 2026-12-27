@@ -460,6 +460,14 @@ offset = Vector2(0, -20)
 position = Vector2(-0.5, -4.5)
 shape = SubResource("RectangleShape2D_g56fr")
 
+[node name="Label" type="Label" parent="InternalDoor" unique_id=1855317552]
+offset_left = -13.0
+offset_top = -82.0
+offset_right = 72.0
+offset_bottom = -30.0
+theme_type_variation = &"TooltipLabel"
+text = "E to enter"
+
 [node name="InternalDoor2" type="Area2D" parent="." unique_id=2103787810 node_paths=PackedStringArray("target")]
 position = Vector2(53, 2082)
 collision_layer = 0
@@ -471,6 +479,14 @@ offset = Vector2(0, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InternalDoor2" unique_id=1208797224]
 position = Vector2(-0.5, -4.5)
 shape = SubResource("RectangleShape2D_g56fr")
+
+[node name="Label" type="Label" parent="InternalDoor2" unique_id=1185258940]
+offset_left = -13.0
+offset_top = -82.0
+offset_right = 72.0
+offset_bottom = -30.0
+theme_type_variation = &"TooltipLabel"
+text = "E to enter"
 
 [node name="GridlockTriggerTile" parent="." unique_id=976677808 instance=ExtResource("26_g56fr")]
 position = Vector2(1563, 246)
