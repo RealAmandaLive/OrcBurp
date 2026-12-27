@@ -18,12 +18,15 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if Main.data.is_item_taken(self):
 		hide()
+		set_collision_layer_value(1, false)
 		queue_free()
-	
+
+
 func trigger() -> void:
 	if currentlyOpen: return # can only be opened once
 	
 	currentlyOpen = true
+	set_collision_layer_value(1, false)
 	
 	# play a sound effect
 	if $openSound: $openSound.play()
