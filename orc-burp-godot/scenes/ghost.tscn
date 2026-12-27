@@ -16,7 +16,7 @@ atlas = ExtResource("2_l5lq6")
 region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="Gradient" id="Gradient_veat2"]
-colors = PackedColorArray(1, 1, 1, 0.23137255, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 1, 0.16862746, 1, 1, 1, 0)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bbnym"]
 atlas = ExtResource("2_l5lq6")
@@ -84,14 +84,14 @@ color_initial_ramp = SubResource("Gradient_bbnym")
 [node name="BodyParticles" type="CPUParticles2D" parent="." unique_id=72336289]
 visible = false
 position = Vector2(0, -3)
-amount = 2
+amount = 4
 texture = SubResource("AtlasTexture_sv5gc")
 lifetime = 0.2
 randomness = 0.67
 lifetime_randomness = 0.6
 direction = Vector2(0, 1)
 gravity = Vector2(0, 0)
-scale_amount_min = 1.8
+scale_amount_min = 2.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_veat2")
 
