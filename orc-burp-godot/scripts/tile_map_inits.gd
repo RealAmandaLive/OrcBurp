@@ -5,6 +5,10 @@
 extends TileMapLayer
 
 @export var tile_to_scene: Dictionary[Vector2i, PackedScene] = {}
+@export var set_camera_limit_top := true
+@export var set_camera_limit_bottom := true
+@export var set_camera_limit_left := true
+@export var set_camera_limit_right := true
 
 func _ready() -> void:
 	print("tile_map_inits - spawning chests and barrels")
@@ -22,22 +26,26 @@ func update_camera_limits() -> void:
 	var cam: Camera2D = get_viewport().get_camera_2d()
 	if not cam:
 		return
-	if cam.limit_bottom == 10000000:
+	if set_camera_limit_bottom and cam.limit_bottom == 10000000:
 		cam.limit_bottom *= -1
-	if cam.limit_right == 10000000:
+	if set_camera_limit_right and cam.limit_right == 10000000:
 		cam.limit_right *= -1
-	if cam.limit_top == -10000000:
+	if set_camera_limit_top and cam.limit_top == -10000000:
 		cam.limit_top *= -1
-	if cam.limit_left == -10000000:
+	if set_camera_limit_left and cam.limit_left == -10000000:
 		cam.limit_left *= -1
 	var used := get_used_rect()
 	var min_coords: Vector2 = to_global(map_to_local(used.position)) - Vector2(tile_set.tile_size) * scale / 2.0
 	var max_coords: Vector2 = to_global(map_to_local(used.position + used.size)) - Vector2(tile_set.tile_size) * scale / 2.0
-	prints("cam limits", cam.get_path(), used, min_coords, max_coords)
-	cam.limit_left = min(cam.limit_left, min_coords.x)
-	cam.limit_top = min(cam.limit_top, min_coords.y)
-	cam.limit_right = max(cam.limit_right, max_coords.x)
-	cam.limit_bottom = max(cam.limit_bottom, max_coords.y)
+	#prints("cam limits", cam.get_path(), used, min_coords, max_coords)
+	if set_camera_limit_left:
+		cam.limit_left = min(cam.limit_left, min_coords.x)
+	if set_camera_limit_top:
+		cam.limit_top = min(cam.limit_top, min_coords.y)
+	if set_camera_limit_right:
+		cam.limit_right = max(cam.limit_right, max_coords.x)
+	if set_camera_limit_bottom:
+		cam.limit_bottom = max(cam.limit_bottom, max_coords.y)
 
 func replace_tiles_with_scenes() -> void:
 	var target_parent := get_parent()

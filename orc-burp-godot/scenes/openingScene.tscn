@@ -285,6 +285,7 @@ Vector2i(7, 6): ExtResource("10_1xb60"),
 Vector2i(8, 6): ExtResource("11_8o6o8"),
 Vector2i(9, 6): ExtResource("12_sygw0")
 })
+set_camera_limit_top = false
 
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("14_d4aju")]
 position = Vector2(358, 490)
