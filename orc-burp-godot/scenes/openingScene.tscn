@@ -1,0 +1,288 @@
+[gd_scene format=4 uid="uid://ckkbttgnxgnp0"]
+
+[ext_resource type="Texture2D" uid="uid://kcjl606twuh2" path="res://assets/Environment/backgroundSky.png" id="1_lpvq4"]
+[ext_resource type="Texture2D" uid="uid://ds42qy52l3wcr" path="res://assets/Environment/backgroundTreesDark.png" id="2_4rxlk"]
+[ext_resource type="Texture2D" uid="uid://doyuw8dkwl282" path="res://assets/Environment/backgroundTreesShadow1.png" id="3_d4aju"]
+[ext_resource type="Texture2D" uid="uid://c3dn53kjb20vu" path="res://assets/Environment/backgroundTreesShadow2.png" id="4_aslwm"]
+[ext_resource type="Texture2D" uid="uid://bmlhi2sk1d37r" path="res://assets/Environment/backgroundTreesShadow3.png" id="5_akmo7"]
+[ext_resource type="Texture2D" uid="uid://d2ka6mgjfq31i" path="res://assets/Environment/backgroundTreesShadow4.png" id="6_h2n1a"]
+[ext_resource type="Texture2D" uid="uid://da2yc6ftse8xo" path="res://assets/Environment/backgroundTreesBright.png" id="7_855dm"]
+[ext_resource type="Texture2D" uid="uid://doxqv624etdqd" path="res://assets/Environment/tent.png" id="8_4rxlk"]
+[ext_resource type="TileSet" uid="uid://dpelyych57u2w" path="res://resources/tileset2.tres" id="8_pvpg6"]
+[ext_resource type="Script" uid="uid://bdxl3fiobls6m" path="res://scripts/tile_map_inits.gd" id="9_ge0w3"]
+[ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="10_1xb60"]
+[ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="11_8o6o8"]
+[ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="12_sygw0"]
+[ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="14_d4aju"]
+
+[node name="levelRoot" type="Node2D" unique_id=1803728135]
+
+[node name="sky" type="TextureRect" parent="." unique_id=2033499513]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_lpvq4")
+
+[node name="shadowBGtrees" type="Node2D" parent="." unique_id=2022516284]
+position = Vector2(-1, -75)
+
+[node name="darkBGtrees" type="TextureRect" parent="shadowBGtrees" unique_id=2045879338]
+offset_left = -86.0
+offset_top = 275.0
+offset_right = 554.0
+offset_bottom = 627.0
+texture = ExtResource("2_4rxlk")
+
+[node name="darkBGtrees2" type="TextureRect" parent="shadowBGtrees" unique_id=1278147720]
+offset_left = 709.0
+offset_top = 277.0
+offset_right = 1349.0
+offset_bottom = 629.0
+texture = ExtResource("2_4rxlk")
+
+[node name="darkBGtrees3" type="TextureRect" parent="shadowBGtrees" unique_id=1216773978]
+offset_left = 358.0
+offset_top = 184.0
+offset_right = 998.0
+offset_bottom = 536.0
+texture = ExtResource("2_4rxlk")
+flip_h = true
+
+[node name="darkMGtrees" type="Node2D" parent="." unique_id=340361245]
+position = Vector2(-6, -61)
+
+[node name="treeShadow1" type="TextureRect" parent="darkMGtrees" unique_id=618692863]
+offset_left = 778.0
+offset_top = 407.0
+offset_right = 949.0
+offset_bottom = 570.0
+texture = ExtResource("3_d4aju")
+
+[node name="treeShadow2" type="TextureRect" parent="darkMGtrees" unique_id=1037180949]
+offset_left = 911.0
+offset_top = 381.0
+offset_right = 1058.0
+offset_bottom = 565.0
+texture = ExtResource("4_aslwm")
+
+[node name="treeShadow3" type="TextureRect" parent="darkMGtrees" unique_id=258786251]
+offset_left = 1010.0
+offset_top = 429.0
+offset_right = 1209.0
+offset_bottom = 584.0
+texture = ExtResource("5_akmo7")
+
+[node name="treeShadow4" type="TextureRect" parent="darkMGtrees" unique_id=1367887714]
+offset_left = 1134.0
+offset_top = 397.0
+offset_right = 1314.0
+offset_bottom = 595.0
+texture = ExtResource("6_h2n1a")
+
+[node name="treeShadow5" type="TextureRect" parent="darkMGtrees" unique_id=1398487112]
+offset_left = 308.0
+offset_top = 378.0
+offset_right = 479.0
+offset_bottom = 541.0
+texture = ExtResource("3_d4aju")
+
+[node name="treeShadow6" type="TextureRect" parent="darkMGtrees" unique_id=117014536]
+offset_left = 428.0
+offset_top = 385.0
+offset_right = 575.0
+offset_bottom = 569.0
+texture = ExtResource("4_aslwm")
+
+[node name="treeShadow7" type="TextureRect" parent="darkMGtrees" unique_id=1202074333]
+offset_left = 488.0
+offset_top = 430.0
+offset_right = 687.0
+offset_bottom = 585.0
+texture = ExtResource("5_akmo7")
+flip_h = true
+
+[node name="treeShadow13" type="TextureRect" parent="darkMGtrees" unique_id=1802384252]
+offset_left = 559.0
+offset_top = 370.0
+offset_right = 758.0
+offset_bottom = 525.0
+texture = ExtResource("5_akmo7")
+flip_h = true
+
+[node name="treeShadow8" type="TextureRect" parent="darkMGtrees" unique_id=728817760]
+offset_left = 651.0
+offset_top = 401.0
+offset_right = 831.0
+offset_bottom = 599.0
+texture = ExtResource("6_h2n1a")
+
+[node name="treeShadow9" type="TextureRect" parent="darkMGtrees" unique_id=1147398081]
+offset_left = -16.0
+offset_top = 408.0
+offset_right = 155.0
+offset_bottom = 571.0
+texture = ExtResource("3_d4aju")
+
+[node name="treeShadow10" type="TextureRect" parent="darkMGtrees" unique_id=1256819361]
+offset_left = 95.0
+offset_top = 373.0
+offset_right = 242.0
+offset_bottom = 557.0
+texture = ExtResource("4_aslwm")
+
+[node name="treeShadow11" type="TextureRect" parent="darkMGtrees" unique_id=884849949]
+offset_left = 187.0
+offset_top = 439.0
+offset_right = 386.0
+offset_bottom = 594.0
+texture = ExtResource("5_akmo7")
+
+[node name="treeShadow12" type="TextureRect" parent="darkMGtrees" unique_id=1336235920]
+offset_left = 1081.0
+offset_top = 326.0
+offset_right = 1228.0
+offset_bottom = 510.0
+texture = ExtResource("4_aslwm")
+flip_h = true
+
+[node name="treeShadow14" type="TextureRect" parent="darkMGtrees" unique_id=85041772]
+offset_left = 717.0
+offset_top = 476.0
+offset_right = 888.0
+offset_bottom = 639.0
+texture = ExtResource("3_d4aju")
+
+[node name="treeShadow15" type="TextureRect" parent="darkMGtrees" unique_id=626051909]
+offset_left = 850.0
+offset_top = 450.0
+offset_right = 997.0
+offset_bottom = 634.0
+texture = ExtResource("4_aslwm")
+
+[node name="treeShadow16" type="TextureRect" parent="darkMGtrees" unique_id=495070843]
+offset_left = 949.0
+offset_top = 498.0
+offset_right = 1148.0
+offset_bottom = 653.0
+texture = ExtResource("5_akmo7")
+
+[node name="treeShadow17" type="TextureRect" parent="darkMGtrees" unique_id=520099014]
+offset_left = 1073.0
+offset_top = 466.0
+offset_right = 1253.0
+offset_bottom = 664.0
+texture = ExtResource("6_h2n1a")
+
+[node name="treeShadow18" type="TextureRect" parent="darkMGtrees" unique_id=1226534165]
+offset_left = 247.0
+offset_top = 447.0
+offset_right = 418.0
+offset_bottom = 610.0
+texture = ExtResource("3_d4aju")
+
+[node name="treeShadow19" type="TextureRect" parent="darkMGtrees" unique_id=1557461702]
+offset_left = 367.0
+offset_top = 454.0
+offset_right = 514.0
+offset_bottom = 638.0
+texture = ExtResource("4_aslwm")
+
+[node name="treeShadow20" type="TextureRect" parent="darkMGtrees" unique_id=148315293]
+offset_left = 427.0
+offset_top = 499.0
+offset_right = 626.0
+offset_bottom = 654.0
+texture = ExtResource("5_akmo7")
+flip_h = true
+
+[node name="treeShadow21" type="TextureRect" parent="darkMGtrees" unique_id=580335974]
+offset_left = 498.0
+offset_top = 439.0
+offset_right = 697.0
+offset_bottom = 594.0
+texture = ExtResource("5_akmo7")
+flip_h = true
+
+[node name="treeShadow22" type="TextureRect" parent="darkMGtrees" unique_id=1694120845]
+offset_left = 590.0
+offset_top = 470.0
+offset_right = 770.0
+offset_bottom = 668.0
+texture = ExtResource("6_h2n1a")
+
+[node name="treeShadow23" type="TextureRect" parent="darkMGtrees" unique_id=1538684073]
+offset_left = -77.0
+offset_top = 477.0
+offset_right = 94.0
+offset_bottom = 640.0
+texture = ExtResource("3_d4aju")
+
+[node name="treeShadow24" type="TextureRect" parent="darkMGtrees" unique_id=1383369808]
+offset_left = 34.0
+offset_top = 442.0
+offset_right = 181.0
+offset_bottom = 626.0
+texture = ExtResource("4_aslwm")
+
+[node name="treeShadow25" type="TextureRect" parent="darkMGtrees" unique_id=1075654746]
+offset_left = 126.0
+offset_top = 508.0
+offset_right = 325.0
+offset_bottom = 663.0
+texture = ExtResource("5_akmo7")
+
+[node name="treeShadow26" type="TextureRect" parent="darkMGtrees" unique_id=1438159923]
+offset_left = 1020.0
+offset_top = 395.0
+offset_right = 1167.0
+offset_bottom = 579.0
+texture = ExtResource("4_aslwm")
+flip_h = true
+
+[node name="brightFGbushes" type="Node2D" parent="." unique_id=426363880]
+position = Vector2(-62, -14)
+
+[node name="brightFGbushes1" type="TextureRect" parent="brightFGbushes" unique_id=1197682601]
+offset_left = -115.0
+offset_top = 476.0
+offset_right = 525.0
+offset_bottom = 668.0
+texture = ExtResource("7_855dm")
+
+[node name="brightFGbushes2" type="TextureRect" parent="brightFGbushes" unique_id=1333579738]
+offset_left = 359.0
+offset_top = 450.0
+offset_right = 999.0
+offset_bottom = 642.0
+texture = ExtResource("7_855dm")
+flip_h = true
+
+[node name="brightFGbushes3" type="TextureRect" parent="brightFGbushes" unique_id=807564854]
+offset_left = 839.0
+offset_top = 468.0
+offset_right = 1479.0
+offset_bottom = 660.0
+texture = ExtResource("7_855dm")
+flip_h = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1764028121]
+offset_left = 214.0
+offset_top = 365.0
+offset_right = 374.0
+offset_bottom = 493.0
+scale = Vector2(2, 2)
+texture = ExtResource("8_4rxlk")
+
+[node name="TileMapLayerFUNCTIONAL" type="TileMapLayer" parent="." unique_id=885756619]
+position = Vector2(5, 119)
+tile_map_data = PackedByteArray("AAD//xAAAQAVAAEAAAD//xEAAQAVAAEAAAD//xIAAQAVAAEAAAAAABAAAQAVAAEAAAAAABEAAQAVAAEAAAAAABIAAQAVAAEAAAABABAAAQAVAAEAAAABABEAAQAVAAEAAAABABIAAQAVAAEAAAACABAAAQAVAAEAAAACABEAAQAVAAEAAAACABIAAQAVAAEAAAADABAAAQAVAAEAAAADABEAAQAVAAEAAAADABIAAQAVAAEAAAAEABAAAQAVAAEAAAAEABEAAQAVAAEAAAAEABIAAQAVAAEAAAAFABAAAQAVAAEAAAAFABEAAQAVAAEAAAAFABIAAQAVAAEAAAAGABAAAQAVAAEAAAAGABEAAQAVAAEAAAAGABIAAQAVAAEAAAAHABAAAQAVAAEAAAAHABEAAQAVAAEAAAAHABIAAQAVAAEAAAAIABAAAQAVAAEAAAAIABEAAQAVAAEAAAAIABIAAQAVAAEAAAAJABAAAQAVAAEAAAAJABEAAQAVAAEAAAAJABIAAQAVAAEAAAAKABAAAQAVAAEAAAAKABEAAQAVAAEAAAAKABIAAQAVAAEAAAALABAAAQAVAAEAAAALABEAAQAVAAEAAAALABIAAQAVAAEAAAAMABAAAQAVAAEAAAAMABEAAQAVAAEAAAAMABIAAQAVAAEAAAANABAAAQAVAAEAAAANABEAAQAVAAEAAAANABIAAQAVAAEAAAAOABAAAQAVAAEAAAAOABEAAQAVAAEAAAAOABIAAQAVAAEAAAAPABAAAQAVAAEAAAAPABEAAQAVAAEAAAAPABIAAQAVAAEAAAAQABAAAQAVAAEAAAAQABEAAQAVAAEAAAAQABIAAQAVAAEAAAARABAAAQAVAAEAAAARABEAAQAVAAEAAAARABIAAQAVAAEAAAASABAAAQAVAAEAAAASABEAAQAVAAEAAAASABIAAQAVAAEAAAATABAAAQAVAAEAAAATABEAAQAVAAEAAAATABIAAQAVAAEAAAAUABAAAQAVAAEAAAAUABEAAQAVAAEAAAAUABIAAQAVAAEAAAAVABAAAQAVAAEAAAAVABEAAQAVAAEAAAAVABIAAQAVAAEAAAAWABAAAQAVAAEAAAAWABEAAQAVAAEAAAAWABIAAQAVAAEAAAAXABAAAQAVAAEAAAAXABEAAQAVAAEAAAAXABIAAQAVAAEAAAAYABAAAQAVAAEAAAAYABEAAQAVAAEAAAAYABIAAQAVAAEAAAAZABAAAQAVAAEAAAAZABEAAQAVAAEAAAAZABIAAQAVAAEAAAAaABAAAQAVAAEAAAAaABEAAQAVAAEAAAAaABIAAQAVAAEAAAAbABAAAQAVAAEAAAAbABEAAQAVAAEAAAAbABIAAQAVAAEAAAAcABAAAQAVAAEAAAAcABEAAQAVAAEAAAAcABIAAQAVAAEAAAAdABAAAQAVAAEAAAAdABEAAQAVAAEAAAAdABIAAQAVAAEAAAAeABAAAQAVAAEAAAAeABEAAQAVAAEAAAAeABIAAQAVAAEAAAAfABAAAQAVAAEAAAAfABEAAQAVAAEAAAAfABIAAQAVAAEAAAAgABAAAQAVAAEAAAAgABEAAQAVAAEAAAAgABIAAQAVAAEAAAAhABAAAQAVAAEAAAAhABEAAQAVAAEAAAAhABIAAQAVAAEAAAAiABAAAQAVAAEAAAAiABEAAQAVAAEAAAAiABIAAQAVAAEAAAAjABAAAQAVAAEAAAAjABEAAQAVAAEAAAAjABIAAQAVAAEAAAAkABAAAQAVAAEAAAAkABEAAQAVAAEAAAAkABIAAQAVAAEAAAAlABAAAQAVAAEAAAAlABEAAQAVAAEAAAAlABIAAQAVAAEAAAAmABAAAQAVAAEAAAAmABEAAQAVAAEAAAAmABIAAQAVAAEAAAAnABAAAQAVAAEAAAAnABEAAQAVAAEAAAAnABIAAQAVAAEAAAAoABAAAQAVAAEAAAAoABEAAQAVAAEAAAAoABIAAQAVAAEAAAD//w8AAQAVAAAAAAAAAA8AAQAWAAAAAAABAA8AAQAXAAAAAAACAA8AAQAYAAAAAAADAA8AAQAZAAAAAAAEAA8AAQAaAAAAAAAFAA8AAQAbAAAAAAAGAA8AAQAVAAAAAAAHAA8AAQAWAAAAAAAIAA8AAQAXAAAAAAAJAA8AAQAYAAAAAAAKAA8AAQAZAAAAAAALAA8AAQAaAAAAAAAMAA8AAQAbAAAAAAANAA8AAQAVAAAAAAAOAA8AAQAWAAAAAAAPAA8AAQAXAAAAAAAQAA8AAQAYAAAAAAARAA8AAQAZAAAAAAASAA8AAQAaAAAAAAATAA8AAQAbAAAAAAAUAA8AAQAVAAAAAAAVAA8AAQAWAAAAAAAWAA8AAQAXAAAAAAAXAA8AAQAYAAAAAAAYAA8AAQAZAAAAAAAZAA8AAQAaAAAAAAAaAA8AAQAbAAAAAAAbAA8AAQAVAAAAAAAcAA8AAQAWAAAAAAAdAA8AAQAXAAAAAAAeAA8AAQAYAAAAAAAfAA8AAQAZAAAAAAAgAA8AAQAaAAAAAAAhAA8AAQAbAAAAAAAiAA8AAQAVAAAAAAAjAA8AAQAWAAAAAAAkAA8AAQAXAAAAAAAlAA8AAQAYAAAAAAAmAA8AAQAZAAAAAAAnAA8AAQAaAAAAAAAoAA8AAQAbAAAAAAA=")
+tile_set = ExtResource("8_pvpg6")
+rendering_quadrant_size = 32
+script = ExtResource("9_ge0w3")
+tile_to_scene = Dictionary[Vector2i, PackedScene]({
+Vector2i(7, 6): ExtResource("10_1xb60"),
+Vector2i(8, 6): ExtResource("11_8o6o8"),
+Vector2i(9, 6): ExtResource("12_sygw0")
+})
+
+[node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("14_d4aju")]
+position = Vector2(368, 586)
