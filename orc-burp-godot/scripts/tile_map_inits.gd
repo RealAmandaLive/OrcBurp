@@ -12,6 +12,13 @@ func _ready() -> void:
 	update_camera_limits.call_deferred()
 
 func update_camera_limits() -> void:
+	# every now any then, when loading a new level, the old camera is still
+	# active when we hit this point. I suspect we only need to wait one frame
+	# but it's close to launch so we'll be a little bit extra and wait a few
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	var cam: Camera2D = get_viewport().get_camera_2d()
 	if not cam:
 		return
@@ -24,8 +31,9 @@ func update_camera_limits() -> void:
 	if cam.limit_left == -10000000:
 		cam.limit_left *= -1
 	var used := get_used_rect()
-	var min_coords := to_global(map_to_local(used.position)) - tile_set.tile_size / 2.0
-	var max_coords := to_global(map_to_local(used.position + used.size)) - tile_set.tile_size / 2.0
+	var min_coords: Vector2 = to_global(map_to_local(used.position)) - Vector2(tile_set.tile_size) * scale / 2.0
+	var max_coords: Vector2 = to_global(map_to_local(used.position + used.size)) - Vector2(tile_set.tile_size) * scale / 2.0
+	prints("cam limits", cam.get_path(), used, min_coords, max_coords)
 	cam.limit_left = min(cam.limit_left, min_coords.x)
 	cam.limit_top = min(cam.limit_top, min_coords.y)
 	cam.limit_right = max(cam.limit_right, max_coords.x)
