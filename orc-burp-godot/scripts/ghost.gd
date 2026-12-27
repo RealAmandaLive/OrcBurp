@@ -1,21 +1,29 @@
 extends Area2D
+
+@export var left_range: float = 200.0
+@export var right_range: float = 0.0
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var knockback_applier: KnockbackApplier = $KnockbackApplier
 
-const DAMAGE: int = 1
+const DAMAGE = 1
 const SPEED = 100
-var direction = -1.0
+var direction: float = -1.0
+var anchor_pos: Vector2
 
 func _ready() -> void:
-	pass
+	anchor_pos = position
 	
 func _process(delta: float) -> void:
 	if not knockback_applier.active:
 		position.x += direction * SPEED * delta
-
-func _on_timer_timeout() -> void:
-	direction *= -1
-	animated_sprite_2d.flip_h = !animated_sprite_2d.flip_h
+		if position.x > anchor_pos.x + right_range:
+			direction = -1.0
+			animated_sprite_2d.flip_h = true
+		elif position.x < anchor_pos.x - left_range:
+			direction = 1.0
+			animated_sprite_2d.flip_h = false
+	modulate.a = sin(float(Time.get_ticks_msec() / 1000.0)) * 0.1 + 0.9
 
 
 func _on_body_entered(body: Node2D) -> void:

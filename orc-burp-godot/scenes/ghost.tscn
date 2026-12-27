@@ -4,6 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://c5bwmjow5heqn" path="res://assets/Enemies/ghostIdle.png" id="2_l5lq6"]
 [ext_resource type="Script" uid="uid://cemj7kevlg7h6" path="res://scenes/knockback_applier.gd" id="3_bbnym"]
 
+[sub_resource type="Gradient" id="Gradient_5mfnq"]
+offsets = PackedFloat32Array(0.1880734, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_bbnym"]
+colors = PackedColorArray(0.57254905, 0.627451, 0.7254902, 1, 0.7764706, 0.8117647, 0.8666667, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv5gc"]
+atlas = ExtResource("2_l5lq6")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="Gradient" id="Gradient_veat2"]
+colors = PackedColorArray(1, 1, 1, 0.23137255, 1, 1, 1, 0)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_bbnym"]
 atlas = ExtResource("2_l5lq6")
 region = Rect2(0, 0, 32, 32)
@@ -51,6 +65,37 @@ collision_mask = 2
 script = ExtResource("1_l5lq6")
 metadata/trappable = true
 
+[node name="TrailParticles" type="CPUParticles2D" parent="." unique_id=827775912]
+position = Vector2(0, 6)
+amount = 40
+randomness = 0.67
+lifetime_randomness = 0.6
+emission_shape = 1
+emission_sphere_radius = 8.0
+direction = Vector2(0, 1)
+gravity = Vector2(0, 10)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_5mfnq")
+color_initial_ramp = SubResource("Gradient_bbnym")
+
+[node name="BodyParticles" type="CPUParticles2D" parent="." unique_id=72336289]
+visible = false
+position = Vector2(0, -3)
+amount = 2
+texture = SubResource("AtlasTexture_sv5gc")
+lifetime = 0.2
+randomness = 0.67
+lifetime_randomness = 0.6
+direction = Vector2(0, 1)
+gravity = Vector2(0, 0)
+scale_amount_min = 1.8
+scale_amount_max = 2.0
+color = Color(0.38928655, 0.38928664, 0.38928658, 1)
+color_ramp = SubResource("Gradient_veat2")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2117043791]
 sprite_frames = SubResource("SpriteFrames_luolt")
 animation = &"float"
@@ -59,18 +104,15 @@ frame = 2
 frame_progress = 0.20226362
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849970943]
+visible = false
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_r0xws")
-
-[node name="Timer" type="Timer" parent="." unique_id=1519552195]
-wait_time = 2.0
-autostart = true
 
 [node name="Trappable" type="Node2D" parent="." unique_id=907219492]
 
 [node name="KnockbackApplier" type="Node" parent="." unique_id=199698805 node_paths=PackedStringArray("body")]
 script = ExtResource("3_bbnym")
+return_to_position_after = true
 body = NodePath("..")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

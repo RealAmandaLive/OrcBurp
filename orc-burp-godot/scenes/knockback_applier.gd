@@ -4,20 +4,28 @@ class_name KnockbackApplier extends Node
 var knockback_multiplier:float = 1.0
 
 @export
+var knockback_lift:float = -0.4
+
+@export
 var knockback_time:float = 1.0
+
+@export
+var return_to_position_after:bool = false
+@export
+var return_speed:float = 100.0
 
 @export
 var body:Node2D
 
 @export
 var use_rigid_body:bool = false
+
 @export
 var rigid_body_bounce:float = 0.7
-@export
-var rigid_body_lift:float = -0.4
 
 var active:bool
 
+var _original_position:Vector2
 var _original_parent:Node
 var _rigid_body:RigidBody2D
 var _time_rem:float
@@ -33,12 +41,16 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if not use_rigid_body:
-		var dx:float = delta * _force
-		body.position.x += dx
-	
+		body.position.x += delta * _force
+		body.position.y += delta * absf(_force) * knockback_lift
+
 	_time_rem -= delta
 	if _time_rem <= 0.0:
-		stop()
+		if return_to_position_after and !body.global_position.is_equal_approx(_original_position):
+			_force = 0
+			body.global_position = body.global_position.move_toward(_original_position, return_speed * delta)
+		else:
+			stop()
 		
 func start(horizontal_force:float) -> void:
 	_force = horizontal_force * knockback_multiplier
@@ -46,6 +58,7 @@ func start(horizontal_force:float) -> void:
 	
 	active = true
 	_time_rem = knockback_time
+	_original_position = body.global_position
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	
 	if use_rigid_body and !_rigid_body:
@@ -78,7 +91,7 @@ func _init_rigid_body(force:float) -> void:
 	pmat.bounce = rigid_body_bounce
 	_rigid_body.physics_material_override = pmat
 
-	var impulse := Vector2(force, absf(force) * rigid_body_lift)
+	var impulse := Vector2(force, absf(force) * knockback_lift)
 	_rigid_body.apply_central_impulse(impulse)
 
 func _remove_rigid_body() -> void:
