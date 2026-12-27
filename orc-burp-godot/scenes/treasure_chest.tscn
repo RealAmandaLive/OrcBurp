@@ -110,4 +110,13 @@ bus = &"SFX"
 script = ExtResource("5_tymi3")
 config = ExtResource("6_kb1f1")
 
+[node name="Label" type="Label" parent="." unique_id=1803811338]
+offset_left = -40.0
+offset_top = -98.0
+offset_right = 117.0
+offset_bottom = -46.0
+theme_type_variation = &"TooltipLabel"
+text = "E to open"
+
 [connection signal="body_entered" from="OpenTriggerArea" to="." method="_on_body_entered"]
+[connection signal="body_exited" from="OpenTriggerArea" to="." method="_on_body_exited"]

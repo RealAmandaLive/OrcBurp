@@ -3,6 +3,7 @@ class_name TreasureChest extends Area2D
 @export var loot_config:LootTable
 
 @onready var _loot_spawner: LootSpawner = $LootSpawner
+@onready var label: Label = $Label
 
 var currentlyOpen = false
 
@@ -11,18 +12,28 @@ func _enter_tree() -> void:
 	# Assign in enter tree so it is valid when ready is called
 	# Cannot refer to @onready variable as it is set in ready which is too late since child ready already fired
 	$LootSpawner.config = loot_config
+	label.visible = false
 	
 func _ready() -> void:
 	if Main.data.is_item_taken(self):
 		currentlyOpen = true
 		_open_chest()
 
-func _on_body_entered(body: Node2D) -> void:
+func _on_body_entered(_body: Node2D) -> void:
 	# TODO: maybe we should check that this truly is the player
 	# however this area2d has a collision mask of 2 (player only)
 	if not currentlyOpen:
-		print(body.name+" is opening a treasure chest!")
+		label.show()
+
+
+func _input(event: InputEvent) -> void:
+	if label.visible and (event.is_action_pressed("interact") or event.is_action_pressed("climb")):
 		trigger()
+
+
+func _on_body_exited(_body: Node2D) -> void:
+	label.hide()
+
 
 func trigger() -> void:
 	if currentlyOpen: return # can only be opened once
