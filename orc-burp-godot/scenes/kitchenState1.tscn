@@ -2,8 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://dq4t3g6lvhx13" path="res://assets/Environment/infinite_parallax_background.tscn" id="1_yel5j"]
 [ext_resource type="TileSet" uid="uid://dpelyych57u2w" path="res://resources/tileset2.tres" id="2_gbvcu"]
+[ext_resource type="Texture2D" uid="uid://6ne7l3k21x7f" path="res://assets/Environment/swingingChefKnife.png" id="3_bn5d5"]
 [ext_resource type="Script" uid="uid://bdxl3fiobls6m" path="res://scripts/tile_map_inits.gd" id="3_wju3b"]
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="4_dghmt"]
+[ext_resource type="Texture2D" uid="uid://qdqqdncs8veu" path="res://assets/Environment/swingingWhisk.png" id="4_rogjp"]
+[ext_resource type="Texture2D" uid="uid://d2n0l0dshsfo5" path="res://assets/Environment/swingingButcherKnife.png" id="5_15g7r"]
 [ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="5_urjmq"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="6_2y5ay"]
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="7_w1dx6"]
@@ -12,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://cw6ck1obb3s12" path="res://assets/Environment/swinging_hazard_long.tscn" id="10_yel5j"]
 [ext_resource type="PackedScene" uid="uid://phl2ejbd72da" path="res://scenes/rat.tscn" id="11_wju3b"]
 [ext_resource type="PackedScene" uid="uid://ckoodxpdp0v3e" path="res://scenes/falling_platform.tscn" id="12_dghmt"]
+[ext_resource type="PackedScene" uid="uid://cup63oaytir2i" path="res://scenes/end_level_switch.tscn" id="13_2y5ay"]
+[ext_resource type="Texture2D" uid="uid://di4s5wqif7vpa" path="res://assets/Environment/hangingLightKitchen.png" id="14_w1dx6"]
+[ext_resource type="PackedScene" uid="uid://c60yffkq7g188" path="res://scenes/vfx_fire-tiny.tscn" id="15_3abby"]
 
 [node name="levelRoot" type="Node2D" unique_id=440444856]
 
@@ -19,20 +25,35 @@
 
 [node name="swingingHazards" type="Node2D" parent="." unique_id=694248552]
 
-[node name="swinging_hazard" parent="swingingHazards" unique_id=611701400 instance=ExtResource("10_yel5j")]
+[node name="swinging_chefKnife" parent="swingingHazards" unique_id=611701400 instance=ExtResource("10_yel5j")]
 position = Vector2(996, -463)
 
-[node name="swinging_hazard2" parent="swingingHazards" unique_id=688665217 instance=ExtResource("10_yel5j")]
+[node name="chain" parent="swingingHazards/swinging_chefKnife" index="0" unique_id=615429626]
+texture = ExtResource("3_bn5d5")
+
+[node name="swinging_whisk" parent="swingingHazards" unique_id=688665217 instance=ExtResource("10_yel5j")]
 position = Vector2(1333, -463)
 
-[node name="swinging_hazard3" parent="swingingHazards" unique_id=1121719002 instance=ExtResource("10_yel5j")]
+[node name="chain" parent="swingingHazards/swinging_whisk" index="0" unique_id=615429626]
+texture = ExtResource("4_rogjp")
+
+[node name="swinging_butcherKnife" parent="swingingHazards" unique_id=1121719002 instance=ExtResource("10_yel5j")]
 position = Vector2(1692, -462)
 
-[node name="swinging_hazard4" parent="swingingHazards" unique_id=1194720672 instance=ExtResource("10_yel5j")]
+[node name="chain" parent="swingingHazards/swinging_butcherKnife" index="0" unique_id=615429626]
+texture = ExtResource("5_15g7r")
+
+[node name="swinging_butcherKnife2" parent="swingingHazards" unique_id=1194720672 instance=ExtResource("10_yel5j")]
 position = Vector2(533, -717)
 
-[node name="swinging_hazard5" parent="swingingHazards" unique_id=774390904 instance=ExtResource("10_yel5j")]
+[node name="chain" parent="swingingHazards/swinging_butcherKnife2" index="0" unique_id=615429626]
+texture = ExtResource("5_15g7r")
+
+[node name="swinging_chefKnife2" parent="swingingHazards" unique_id=774390904 instance=ExtResource("10_yel5j")]
 position = Vector2(1586, -971)
+
+[node name="chain" parent="swingingHazards/swinging_chefKnife2" index="0" unique_id=615429626]
+texture = ExtResource("3_bn5d5")
 
 [node name="TileMapLayerFUNCTIONAL" type="TileMapLayer" parent="." unique_id=229338353]
 position = Vector2(5, 119)
@@ -46,7 +67,22 @@ Vector2i(8, 6): ExtResource("5_urjmq"),
 Vector2i(9, 6): ExtResource("6_2y5ay")
 })
 
-[node name="oven" type="TextureRect" parent="." unique_id=302957400]
+[node name="TileMapLayerDECOR" type="TileMapLayer" parent="." unique_id=1793364364]
+position = Vector2(5, 119)
+scale = Vector2(2, 2)
+tile_map_data = PackedByteArray("AAAbAP7/AQANAAYAABAcAP7/AQAMAAMAAAAdAP7/AQANAAMAAAAeAP7/AQANAAYAAAAWAP7/AQAMAAYAAAAXAP7/AQAMAAMAAAAYAP7/AQANAAMAAAAZAP7/AQAMAAYAABA=")
+tile_set = ExtResource("2_gbvcu")
+rendering_quadrant_size = 32
+script = ExtResource("3_wju3b")
+tile_to_scene = Dictionary[Vector2i, PackedScene]({
+Vector2i(7, 6): ExtResource("4_dghmt"),
+Vector2i(8, 6): ExtResource("5_urjmq"),
+Vector2i(9, 6): ExtResource("6_2y5ay")
+})
+
+[node name="Oven" type="Node2D" parent="." unique_id=2018661511]
+
+[node name="oven" type="TextureRect" parent="Oven" unique_id=302957400]
 offset_left = 257.0
 offset_top = -202.0
 offset_right = 353.0
@@ -54,13 +90,14 @@ offset_bottom = -74.0
 scale = Vector2(2, 2)
 texture = ExtResource("8_3abby")
 
-[node name="fireHazard" parent="." unique_id=516825501 instance=ExtResource("9_bn5d5")]
+[node name="ovenFireHazard" parent="Oven" unique_id=516825501 instance=ExtResource("9_bn5d5")]
 position = Vector2(355, -73)
 
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("7_w1dx6")]
 position = Vector2(98, 21)
 
 [node name="rats" type="Node2D" parent="." unique_id=354043368]
+position = Vector2(1488, -127)
 
 [node name="rat" parent="rats" unique_id=605315991 instance=ExtResource("11_wju3b")]
 position = Vector2(1251, -516)
@@ -99,3 +136,32 @@ scale = Vector2(0.5, 0.5)
 [node name="fallingPlatform7" parent="fallingPlatforms" unique_id=2105047308 instance=ExtResource("12_dghmt")]
 position = Vector2(64.5, -141)
 scale = Vector2(0.5, 0.5)
+
+[node name="endLevelSwitch" parent="." unique_id=646079175 instance=ExtResource("13_2y5ay")]
+position = Vector2(2023, -886)
+
+[node name="diningLights" type="Node2D" parent="." unique_id=642367012]
+
+[node name="hangingLight" type="Sprite2D" parent="diningLights" unique_id=111699539]
+position = Vector2(1540, -138)
+scale = Vector2(2, 2)
+texture = ExtResource("14_w1dx6")
+
+[node name="TinyFireVFX" parent="diningLights" unique_id=1669307931 instance=ExtResource("15_3abby")]
+position = Vector2(1539, -97)
+scale = Vector2(0.5, 0.5)
+
+[node name="hangingLight2" type="Sprite2D" parent="diningLights" unique_id=703495121]
+position = Vector2(1867, -138)
+scale = Vector2(2, 2)
+texture = ExtResource("14_w1dx6")
+
+[node name="TinyFireVFX2" parent="diningLights" unique_id=550439258 instance=ExtResource("15_3abby")]
+position = Vector2(1865, -96)
+scale = Vector2(0.5, 0.5)
+
+[editable path="swingingHazards/swinging_chefKnife"]
+[editable path="swingingHazards/swinging_whisk"]
+[editable path="swingingHazards/swinging_butcherKnife"]
+[editable path="swingingHazards/swinging_butcherKnife2"]
+[editable path="swingingHazards/swinging_chefKnife2"]
