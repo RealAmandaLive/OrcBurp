@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://deqydy4ohr1e" path="res://assets/Environment/bigDoor.png" id="14_akmo7"]
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="14_d4aju"]
 [ext_resource type="Texture2D" uid="uid://df0x0cgmrpnbd" path="res://assets/Environment/bigOrk_forwardIdle.png" id="15_aslwm"]
+[ext_resource type="Script" uid="uid://cvq2ilcaedt1r" path="res://scripts/geographic_label.gd" id="17_h2n1a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_akmo7"]
 atlas = ExtResource("15_aslwm")
@@ -87,6 +88,9 @@ animations = [{
 "name": &"idle",
 "speed": 5.0
 }]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iynve"]
+radius = 167.46968
 
 [node name="levelRoot" type="Node2D" unique_id=1803728135]
 
@@ -726,5 +730,27 @@ scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="GeographicLabel" type="Label" parent="." unique_id=2102776377]
+offset_left = 592.0
+offset_top = 464.0
+offset_right = 795.0
+offset_bottom = 611.0
+theme_type_variation = &"TooltipLabel"
+text = "copy me
+
+this text only shows up
+when the player is close
+"
+script = ExtResource("17_h2n1a")
+metadata/_custom_type_script = "uid://cvq2ilcaedt1r"
+
+[node name="Area2D" type="Area2D" parent="GeographicLabel" unique_id=212258285]
+position = Vector2(79, 43)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GeographicLabel/Area2D" unique_id=251594749]
+shape = SubResource("CircleShape2D_iynve")
 
 [editable path="Gut"]
