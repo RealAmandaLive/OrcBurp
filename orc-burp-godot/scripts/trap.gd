@@ -78,7 +78,9 @@ func trap_physics_body(collider: CollisionObject2D) -> void:
 	var yeet_dir := Vector2.from_angle(randf_range(-PI, 0))
 	var yeet_dist := 150.0
 	var num_spins := 1.0
-	var anim_time := 0.5
+	var anim_time := 0.7
+	t.set_ease(Tween.EASE_OUT)
+	t.set_trans(Tween.TRANS_QUART)
 	t.tween_property(self, "position", position + yeet_dir * yeet_dist, anim_time)
 	t.parallel().tween_property(sprite, "rotation", PI * 2.0 * num_spins, anim_time)
 	t.parallel().tween_property(self, "modulate", Color.TRANSPARENT, anim_time)

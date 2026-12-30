@@ -53,10 +53,10 @@ position = Vector2(22, 541)
 position = Vector2(830, 546)
 
 [node name="rat" parent="Enemies" unique_id=605315991 instance=ExtResource("4_b72m1")]
-position = Vector2(-316, -5)
+position = Vector2(-318, 45)
 
 [node name="rat2" parent="Enemies" unique_id=611989911 instance=ExtResource("4_b72m1")]
-position = Vector2(-16, -9.5)
+position = Vector2(37, 34)
 
 [node name="Apples" type="Node2D" parent="." unique_id=1166098253]
 
