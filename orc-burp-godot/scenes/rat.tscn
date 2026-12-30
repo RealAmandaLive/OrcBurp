@@ -117,32 +117,37 @@ scale = Vector2(2, 2)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_acf8p")
+metadata/trappable = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2117043791]
+position = Vector2(0, -13)
 sprite_frames = SubResource("SpriteFrames_luolt")
 animation = &"run"
 autoplay = "run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849970943]
-position = Vector2(0, 1)
+position = Vector2(0, -12)
 shape = SubResource("CapsuleShape2D_r0xws")
 
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1071924697]
-position = Vector2(-16, 0)
+position = Vector2(-11, -13)
 target_position = Vector2(0, 15)
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=1657819358]
-position = Vector2(16, 0)
+position = Vector2(11, -13)
 target_position = Vector2(0, 15)
 
 [node name="RayCastFloor" type="RayCast2D" parent="." unique_id=25664273]
+position = Vector2(0, -13)
 target_position = Vector2(0, 13)
 
 [node name="RayCastAttack" type="RayCast2D" parent="." unique_id=1915969153]
+position = Vector2(0, -13)
 target_position = Vector2(35, 0)
 collision_mask = 2
 
 [node name="RayCastWall" type="RayCast2D" parent="." unique_id=1656225113]
+position = Vector2(0, -13)
 target_position = Vector2(21, 0)
 
 [node name="KnockbackApplier" type="Node" parent="." unique_id=177108155 node_paths=PackedStringArray("body")]

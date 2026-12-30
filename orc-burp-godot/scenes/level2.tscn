@@ -20,6 +20,8 @@
 [ext_resource type="AudioStream" uid="uid://bh7bl2fw56qsh" path="res://assets/Audio/SFX/steam-1-2.wav" id="11_wvb8j"]
 [ext_resource type="AudioStream" uid="uid://deryux6lylkid" path="res://assets/Audio/SFX/steam-1-3.wav" id="12_g8vcy"]
 [ext_resource type="PackedScene" uid="uid://cup63oaytir2i" path="res://scenes/end_level_switch.tscn" id="20_24ks5"]
+[ext_resource type="PackedScene" uid="uid://chagka2o2ctov" path="res://scenes/collectable_item.tscn" id="21_63e4f"]
+[ext_resource type="Resource" uid="uid://cac4g2n20bafy" path="res://resources/items/basket_trap.tres" id="22_y6lc1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cqal4"]
 size = Vector2(45, 48)
@@ -148,6 +150,22 @@ position = Vector2(516, 580)
 [node name="endLevelSwitch" parent="." unique_id=646079175 instance=ExtResource("20_24ks5")]
 position = Vector2(1231, 473)
 target_level = "res://scenes/level2_lights.tscn"
+
+[node name="CollectableItem" parent="." unique_id=830070358 instance=ExtResource("21_63e4f")]
+position = Vector2(177, 556)
+item_data = ExtResource("22_y6lc1")
+
+[node name="CollectableItem2" parent="." unique_id=432358512 instance=ExtResource("21_63e4f")]
+position = Vector2(177, 556)
+item_data = ExtResource("22_y6lc1")
+
+[node name="CollectableItem3" parent="." unique_id=380720943 instance=ExtResource("21_63e4f")]
+position = Vector2(177, 556)
+item_data = ExtResource("22_y6lc1")
+
+[node name="CollectableItem4" parent="." unique_id=360020537 instance=ExtResource("21_63e4f")]
+position = Vector2(177, 556)
+item_data = ExtResource("22_y6lc1")
 
 [connection signal="body_entered" from="Enemies/ghost" to="Gut" method="_on_ghost_body_entered"]
 [connection signal="animation_looped" from="Hazards/steamHazard/steamCloud" to="Hazards/steamHazard/AudioStreamPlayer2D" method="play"]

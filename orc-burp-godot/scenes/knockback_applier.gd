@@ -46,7 +46,9 @@ func _process(delta: float) -> void:
 
 	_time_rem -= delta
 	if _time_rem <= 0.0:
-		if return_to_position_after and !body.global_position.is_equal_approx(_original_position):
+		if use_rigid_body and not _rigid_body.linear_velocity.y > 1.0:
+			return
+		elif return_to_position_after and !body.global_position.is_equal_approx(_original_position):
 			_force = 0
 			body.global_position = body.global_position.move_toward(_original_position, return_speed * delta)
 		else:

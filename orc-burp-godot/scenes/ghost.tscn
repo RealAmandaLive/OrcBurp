@@ -66,7 +66,7 @@ script = ExtResource("1_l5lq6")
 metadata/trappable = true
 
 [node name="TrailParticles" type="CPUParticles2D" parent="." unique_id=827775912]
-position = Vector2(0, 6)
+position = Vector2(0, -6)
 amount = 40
 randomness = 0.67
 lifetime_randomness = 0.6
@@ -96,6 +96,7 @@ scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_veat2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2117043791]
+position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_luolt")
 animation = &"float"
 autoplay = "float"
@@ -103,11 +104,8 @@ frame = 2
 frame_progress = 0.20226362
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849970943]
-visible = false
-position = Vector2(0, 1)
+position = Vector2(0, -13.5)
 shape = SubResource("CapsuleShape2D_r0xws")
-
-[node name="Trappable" type="Node2D" parent="." unique_id=907219492]
 
 [node name="KnockbackApplier" type="Node" parent="." unique_id=199698805 node_paths=PackedStringArray("body")]
 script = ExtResource("3_bbnym")

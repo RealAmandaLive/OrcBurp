@@ -14,15 +14,16 @@ monitorable = false
 script = ExtResource("1_7b3c8")
 sprite = NodePath("Sprite2D")
 number_of_sprite_frames = 4
-offset_when_stuck_on_head = Vector2(0, -32)
 metadata/_custom_type_script = "uid://cjglre46aogfi"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=443275204]
+z_index = 2
+position = Vector2(0, -32)
 scale = Vector2(2, 2)
 texture = ExtResource("2_7b3c8")
 hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2064779947]
-position = Vector2(0, 17)
+position = Vector2(7.450581e-09, -16)
 rotation = 1.577183
 shape = SubResource("CapsuleShape2D_te5vy")

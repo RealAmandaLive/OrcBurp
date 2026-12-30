@@ -104,6 +104,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if !alive:
 		return
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.limit_bottom and global_position.y > cam.limit_bottom + 100:
+		die()
 	
 	if stairs_detector.is_colliding() and stairs_ground_detector.is_colliding() and not Input.is_action_pressed("climb"):
 		set_collision_mask_value(6 , false)
@@ -405,9 +408,9 @@ func throw_trap() -> void:
 	trap_physics.body_entered.connect(reparent_trap.unbind(1), CONNECT_DEFERRED)
 	
 	
-	var throw_direction: float = 1.0 ## HACK TESTING
-	var starting_position: Vector2 = Vector2(THROWN_COLLISION_RADIUS * throw_direction * 2.5, 0.0) ## HACK TESTING
-	var impulse: Vector2 = Vector2(THROW_IMPULSE_VELOCITY * throw_direction, 0.0).rotated(-PI/4) ## HACK TESTING
+	var throw_direction: float = last_walk_dir
+	var starting_position: Vector2 = Vector2(THROWN_COLLISION_RADIUS * throw_direction * 2.5, 0.0)
+	var impulse: Vector2 = (Vector2.UP * THROW_IMPULSE_VELOCITY).rotated(throw_direction * PI/4)
 	
 	trap_physics.global_position = self.global_position + starting_position
 	node_to_parent_trap.add_child(trap_physics)

@@ -24,19 +24,17 @@ func _ready() -> void:
 	_lifetime = create_tween()
 	_lifetime.tween_interval(lifetime)
 	_lifetime.tween_callback(queue_free)
+	
+	body_entered.connect(stick_to)
+	area_entered.connect(stick_to)
 
 func _process(_delta: float) -> void:
-	if stuck_to_node:
+	if stuck_to_node and stuck_to_node != self:
 		global_position = stuck_to_node.global_position + offset_when_stuck_on_head
 
-func _physics_process(_delta: float) -> void:
-	if not stuck_to_node:
-		if not get_overlapping_bodies().is_empty():
-			stick_to(get_overlapping_bodies().front())
-		elif not get_overlapping_areas().is_empty():
-			stick_to(get_overlapping_areas().front())
-
 func stick_to(collider: Node) -> void:
+	if stuck_to_node:
+		return
 	if is_queued_for_deletion():
 		return
 	
@@ -64,14 +62,31 @@ func trap_physics_body(collider: CollisionObject2D) -> void:
 	if original_process_mode == Node.PROCESS_MODE_DISABLED:
 		return
 	
+	if collider.has_method("on_trapped"):
+		collider.on_trapped()
 	collider.process_mode = Node.PROCESS_MODE_DISABLED
-	
-	var t: Tween = collider.create_tween()
-	t.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	t.tween_interval(TRAP_TIME)
-	t.tween_property(collider, ^"process_mode", original_process_mode, 0.0)
-	t.tween_callback(queue_free)
 
+	await get_tree().create_timer(TRAP_TIME).timeout
+
+	collider.process_mode = original_process_mode
+	if collider.has_method("on_trap_released"):
+		collider.on_trap_released()
+
+	# now that the trapped node is released, animate the trap away
+	stuck_to_node = self
+	var t := create_tween()
+	var yeet_dir := Vector2.from_angle(randf_range(-PI, 0))
+	var yeet_dist := 150.0
+	var num_spins := 1.0
+	var anim_time := 0.5
+	t.tween_property(self, "position", position + yeet_dir * yeet_dist, anim_time)
+	t.parallel().tween_property(sprite, "rotation", PI * 2.0 * num_spins, anim_time)
+	t.parallel().tween_property(self, "modulate", Color.TRANSPARENT, anim_time)
+	await t.finished
+	queue_free()
+
+func _on_trap_timeout() -> void:
+	pass
 
 func animate() -> void:
 	if not sprite:

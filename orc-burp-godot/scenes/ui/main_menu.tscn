@@ -95,12 +95,12 @@ text = "Load Game"
 
 [node name="CreditsButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=2006226256]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "Credits"
 
 [node name="DevMenuButton" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/PrimaryMenu" unique_id=1037387546]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 text = "Dev Menu
 "
@@ -136,7 +136,6 @@ text = "Exit to Title"
 
 [node name="DevMenu" type="VBoxContainer" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer" unique_id=1617307338]
 unique_name_in_owner = true
-visible = false
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 alignment = 2
@@ -145,11 +144,11 @@ alignment = 2
 layout_mode = 2
 text = "TEMP: Dev Menu"
 
-[node name="Level1" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1726537000]
+[node name="Level3" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1726537000]
 layout_mode = 2
-text = "Test Level 1"
+text = "Rat Gym"
 script = ExtResource("5_x2yvf")
-target_level = "res://scenes/level1.tscn"
+target_level = "res://scenes/level3.tscn"
 
 [node name="Undercroft" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1848076916]
 layout_mode = 2
@@ -163,11 +162,11 @@ text = "Rookery"
 script = ExtResource("5_x2yvf")
 target_level = "res://scenes/level_rookery.tscn"
 
-[node name="Courtyard" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=985168733]
+[node name="Level2" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=985168733]
 layout_mode = 2
-text = "Courtyard"
+text = "Ghost Gym"
 script = ExtResource("5_x2yvf")
-target_level = "res://scenes/level-courtyard.tscn"
+target_level = "res://scenes/level2.tscn"
 
 [node name="HideDevMenu" type="Button" parent="MarginContainer/HBoxContainer/TextureRect3/MarginContainer/HBoxContainer/DevMenu" unique_id=1117069448]
 unique_name_in_owner = true

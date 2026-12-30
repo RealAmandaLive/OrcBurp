@@ -26,6 +26,14 @@ func _process(delta: float) -> void:
 	modulate.a = sin(float(Time.get_ticks_msec() / 1000.0)) * 0.1 + 0.9
 
 
+func on_trapped() -> void:
+	animated_sprite_2d.hide()
+
+
+func on_trap_released() -> void:
+	animated_sprite_2d.show()
+
+
 func _on_body_entered(body: Node2D) -> void:
 	if body is not Player:
 		return

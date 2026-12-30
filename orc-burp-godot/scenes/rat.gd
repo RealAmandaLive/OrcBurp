@@ -76,6 +76,14 @@ func apply_knockback(horizontal_force:float) -> void:
 	animated_sprite_2d.play("idle")
 
 
+func on_trapped() -> void:
+	animated_sprite_2d.hide()
+
+
+func on_trap_released() -> void:
+	animated_sprite_2d.show()
+
+
 func _on_animation_finished() -> void:
 	# The idle and run animations loop and the finished signal not emitted there
 	# So using this to detect when one-shot animations finish, currently only attacking
