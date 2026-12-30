@@ -7,6 +7,7 @@ class_name Barrel extends StaticBody2D
 @export var loot_config:LootTable
 @export var always_spawn_this:PackedScene
 @onready var _loot_spawner: LootSpawner = $LootSpawner
+@onready var sprite: Sprite2D = $Sprite2D
 
 var currentlyOpen = false
 
@@ -20,6 +21,10 @@ func _ready() -> void:
 		hide()
 		set_collision_layer_value(1, false)
 		queue_free()
+
+
+func set_sprite_scale(s: Vector2) -> void:
+	sprite.scale = s
 
 
 func trigger() -> void:

@@ -4,6 +4,7 @@ class_name TreasureChest extends Area2D
 
 @onready var _loot_spawner: LootSpawner = $LootSpawner
 @onready var label: Label = $Label
+@onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var currentlyOpen = false
 
@@ -35,6 +36,9 @@ func _input(event: InputEvent) -> void:
 func _on_body_exited(_body: Node2D) -> void:
 	label.hide()
 
+
+func set_sprite_scale(s: Vector2) -> void:
+	sprite.scale = s
 
 func trigger() -> void:
 	if currentlyOpen: return # can only be opened once

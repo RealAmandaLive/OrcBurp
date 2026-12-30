@@ -67,6 +67,11 @@ func replace_tiles_with_scenes() -> void:
 			instance.global_position = to_global(world_pos)
 			target_parent.add_child(instance) # add to game scene
 
+			# some levels use a 2x scale and some only 1x. the crates
+			# and barrels should match whatever the tileset uses
+			if instance.has_method("set_sprite_scale"):
+				instance.set_sprite_scale(scale)
+
 static func _get_tile_name(scene:PackedScene, cell_coords:Vector2i) -> String:
 	var root_node_name:String = scene.get_state().get_node_name(0)
 	return "%s_%d_%d" % [root_node_name, cell_coords.x, cell_coords.y]
