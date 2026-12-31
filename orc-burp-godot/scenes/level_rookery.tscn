@@ -673,70 +673,56 @@ horizontal_alignment = 1
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("10_2r2kw")]
 position = Vector2(2245, 979)
 
-[node name="flyingBooks" parent="." unique_id=348762517 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks9" type="Node2D" parent="." unique_id=1854054905]
+
+[node name="flyingBooks" parent="flyingBooks9" unique_id=348762517 instance=ExtResource("14_lhmju")]
 position = Vector2(1087, 1495)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
-[node name="flyingBooks2" parent="." unique_id=1783162999 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks2" parent="flyingBooks9" unique_id=1783162999 instance=ExtResource("14_lhmju")]
 position = Vector2(1281, 1502)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
-[node name="flyingBooks3" parent="." unique_id=1214659221 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks3" parent="flyingBooks9" unique_id=1214659221 instance=ExtResource("14_lhmju")]
 position = Vector2(1474, 1497)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
-[node name="flyingBooks4" parent="." unique_id=591267618 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks4" parent="flyingBooks9" unique_id=591267618 instance=ExtResource("14_lhmju")]
 position = Vector2(1668, 1504)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
-[node name="flyingBooks5" parent="." unique_id=1471349960 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks5" parent="flyingBooks9" unique_id=1471349960 instance=ExtResource("14_lhmju")]
 position = Vector2(1856, 1496)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
-[node name="flyingBooks6" parent="." unique_id=2107106041 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks6" parent="flyingBooks9" unique_id=2107106041 instance=ExtResource("14_lhmju")]
 position = Vector2(2048, 1503)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
-[node name="flyingBooks7" parent="." unique_id=785817528 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks7" parent="flyingBooks9" unique_id=785817528 instance=ExtResource("14_lhmju")]
 position = Vector2(2237, 1492)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
-[node name="flyingBooks8" parent="." unique_id=1851240139 instance=ExtResource("14_lhmju")]
+[node name="flyingBooks8" parent="flyingBooks9" unique_id=1851240139 instance=ExtResource("14_lhmju")]
 position = Vector2(2430, 1496)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
 
 [node name="magicWarpDoor" parent="." unique_id=418934182 instance=ExtResource("18_8xx8y")]
-position = Vector2(2173, 933)
-
-[node name="AnimationPlayer" parent="magicWarpDoor" index="0" unique_id=640943414]
-reset_on_save = false
-
-[node name="sparkles1" parent="magicWarpDoor/AnimationPlayer" index="0" unique_id=838148524]
-modulate = Color(1, 1, 1, 0.6130808)
-
-[node name="sparkles2" parent="magicWarpDoor/AnimationPlayer" index="1" unique_id=647320611]
-modulate = Color(1, 1, 1, 0.3874311)
-
-[node name="sparkles3" parent="magicWarpDoor/AnimationPlayer" index="2" unique_id=409205661]
-modulate = Color(1, 1, 1, 0.5544956)
-
-[node name="swirl" parent="magicWarpDoor/AnimationPlayer" index="3" unique_id=174809984]
-rotation = 5.7189226
 
 [editable path="magicWarpDoor"]
