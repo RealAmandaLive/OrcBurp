@@ -23,7 +23,7 @@ color_ramp = SubResource("Gradient_2q6gc")
 seamless = true
 seamless_blend_skirt = 0.377
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ylxrh"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4lu8"]
 size = Vector2(80, 240)
 
 [node name="Piece1" type="CharacterBody2D" unique_id=809136505 groups=["gridlock_pieces"]]
@@ -36,6 +36,20 @@ platform_on_leave = 2
 platform_floor_layers = 4294901760
 script = ExtResource("1_tpe60")
 movement = 1
+
+[node name="OutlineRect" type="ColorRect" parent="." unique_id=109856101]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -120.0
+offset_right = 40.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_scale = Vector2(0.36666667, 1.1)
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1881989920]
 offset_left = -40.0
@@ -73,7 +87,7 @@ stretch_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=775376610]
 visible = false
-shape = SubResource("RectangleShape2D_ylxrh")
+shape = SubResource("RectangleShape2D_u4lu8")
 
 [node name="EditorUpdater" type="Node" parent="." unique_id=1031117931]
 script = ExtResource("3_ylxrh")

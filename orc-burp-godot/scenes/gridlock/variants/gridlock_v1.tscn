@@ -36,14 +36,29 @@ safe_margin = 2.0
 script = ExtResource("2_p7wng")
 has_key = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Pieces/MainPiece" index="0" unique_id=1205295782]
+[node name="OutlineRect" type="ColorRect" parent="Pieces/MainPiece" index="0" unique_id=1482469923]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -40.0
+offset_right = 80.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.05, 1.1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pieces/MainPiece" index="1" unique_id=1205295782]
 texture = ExtResource("3_212sv")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece" index="1" unique_id=654393158]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pieces/MainPiece" index="2" unique_id=654393158]
 rotation = 1.5707964
 shape = SubResource("RectangleShape2D_bs52d")
 
-[node name="Left Side" type="StaticBody2D" parent="Pieces/MainPiece" index="2" unique_id=1714566777]
+[node name="Left Side" type="StaticBody2D" parent="Pieces/MainPiece" index="3" unique_id=1714566777]
 position = Vector2(-80, -40)
 collision_layer = 16384
 collision_mask = 16384
@@ -55,7 +70,7 @@ position = Vector2(-240, 40)
 shape = SubResource("RectangleShape2D_cuate")
 debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
 
-[node name="Right Side" type="StaticBody2D" parent="Pieces/MainPiece" index="3" unique_id=2017035287]
+[node name="Right Side" type="StaticBody2D" parent="Pieces/MainPiece" index="4" unique_id=2017035287]
 position = Vector2(70, -40)
 collision_layer = 16384
 collision_mask = 16384
@@ -67,7 +82,7 @@ position = Vector2(250, 40)
 shape = SubResource("RectangleShape2D_cuate")
 debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
 
-[node name="Top Side" type="StaticBody2D" parent="Pieces/MainPiece" index="4" unique_id=748865839]
+[node name="Top Side" type="StaticBody2D" parent="Pieces/MainPiece" index="5" unique_id=748865839]
 position = Vector2(-80, -40)
 collision_layer = 16384
 collision_mask = 16384
@@ -79,7 +94,7 @@ position = Vector2(80, -240)
 shape = SubResource("RectangleShape2D_6d7vu")
 debug_color = Color(0, 0.6, 0.69803923, 0.078431375)
 
-[node name="Bottom Side" type="StaticBody2D" parent="Pieces/MainPiece" index="5" unique_id=757829148]
+[node name="Bottom Side" type="StaticBody2D" parent="Pieces/MainPiece" index="6" unique_id=757829148]
 position = Vector2(-80, 30)
 collision_layer = 16384
 collision_mask = 16384

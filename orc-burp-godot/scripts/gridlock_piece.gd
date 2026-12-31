@@ -8,6 +8,7 @@ enum PieceDir {
 
 const PIECE_SPEED = 10.0
 const MAX_SPEED = 2000.0
+const CONTROLLER_SPEED = 500.0
 const STOP_SPEED = 5000.0
 const COLLISION_LOUDEST_V2 = 200.0
 const COLLISION_VOLUME_EASE = 0.5
@@ -25,11 +26,13 @@ const DRAG_VOLUME_ATTENUATION = 0.8
 @onready var collision_particles: CPUParticles2D = %CollisionParticles
 @onready var collision_sound: AudioStreamPlayer2D = %CollisionSound
 @onready var drag_sound: AudioStreamPlayer2D = %DragSound
+@onready var outline_rect: ColorRect = $OutlineRect
 
 var grabbed := false
 var last_collision := Vector2.INF
 var puzzle: GridLockPuzzle
 
+var is_focused := false
 
 func _ready() -> void:
 	collision_particles.emitting = false
@@ -38,6 +41,20 @@ func _ready() -> void:
 	while p and not p is GridLockPuzzle:
 		p = p.get_parent()
 	puzzle = p
+	if has_key:
+		is_focused = true
+	_update_focus()
+
+func _update_focus() -> void:
+	prints("updatefocus", name, outline_rect, is_focused)
+	if !outline_rect:
+		return
+	outline_rect.offset_transform_enabled = is_focused
+	if is_focused:
+		for n in get_tree().get_nodes_in_group(&"gridlock_pieces"):
+			if n != self:
+				n.is_focused = false
+				n._update_focus()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
@@ -46,8 +63,26 @@ func _input(event: InputEvent) -> void:
 			grabbed = r.has_point(to_local(event.position))
 			drag_sound.play()
 			drag_sound.volume_linear = 0.0
+			if grabbed:
+				is_focused = true
+				_update_focus()
 		else:
 			grabbed = false
+	if is_focused:
+		var pieces := get_tree().get_nodes_in_group(&"gridlock_pieces")
+		var idx := pieces.find(self)
+		if idx < 0:
+			return
+		if event.is_action_pressed(&"gridlock_next"):
+			idx = (idx + 1) % pieces.size()
+			pieces[idx].is_focused = true
+			pieces[idx]._update_focus()
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed(&"gridlock_prev"):
+			idx = (idx + pieces.size() - 1) % pieces.size()
+			pieces[idx].is_focused = true
+			pieces[idx]._update_focus()
+			get_viewport().set_input_as_handled()
 
 var last_move_at: int
 func _physics_process(delta: float) -> void:
@@ -77,15 +112,17 @@ func _physics_process(delta: float) -> void:
 			last_collision = Vector2.INF
 			drag_sound.volume_linear = ease(velocity.length_squared() / MAX_SPEED, DRAG_VOLUME_EASE) * DRAG_VOLUME_ATTENUATION
 
-	if grabbed:
-		velocity = (get_global_mouse_position() - global_position) * PIECE_SPEED
+	if is_focused:
+		if grabbed:
+			velocity = (get_global_mouse_position() - global_position) * PIECE_SPEED
+		else:
+			velocity = Input.get_vector(&"ui_left", &"ui_right", &"ui_up", &"ui_down") * CONTROLLER_SPEED
 		if movement == PieceDir.HORIZONTAL:
 			velocity.y = 0
 		else:
 			velocity.x = 0
 		if velocity.length() > MAX_SPEED:
 			velocity = velocity.normalized() * MAX_SPEED
-			
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, delta * STOP_SPEED)
 		drag_sound.volume_linear = move_toward(drag_sound.volume_linear, 0.0, delta)
