@@ -22,6 +22,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5d5ut"]
 size = Vector2(184, 48)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m7ahb"]
+size = Vector2(57, 48)
+
 [node name="levelRoot" type="Node2D" unique_id=322404555]
 
 [node name="background" type="Node2D" parent="." unique_id=1447905538]
@@ -724,5 +727,27 @@ randomness = 0.25
 lifetime_randomness = 0.25
 
 [node name="magicWarpDoor" parent="." unique_id=418934182 instance=ExtResource("18_8xx8y")]
+position = Vector2(2162, 933)
+
+[node name="mainhallWarp" type="Area2D" parent="." unique_id=1427781270]
+position = Vector2(2139, 973)
+collision_mask = 2
+script = ExtResource("8_y0owg")
+target_level = "res://scenes/level1.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mainhallWarp" unique_id=1072307888]
+position = Vector2(21.5, -14)
+shape = SubResource("RectangleShape2D_m7ahb")
+
+[node name="Label" type="Label" parent="mainhallWarp" unique_id=1306879136]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "Warp to main hall...
+"
+horizontal_alignment = 1
 
 [editable path="magicWarpDoor"]
