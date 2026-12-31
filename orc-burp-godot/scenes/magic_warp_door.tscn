@@ -12,7 +12,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimationPlayer/swirl:rotation")
+tracks/0/path = NodePath("swirl:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,7 +24,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimationPlayer/sparkles1:modulate")
+tracks/1/path = NodePath("sparkles1:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -36,7 +36,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimationPlayer/sparkles2:modulate")
+tracks/2/path = NodePath("sparkles2:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -48,7 +48,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("AnimationPlayer/sparkles3:modulate")
+tracks/3/path = NodePath("sparkles3:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -68,7 +68,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("AnimationPlayer/swirl:rotation")
+tracks/0/path = NodePath("swirl:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -80,7 +80,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("AnimationPlayer/sparkles1:modulate")
+tracks/1/path = NodePath("sparkles1:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -92,7 +92,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("AnimationPlayer/sparkles2:modulate")
+tracks/2/path = NodePath("sparkles2:modulate")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -104,7 +104,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("AnimationPlayer/sparkles3:modulate")
+tracks/3/path = NodePath("sparkles3:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -127,21 +127,21 @@ _data = {
 libraries/ = SubResource("AnimationLibrary_e1fg0")
 autoplay = &"swirl"
 
-[node name="sparkles1" type="Sprite2D" parent="AnimationPlayer" unique_id=838148524]
-texture = ExtResource("3_o483e")
-
-[node name="sparkles2" type="Sprite2D" parent="AnimationPlayer" unique_id=647320611]
-texture = ExtResource("4_67lwi")
-
-[node name="sparkles3" type="Sprite2D" parent="AnimationPlayer" unique_id=409205661]
-modulate = Color(1, 1, 1, 0.7921569)
-texture = ExtResource("5_gagkd")
-
-[node name="swirl" type="Sprite2D" parent="AnimationPlayer" unique_id=174809984]
-texture = ExtResource("2_s1cp0")
-
 [node name="portalBG" type="Sprite2D" parent="." unique_id=202583958]
 texture = ExtResource("1_7lsvo")
 
 [node name="frame" type="Sprite2D" parent="." unique_id=1875910949]
 texture = ExtResource("6_btcrx")
+
+[node name="sparkles1" type="Sprite2D" parent="." unique_id=838148524]
+texture = ExtResource("3_o483e")
+
+[node name="sparkles2" type="Sprite2D" parent="." unique_id=647320611]
+texture = ExtResource("4_67lwi")
+
+[node name="sparkles3" type="Sprite2D" parent="." unique_id=409205661]
+modulate = Color(1, 1, 1, 0.7921569)
+texture = ExtResource("5_gagkd")
+
+[node name="swirl" type="Sprite2D" parent="." unique_id=174809984]
+texture = ExtResource("2_s1cp0")
