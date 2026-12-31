@@ -23,9 +23,13 @@
 [ext_resource type="Texture2D" uid="uid://pv46n6v587jy" path="res://assets/Items/knightStatue.png" id="21_bvp23"]
 [ext_resource type="Texture2D" uid="uid://d2m3nghqbbpac" path="res://assets/Environment/beautifulOrcPainting.png" id="22_1sfo4"]
 [ext_resource type="Texture2D" uid="uid://cs7sbj8br32sn" path="res://assets/Items/greenCouch.png" id="23_itqvs"]
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="24_0sl21"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g4v7s"]
 blend_mode = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0rcim"]
+size = Vector2(57, 48)
 
 [node name="levelRoot" type="Node2D" unique_id=224851167]
 
@@ -331,5 +335,27 @@ texture = ExtResource("20_lkvw4")
 position = Vector2(824, 618)
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("23_itqvs")
+
+[node name="hallwayDoor" type="Area2D" parent="." unique_id=1518476838]
+position = Vector2(100, 596)
+collision_mask = 2
+script = ExtResource("24_0sl21")
+target_level = "res://scenes/level-courtyard.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hallwayDoor" unique_id=966428627]
+position = Vector2(21.5, -14)
+shape = SubResource("RectangleShape2D_0rcim")
+
+[node name="Label" type="Label" parent="hallwayDoor" unique_id=2059991673]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To hallway
+...
+"
+horizontal_alignment = 1
 
 [editable path="Gut"]

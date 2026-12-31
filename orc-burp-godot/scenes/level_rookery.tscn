@@ -1,50 +1,581 @@
 [gd_scene format=4 uid="uid://bogl8u8h1wums"]
 
+[ext_resource type="Texture2D" uid="uid://kcjl606twuh2" path="res://assets/Environment/backgroundSky.png" id="1_cwc5w"]
 [ext_resource type="Texture2D" uid="uid://bje5euhq8v7l6" path="res://assets/Environment/clouds.png" id="1_xwe4v"]
+[ext_resource type="Texture2D" uid="uid://ds42qy52l3wcr" path="res://assets/Environment/backgroundTreesDark.png" id="2_8xx8y"]
+[ext_resource type="Texture2D" uid="uid://doyuw8dkwl282" path="res://assets/Environment/backgroundTreesShadow1.png" id="3_xwe4v"]
+[ext_resource type="Texture2D" uid="uid://c3dn53kjb20vu" path="res://assets/Environment/backgroundTreesShadow2.png" id="4_frvge"]
 [ext_resource type="TileSet" uid="uid://cg54dud875mgi" path="res://resources/big_tile_set.tres" id="4_ngsjq"]
+[ext_resource type="Texture2D" uid="uid://bmlhi2sk1d37r" path="res://assets/Environment/backgroundTreesShadow3.png" id="5_cc5a0"]
 [ext_resource type="Script" uid="uid://bdxl3fiobls6m" path="res://scripts/tile_map_inits.gd" id="5_oncgp"]
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="6_7mq80"]
+[ext_resource type="Texture2D" uid="uid://d2ka6mgjfq31i" path="res://assets/Environment/backgroundTreesShadow4.png" id="6_ngsjq"]
 [ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="6_nw7di"]
+[ext_resource type="Texture2D" uid="uid://da2yc6ftse8xo" path="res://assets/Environment/backgroundTreesBright.png" id="7_oncgp"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="7_t2mqj"]
 [ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="8_y0owg"]
 [ext_resource type="Theme" uid="uid://d4jsnr3f4xkx0" path="res://resources/in-game-signs-font-theme.tres" id="9_2figh"]
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="10_2r2kw"]
-[ext_resource type="PackedScene" uid="uid://cb1r5h1bpbqst" path="res://scenes/trigger_tile.tscn" id="12_j0ew1"]
-[ext_resource type="Texture2D" uid="uid://dyaokx03gsfau" path="res://assets/UI/map.png" id="13_712v4"]
 [ext_resource type="PackedScene" uid="uid://bmfhhfqrsmoqc" path="res://assets/flying_books.tscn" id="14_lhmju"]
-[ext_resource type="Texture2D" uid="uid://d5ls5qk70nnq" path="res://assets/UI/scroll_roll.png" id="14_orwb5"]
-[ext_resource type="Texture2D" uid="uid://bco12qfkp54xm" path="res://assets/Particles/shiny-rays.png" id="15_1clgc"]
-[ext_resource type="Script" uid="uid://cqomtja8dteff" path="res://scripts/spin_a_sprite.gd" id="16_nkin0"]
-
-[sub_resource type="Gradient" id="Gradient_r4up0"]
-colors = PackedColorArray(0.0054420927, 0.0795633, 0.11116577, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_ingg5"]
-gradient = SubResource("Gradient_r4up0")
-width = 1
-fill_to = Vector2(0, 0.99572647)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5d5ut"]
 size = Vector2(184, 48)
 
 [node name="levelRoot" type="Node2D" unique_id=322404555]
 
-[node name="sky" type="Sprite2D" parent="." unique_id=113719468]
-modulate = Color(0.42745098, 0.8117647, 0.9647059, 1)
-position = Vector2(4, 628)
-scale = Vector2(10000, 64)
-texture = SubResource("GradientTexture2D_ingg5")
+[node name="background" type="Node2D" parent="." unique_id=1447905538]
+position = Vector2(1018, 1654)
 
-[node name="clouds" type="Parallax2D" parent="." unique_id=410498437]
-scroll_scale = Vector2(0.5, 0.5)
+[node name="sky" type="Node2D" parent="background" unique_id=1294807809]
+
+[node name="sky1" type="TextureRect" parent="background/sky" unique_id=422509218]
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("1_cwc5w")
+
+[node name="sky2" type="TextureRect" parent="background/sky" unique_id=1191174022]
+offset_left = -1280.0
+offset_bottom = 720.0
+texture = ExtResource("1_cwc5w")
+
+[node name="sky3" type="TextureRect" parent="background/sky" unique_id=2119522667]
+offset_left = 1280.0
+offset_right = 2560.0
+offset_bottom = 720.0
+texture = ExtResource("1_cwc5w")
+
+[node name="sky4" type="TextureRect" parent="background/sky" unique_id=1308610416]
+offset_left = 1.0
+offset_top = -719.0
+offset_right = 1281.0
+offset_bottom = 1.0
+texture = ExtResource("1_cwc5w")
+flip_v = true
+
+[node name="sky5" type="TextureRect" parent="background/sky" unique_id=1430952342]
+offset_left = -1279.0
+offset_top = -719.0
+offset_right = 1.0
+offset_bottom = 1.0
+texture = ExtResource("1_cwc5w")
+flip_v = true
+
+[node name="sky6" type="TextureRect" parent="background/sky" unique_id=1713126985]
+offset_left = 1281.0
+offset_top = -719.0
+offset_right = 2561.0
+offset_bottom = 1.0
+texture = ExtResource("1_cwc5w")
+flip_v = true
+
+[node name="sky7" type="TextureRect" parent="background/sky" unique_id=1603671876]
+offset_left = 1.0
+offset_top = -1438.0
+offset_right = 1281.0
+offset_bottom = -718.0
+texture = ExtResource("1_cwc5w")
+
+[node name="sky8" type="TextureRect" parent="background/sky" unique_id=785106450]
+offset_left = -1279.0
+offset_top = -1438.0
+offset_right = 1.0
+offset_bottom = -718.0
+texture = ExtResource("1_cwc5w")
+
+[node name="sky9" type="TextureRect" parent="background/sky" unique_id=788380032]
+offset_left = 1281.0
+offset_top = -1438.0
+offset_right = 2561.0
+offset_bottom = -718.0
+texture = ExtResource("1_cwc5w")
+
+[node name="clouds" type="Parallax2D" parent="background" unique_id=1032494871]
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(-394, -218)
 repeat_size = Vector2(512, 128)
 autoscroll = Vector2(-5, 0)
-repeat_times = 8
+repeat_times = 7
 
-[node name="clouds" type="Sprite2D" parent="clouds" unique_id=1651479944]
+[node name="clouds" type="Sprite2D" parent="background/clouds" unique_id=808020600]
+position = Vector2(584, -1028)
 scale = Vector2(2, 2)
 texture = ExtResource("1_xwe4v")
 centered = false
+
+[node name="greenery" type="Node2D" parent="background" unique_id=13154575]
+
+[node name="darkBGtrees" type="TextureRect" parent="background/greenery" unique_id=2087492503]
+offset_left = -79.0
+offset_top = 313.0
+offset_right = 561.0
+offset_bottom = 665.0
+texture = ExtResource("2_8xx8y")
+
+[node name="darkBGtrees2" type="TextureRect" parent="background/greenery" unique_id=1146973382]
+offset_left = 716.0
+offset_top = 315.0
+offset_right = 1356.0
+offset_bottom = 667.0
+texture = ExtResource("2_8xx8y")
+
+[node name="darkBGtrees3" type="TextureRect" parent="background/greenery" unique_id=1419961597]
+offset_left = 365.0
+offset_top = 222.0
+offset_right = 1005.0
+offset_bottom = 574.0
+texture = ExtResource("2_8xx8y")
+flip_h = true
+
+[node name="darkBGtrees4" type="TextureRect" parent="background/greenery" unique_id=1836726911]
+offset_left = 1178.0
+offset_top = 323.0
+offset_right = 1818.0
+offset_bottom = 675.0
+texture = ExtResource("2_8xx8y")
+
+[node name="darkBGtrees5" type="TextureRect" parent="background/greenery" unique_id=150827963]
+offset_left = 1973.0
+offset_top = 325.0
+offset_right = 2613.0
+offset_bottom = 677.0
+texture = ExtResource("2_8xx8y")
+
+[node name="darkBGtrees6" type="TextureRect" parent="background/greenery" unique_id=1717906247]
+offset_left = 1622.0
+offset_top = 232.0
+offset_right = 2262.0
+offset_bottom = 584.0
+texture = ExtResource("2_8xx8y")
+flip_h = true
+
+[node name="treeShadow1" type="TextureRect" parent="background/greenery" unique_id=41957482]
+offset_left = 790.0
+offset_top = 439.0
+offset_right = 961.0
+offset_bottom = 602.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow2" type="TextureRect" parent="background/greenery" unique_id=1694927002]
+offset_left = 923.0
+offset_top = 413.0
+offset_right = 1070.0
+offset_bottom = 597.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow3" type="TextureRect" parent="background/greenery" unique_id=1214690048]
+offset_left = 1022.0
+offset_top = 461.0
+offset_right = 1221.0
+offset_bottom = 616.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow4" type="TextureRect" parent="background/greenery" unique_id=1408351144]
+offset_left = 1146.0
+offset_top = 429.0
+offset_right = 1326.0
+offset_bottom = 627.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow5" type="TextureRect" parent="background/greenery" unique_id=2064406135]
+offset_left = 320.0
+offset_top = 410.0
+offset_right = 491.0
+offset_bottom = 573.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow6" type="TextureRect" parent="background/greenery" unique_id=1842171750]
+offset_left = 440.0
+offset_top = 417.0
+offset_right = 587.0
+offset_bottom = 601.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow7" type="TextureRect" parent="background/greenery" unique_id=949816198]
+offset_left = 500.0
+offset_top = 462.0
+offset_right = 699.0
+offset_bottom = 617.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow13" type="TextureRect" parent="background/greenery" unique_id=1479691191]
+offset_left = 571.0
+offset_top = 402.0
+offset_right = 770.0
+offset_bottom = 557.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow8" type="TextureRect" parent="background/greenery" unique_id=1054841969]
+offset_left = 663.0
+offset_top = 433.0
+offset_right = 843.0
+offset_bottom = 631.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow9" type="TextureRect" parent="background/greenery" unique_id=1090323991]
+offset_left = -4.0
+offset_top = 440.0
+offset_right = 167.0
+offset_bottom = 603.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow10" type="TextureRect" parent="background/greenery" unique_id=500498866]
+offset_left = 107.0
+offset_top = 405.0
+offset_right = 254.0
+offset_bottom = 589.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow11" type="TextureRect" parent="background/greenery" unique_id=37145349]
+offset_left = 199.0
+offset_top = 471.0
+offset_right = 398.0
+offset_bottom = 626.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow12" type="TextureRect" parent="background/greenery" unique_id=1673907533]
+offset_left = 1093.0
+offset_top = 358.0
+offset_right = 1240.0
+offset_bottom = 542.0
+texture = ExtResource("4_frvge")
+flip_h = true
+
+[node name="treeShadow14" type="TextureRect" parent="background/greenery" unique_id=852691007]
+offset_left = 729.0
+offset_top = 508.0
+offset_right = 900.0
+offset_bottom = 671.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow15" type="TextureRect" parent="background/greenery" unique_id=453701971]
+offset_left = 862.0
+offset_top = 482.0
+offset_right = 1009.0
+offset_bottom = 666.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow16" type="TextureRect" parent="background/greenery" unique_id=780112421]
+offset_left = 961.0
+offset_top = 530.0
+offset_right = 1160.0
+offset_bottom = 685.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow17" type="TextureRect" parent="background/greenery" unique_id=195521198]
+offset_left = 1085.0
+offset_top = 498.0
+offset_right = 1265.0
+offset_bottom = 696.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow18" type="TextureRect" parent="background/greenery" unique_id=703474838]
+offset_left = 259.0
+offset_top = 479.0
+offset_right = 430.0
+offset_bottom = 642.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow19" type="TextureRect" parent="background/greenery" unique_id=1691557691]
+offset_left = 379.0
+offset_top = 486.0
+offset_right = 526.0
+offset_bottom = 670.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow20" type="TextureRect" parent="background/greenery" unique_id=637546900]
+offset_left = 439.0
+offset_top = 531.0
+offset_right = 638.0
+offset_bottom = 686.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow21" type="TextureRect" parent="background/greenery" unique_id=488669810]
+offset_left = 510.0
+offset_top = 471.0
+offset_right = 709.0
+offset_bottom = 626.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow22" type="TextureRect" parent="background/greenery" unique_id=455244276]
+offset_left = 602.0
+offset_top = 502.0
+offset_right = 782.0
+offset_bottom = 700.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow23" type="TextureRect" parent="background/greenery" unique_id=560223322]
+offset_left = -65.0
+offset_top = 509.0
+offset_right = 106.0
+offset_bottom = 672.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow24" type="TextureRect" parent="background/greenery" unique_id=1096046578]
+offset_left = 46.0
+offset_top = 474.0
+offset_right = 193.0
+offset_bottom = 658.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow25" type="TextureRect" parent="background/greenery" unique_id=929681255]
+offset_left = 138.0
+offset_top = 540.0
+offset_right = 337.0
+offset_bottom = 695.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow26" type="TextureRect" parent="background/greenery" unique_id=848935937]
+offset_left = 1032.0
+offset_top = 427.0
+offset_right = 1179.0
+offset_bottom = 611.0
+texture = ExtResource("4_frvge")
+flip_h = true
+
+[node name="treeShadow27" type="TextureRect" parent="background/greenery" unique_id=1253456337]
+offset_left = 2067.0
+offset_top = 439.0
+offset_right = 2238.0
+offset_bottom = 602.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow28" type="TextureRect" parent="background/greenery" unique_id=1363304546]
+offset_left = 2200.0
+offset_top = 413.0
+offset_right = 2347.0
+offset_bottom = 597.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow29" type="TextureRect" parent="background/greenery" unique_id=1787964661]
+offset_left = 2299.0
+offset_top = 461.0
+offset_right = 2498.0
+offset_bottom = 616.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow30" type="TextureRect" parent="background/greenery" unique_id=2104768426]
+offset_left = 2423.0
+offset_top = 429.0
+offset_right = 2603.0
+offset_bottom = 627.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow31" type="TextureRect" parent="background/greenery" unique_id=2090487059]
+offset_left = 1597.0
+offset_top = 410.0
+offset_right = 1768.0
+offset_bottom = 573.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow32" type="TextureRect" parent="background/greenery" unique_id=1648090220]
+offset_left = 1717.0
+offset_top = 417.0
+offset_right = 1864.0
+offset_bottom = 601.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow33" type="TextureRect" parent="background/greenery" unique_id=410337134]
+offset_left = 1777.0
+offset_top = 462.0
+offset_right = 1976.0
+offset_bottom = 617.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow34" type="TextureRect" parent="background/greenery" unique_id=773661935]
+offset_left = 1848.0
+offset_top = 402.0
+offset_right = 2047.0
+offset_bottom = 557.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow35" type="TextureRect" parent="background/greenery" unique_id=999554611]
+offset_left = 1940.0
+offset_top = 433.0
+offset_right = 2120.0
+offset_bottom = 631.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow36" type="TextureRect" parent="background/greenery" unique_id=424787966]
+offset_left = 1273.0
+offset_top = 440.0
+offset_right = 1444.0
+offset_bottom = 603.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow37" type="TextureRect" parent="background/greenery" unique_id=560589137]
+offset_left = 1384.0
+offset_top = 405.0
+offset_right = 1531.0
+offset_bottom = 589.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow38" type="TextureRect" parent="background/greenery" unique_id=1324178231]
+offset_left = 1476.0
+offset_top = 471.0
+offset_right = 1675.0
+offset_bottom = 626.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow39" type="TextureRect" parent="background/greenery" unique_id=782509503]
+offset_left = 2370.0
+offset_top = 358.0
+offset_right = 2517.0
+offset_bottom = 542.0
+texture = ExtResource("4_frvge")
+flip_h = true
+
+[node name="treeShadow40" type="TextureRect" parent="background/greenery" unique_id=1182443939]
+offset_left = 2006.0
+offset_top = 508.0
+offset_right = 2177.0
+offset_bottom = 671.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow41" type="TextureRect" parent="background/greenery" unique_id=1246770221]
+offset_left = 2139.0
+offset_top = 482.0
+offset_right = 2286.0
+offset_bottom = 666.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow42" type="TextureRect" parent="background/greenery" unique_id=1406528823]
+offset_left = 2238.0
+offset_top = 530.0
+offset_right = 2437.0
+offset_bottom = 685.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow43" type="TextureRect" parent="background/greenery" unique_id=2050001140]
+offset_left = 2362.0
+offset_top = 498.0
+offset_right = 2542.0
+offset_bottom = 696.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow44" type="TextureRect" parent="background/greenery" unique_id=1056377890]
+offset_left = 1536.0
+offset_top = 479.0
+offset_right = 1707.0
+offset_bottom = 642.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow45" type="TextureRect" parent="background/greenery" unique_id=711406349]
+offset_left = 1656.0
+offset_top = 486.0
+offset_right = 1803.0
+offset_bottom = 670.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow46" type="TextureRect" parent="background/greenery" unique_id=597622717]
+offset_left = 1716.0
+offset_top = 531.0
+offset_right = 1915.0
+offset_bottom = 686.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow47" type="TextureRect" parent="background/greenery" unique_id=599238021]
+offset_left = 1787.0
+offset_top = 471.0
+offset_right = 1986.0
+offset_bottom = 626.0
+texture = ExtResource("5_cc5a0")
+flip_h = true
+
+[node name="treeShadow48" type="TextureRect" parent="background/greenery" unique_id=457955203]
+offset_left = 1879.0
+offset_top = 502.0
+offset_right = 2059.0
+offset_bottom = 700.0
+texture = ExtResource("6_ngsjq")
+
+[node name="treeShadow49" type="TextureRect" parent="background/greenery" unique_id=977531456]
+offset_left = 1212.0
+offset_top = 509.0
+offset_right = 1383.0
+offset_bottom = 672.0
+texture = ExtResource("3_xwe4v")
+
+[node name="treeShadow50" type="TextureRect" parent="background/greenery" unique_id=1336945517]
+offset_left = 1323.0
+offset_top = 474.0
+offset_right = 1470.0
+offset_bottom = 658.0
+texture = ExtResource("4_frvge")
+
+[node name="treeShadow51" type="TextureRect" parent="background/greenery" unique_id=967736597]
+offset_left = 1415.0
+offset_top = 540.0
+offset_right = 1614.0
+offset_bottom = 695.0
+texture = ExtResource("5_cc5a0")
+
+[node name="treeShadow52" type="TextureRect" parent="background/greenery" unique_id=376159028]
+offset_left = 2309.0
+offset_top = 427.0
+offset_right = 2456.0
+offset_bottom = 611.0
+texture = ExtResource("4_frvge")
+flip_h = true
+
+[node name="brightFGbushes1" type="TextureRect" parent="background/greenery" unique_id=1089907244]
+offset_left = -159.0
+offset_top = 534.0
+offset_right = 481.0
+offset_bottom = 726.0
+texture = ExtResource("7_oncgp")
+
+[node name="brightFGbushes2" type="TextureRect" parent="background/greenery" unique_id=1439359069]
+offset_left = 315.0
+offset_top = 508.0
+offset_right = 955.0
+offset_bottom = 700.0
+texture = ExtResource("7_oncgp")
+flip_h = true
+
+[node name="brightFGbushes3" type="TextureRect" parent="background/greenery" unique_id=932451335]
+offset_left = 795.0
+offset_top = 526.0
+offset_right = 1435.0
+offset_bottom = 718.0
+texture = ExtResource("7_oncgp")
+flip_h = true
+
+[node name="brightFGbushes4" type="TextureRect" parent="background/greenery" unique_id=1490606996]
+offset_left = 1121.0
+offset_top = 534.0
+offset_right = 1761.0
+offset_bottom = 726.0
+texture = ExtResource("7_oncgp")
+
+[node name="brightFGbushes5" type="TextureRect" parent="background/greenery" unique_id=131215707]
+offset_left = 2075.0
+offset_top = 526.0
+offset_right = 2715.0
+offset_bottom = 718.0
+texture = ExtResource("7_oncgp")
+flip_h = true
+
+[node name="brightFGbushes6" type="TextureRect" parent="background/greenery" unique_id=1112964534]
+offset_left = 1595.0
+offset_top = 508.0
+offset_right = 2235.0
+offset_bottom = 700.0
+texture = ExtResource("7_oncgp")
+flip_h = true
+
+[node name="brightFGbushes7" type="TextureRect" parent="background/greenery" unique_id=342006939]
+offset_left = 1121.0
+offset_top = 534.0
+offset_right = 1761.0
+offset_bottom = 726.0
+texture = ExtResource("7_oncgp")
 
 [node name="TileMap_NO_COLLIDE_DARKER" type="TileMapLayer" parent="." unique_id=797511631]
 modulate = Color(0.29954743, 0.29954746, 0.29954734, 1)
@@ -59,7 +590,7 @@ navigation_enabled = false
 [node name="TileMapLayerFUNCTIONAL" type="TileMapLayer" parent="." unique_id=686981279]
 position = Vector2(253, 2100)
 scale = Vector2(2, 2)
-tile_map_data = PackedByteArray("AAD8/wQAAQACAAIAAAD9/wQAAQACAAIAAAD+/wQAAQACAAIAAAD//wQAAQACAAIAAAAAAAQAAQACAAIAAAABAAQAAQACAAIAAAACAAQAAQACAAIAAAADAAQAAQACAAIAAAD8/wUAAQABAAMAAAD9/wUAAQACAAIAAAD+/wUAAQACAAIAAAD//wUAAQAIAAAAAAAAAAUAAQACAAIAAAABAAUAAQACAAIAAAACAAUAAQACAAIAAAADAAUAAQACAAIAAAD8/wYAAQACAAIAAAD9/wYAAQACAAIAAAD+/wYAAQACAAIAAAD//wYAAQACAAIAAAAAAAYAAQACAAIAAAABAAYAAQAIAAAAAAACAAYAAQACAAIAAAADAAYAAQACAAIAAAD8/wcAAQACAAQAAAD9/wcAAQACAAIAAAD+/wcAAQAIAAAAAAD//wcAAQACAAIAAAAAAAcAAQACAAIAAAABAAcAAQACAAIAAAACAAcAAQACAAIAAAADAAcAAQAIAAAAAAD8/wMAAQAAAAMAAAD8/wIAAQACAAIAAAD8/wEAAQACAAMAAAD8/wAAAQACAAIAAAD9/wAAAQACAAIAAAD+/wAAAQACAAIAAAD//wAAAQACAAIAAAAAAAAAAQACAAIAAAABAAAAAQACAAIAAAACAAAAAQACAAIAAAADAAAAAQACAAIAAAADAP//AQACAAIAAAADAP7/AQABAAMAAAADAP3/AQACAAIAAAADAPz/AQACAAQAAAADAPv/AQACAAIAAAADAPr/AQACAAQAAAADAPn/AQACAAIAAAADAPj/AQAAAAQAAAD9/wEAAQAXAAYAAAD9/wIAAQAXAAcAAAD9/wMAAQAXAAgAAAD+/wEAAQAYAAYAAAD+/wIAAQAYAAcAAAD+/wMAAQAYAAgAAAD//wEAAQAZAAYAAAD//wIAAQAZAAcAAAD//wMAAQAZAAgAAAD8////AQABAAQAAAD+////AQABAAMAAAAAAP//AQACAAMAAAACAP//AQAAAAAAAAAAAAEAAQALAAgAACABAAEAAQALAAgAADACAAEAAQANAAgAACADAAEAAQANAAgAADADAAIAAQANAAIAAAD+//3/AQAUAAgAAED9//3/AQAUAAcAAED8//3/AQAUAAYAAED8//7/BAADAAIAAFAHAAQAAQACAAIAAAAHAAUAAQACAAIAAAAHAAYAAQACAAIAAAAHAAcAAQACAAIAAAAIAAQAAQACAAIAAAAIAAUAAQACAAIAAAAIAAYAAQAIAAAAAAAIAAcAAQACAAIAAAAJAAQAAQACAAIAAAAJAAUAAQAIAAAAAAAJAAYAAQACAAIAAAAJAAcAAQACAAIAAAAKAAQAAQACAAIAAAAKAAUAAQACAAIAAAAKAAYAAQACAAIAAAAKAAcAAQACAAIAAAALAPj/AQAAAAQAAAALAPn/AQACAAIAAAALAPr/AQAAAAMAAAALAPv/AQACAAIAAAALAPz/AQAAAAQAAAALAP3/AQACAAIAAAALAP7/AQAAAAMAAAALAP//AQACAAIAAAALAAAAAQACAAIAAAALAAEAAQABAAQAAAALAAIAAQACAAIAAAALAAMAAQACAAQAAAALAAQAAQACAAIAAAALAAUAAQAAAAQAAAALAAYAAQACAAIAAAALAAcAAQABAAQAAAAEAAQAAQACAAIAAAAFAAQAAQACAAIAAAAGAAQAAQACAAIAAAAGAAUAAQACAAIAAAAFAAUAAQAIAAAAAAAEAAUAAQACAAIAAAAEAAYAAQACAAIAAAAFAAYAAQACAAIAAAAGAAYAAQACAAIAAAAFAAcAAQACAAIAAAAEAAcAAQACAAIAAAAGAAcAAQACAAIAAAAHAP//AQARAAUAAAAHAAMAAQARAAMAAAAIAAAAAQARAAUAAAAIAAIAAQARAAMAAAAIAAMAAQAMAAYAAAAJAAEAAQAFAAIAAAAJAAIAAQAOAAYAAAAJAAMAAQAOAAYAAAAGAP7/AQARAAUAAAAGAP//AQAPAAMAAAAGAAMAAQADAAAAAAAHAAAAAQAPAAMAAAAHAAIAAQADAAAAAAAIAAEAAQADAAAAAAAFAP7/AQAFAAIAAAAEAP7/AQAFAAIAAAAKAAEAAQAFAAIAAAAFAAEAAQAHAAQAAAAIAPz/AQARAAMAAAAFAPj/AQAFAAIAAAAIAPT/AQARAAUAAAAIAPX/AQADAAAAAAAGAP3/AQADAAAAAAAHAPz/AQADAAAAAAAHAP3/AQARAAMAAAAIAPv/AQADAAAAAAAJAPv/AQAFAAIAAAAKAPv/AQAFAAIAAAAGAPf/AQADAAAAAAAHAPb/AQADAAAAAAAHAPf/AQARAAMAAAAIAPb/AQARAAMAAAAJAPX/AQAFAAIAAAAKAPX/AQAFAAIAAAAEAPj/AQAFAAIAAAAGAPj/AQARAAUAAAAGAPn/AQAPAAMAAAAHAPn/AQARAAUAAAAHAPr/AQAPAAMAAAAIAPr/AQARAAUAAAAEAPL/AQAFAAIAAAAFAPL/AQAFAAIAAAAGAPL/AQARAAUAAAAGAPP/AQAPAAMAAAAHAPP/AQARAAUAAAAHAPT/AQAPAAMAAAAJAP7/AQAHAAQAAAAJAP//AQAHAAUAAAAFAPv/AQAHAAQAAAAFAPz/AQAHAAUAAAAJAPj/AQAHAAQAAAAJAPn/AQAHAAUAAAAFAPX/AQAHAAQAAAAFAPb/AQAHAAUAAAAJAPL/AQAHAAQAAAAJAPP/AQAHAAUAAAAFAAIAAQAHAAUAAAAKAAIAAQAOAAYAAAAKAAMAAQAOAAYAAAALAPf/AQACAAIAAAALAPb/AQACAAQAAAALAPX/AQACAAIAAAALAPL/AQACAAQAAAALAPH/AQACAAIAAAALAPD/AQABAAMAAAALAO//AQACAAIAAAADAPX/AQACAAIAAAADAPT/AQAAAAQAAAADAPP/AQACAAIAAAADAPL/AQABAAMAAAADAPH/AQACAAIAAAADAPD/AQAAAAQAAAADAO//AQACAAIAAAAEAO//AQACAAIAAAAFAO//AQACAAIAAAAGAO//AQACAAIAAAAHAO//AQACAAIAAAAIAO//AQACAAIAAAAJAO//AQACAAIAAAAKAO//AQACAAIAAAAMAPX/AQACAAIAAAANAPX/AQACAAIAAAAOAPX/AQACAAIAAAAPAPX/AQACAAIAAAAQAPX/AQACAAIAAAARAPX/AQACAAIAAAASAPX/AQACAAIAAAATAPX/AQACAAIAAAAUAPX/AQACAAIAAAAVAPX/AQACAAIAAAAWAPX/AQACAAIAAAAXAPX/AQACAAIAAAAYAPX/AQACAAIAAAAZAPX/AQACAAIAAAAaAPX/AQACAAIAAAAbAPX/AQACAAIAAAAcAPX/AQACAAIAAAAdAPX/AQACAAIAAAAeAPX/AQACAAIAAAAfAPX/AQACAAIAAAAgAPX/AQACAAIAAAAhAPX/AQACAAIAAAAiAPX/AQACAAIAAAADAO7/AQACAAMAAAAFAO7/AQAAAAMAAAAHAO7/AQACAAQAAAAJAO7/AQACAAQAAAALAO7/AQAAAAMAAAAMAPb/AQACAAIAAAANAPb/AQACAAIAAAAOAPb/AQACAAIAAAAPAPb/AQACAAIAAAAQAPb/AQACAAIAAAARAPb/AQACAAIAAAASAPb/AQACAAIAAAATAPb/AQACAAIAAAAUAPb/AQACAAIAAAAVAPb/AQACAAIAAAAWAPb/AQACAAIAAAAXAPb/AQACAAIAAAAYAPb/AQACAAIAAAAZAPb/AQACAAIAAAAaAPb/AQACAAIAAAAbAPb/AQACAAIAAAAcAPb/AQACAAIAAAAdAPb/AQACAAIAAAAjAPX/AQAAAAQAAAAjAPb/AQACAAIAAAAiAPb/AQACAAIAAAAhAPb/AQACAAIAAAAgAPb/AQACAAIAAAAfAPb/AQACAAIAAAAeAPb/AQACAAIAAAAMAPf/AQACAAIAAAANAPf/AQACAAIAAAAOAPf/AQACAAIAAAAPAPf/AQACAAIAAAAQAPf/AQACAAIAAAARAPf/AQACAAIAAAASAPf/AQACAAIAAAATAPf/AQACAAIAAAAUAPf/AQACAAIAAAAVAPf/AQACAAIAAAAWAPf/AQACAAIAAAAXAPf/AQACAAIAAAAYAPf/AQACAAIAAAAZAPf/AQACAAIAAAAaAPf/AQACAAIAAAAbAPf/AQACAAIAAAAcAPf/AQACAAIAAAAdAPf/AQACAAIAAAAeAPf/AQACAAIAAAAfAPf/AQACAAIAAAAgAPf/AQACAAIAAAAhAPf/AQACAAIAAAAiAPf/AQACAAIAAAAjAPf/AQACAAQAAAAjAPj/AQACAAIAAAAiAPj/AQACAAIAAAAhAPj/AQACAAIAAAAgAPj/AQACAAIAAAAfAPj/AQACAAIAAAAeAPj/AQACAAIAAAAdAPj/AQACAAIAAAAcAPj/AQACAAIAAAAbAPj/AQACAAIAAAAaAPj/AQACAAIAAAAZAPj/AQACAAIAAAAYAPj/AQACAAIAAAAXAPj/AQACAAIAAAAWAPj/AQACAAIAAAAVAPj/AQACAAIAAAAUAPj/AQACAAIAAAATAPj/AQACAAIAAAASAPj/AQACAAIAAAARAPj/AQACAAIAAAAQAPj/AQACAAIAAAAPAPj/AQACAAIAAAAOAPj/AQACAAIAAAANAPj/AQACAAIAAAAMAPj/AQACAAIAAAAKAAAAAQAHAAYAAAAEAPH/AQAJAAYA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")
+tile_map_data = PackedByteArray("AAD8/wQAAQACAAIAAAD9/wQAAQACAAIAAAD+/wQAAQACAAIAAAD//wQAAQACAAIAAAAAAAQAAQACAAIAAAABAAQAAQACAAIAAAACAAQAAQACAAIAAAADAAQAAQACAAIAAAD8/wUAAQABAAMAAAD9/wUAAQACAAIAAAD+/wUAAQACAAIAAAD//wUAAQAIAAAAAAAAAAUAAQACAAIAAAABAAUAAQACAAIAAAACAAUAAQACAAIAAAADAAUAAQACAAIAAAD8/wYAAQACAAIAAAD9/wYAAQACAAIAAAD+/wYAAQACAAIAAAD//wYAAQACAAIAAAAAAAYAAQACAAIAAAABAAYAAQAIAAAAAAACAAYAAQACAAIAAAADAAYAAQACAAIAAAD8/wcAAQACAAQAAAD9/wcAAQACAAIAAAD+/wcAAQAIAAAAAAD//wcAAQACAAIAAAAAAAcAAQACAAIAAAABAAcAAQACAAIAAAACAAcAAQACAAIAAAADAAcAAQAIAAAAAAD8/wMAAQAAAAMAAAD8/wIAAQACAAIAAAD8/wEAAQACAAMAAAD8/wAAAQACAAIAAAD9/wAAAQACAAIAAAD+/wAAAQACAAIAAAD//wAAAQACAAIAAAAAAAAAAQACAAIAAAABAAAAAQACAAIAAAACAAAAAQACAAIAAAADAAAAAQACAAIAAAADAP//AQACAAIAAAADAP7/AQABAAMAAAADAP3/AQACAAIAAAADAPz/AQACAAQAAAADAPv/AQACAAIAAAADAPr/AQACAAQAAAADAPn/AQACAAIAAAADAPj/AQAAAAQAAAD9/wEAAQAXAAYAAAD9/wIAAQAXAAcAAAD9/wMAAQAXAAgAAAD+/wEAAQAYAAYAAAD+/wIAAQAYAAcAAAD+/wMAAQAYAAgAAAD//wEAAQAZAAYAAAD//wIAAQAZAAcAAAD//wMAAQAZAAgAAAD8////AQABAAQAAAD+////AQABAAMAAAAAAP//AQACAAMAAAACAP//AQAAAAAAAAAAAAEAAQALAAgAACABAAEAAQALAAgAADACAAEAAQANAAgAACADAAEAAQANAAgAADADAAIAAQANAAIAAAD+//3/AQAUAAgAAED9//3/AQAUAAcAAED8//3/AQAUAAYAAED8//7/BAADAAIAAFAHAAQAAQACAAIAAAAHAAUAAQACAAIAAAAHAAYAAQACAAIAAAAHAAcAAQACAAIAAAAIAAQAAQACAAIAAAAIAAUAAQACAAIAAAAIAAYAAQAIAAAAAAAIAAcAAQACAAIAAAAJAAQAAQACAAIAAAAJAAUAAQAIAAAAAAAJAAYAAQACAAIAAAAJAAcAAQACAAIAAAAKAAQAAQACAAIAAAAKAAUAAQACAAIAAAAKAAYAAQACAAIAAAAKAAcAAQACAAIAAAALAPj/AQAAAAQAAAALAPn/AQACAAIAAAALAPr/AQAAAAMAAAALAPv/AQACAAIAAAALAPz/AQAAAAQAAAALAP3/AQACAAIAAAALAP7/AQAAAAMAAAALAP//AQACAAIAAAALAAAAAQACAAIAAAALAAEAAQABAAQAAAALAAIAAQACAAIAAAALAAMAAQACAAQAAAALAAQAAQACAAIAAAALAAUAAQAAAAQAAAALAAYAAQACAAIAAAALAAcAAQABAAQAAAAEAAQAAQACAAIAAAAFAAQAAQACAAIAAAAGAAQAAQACAAIAAAAGAAUAAQACAAIAAAAFAAUAAQAIAAAAAAAEAAUAAQACAAIAAAAEAAYAAQACAAIAAAAFAAYAAQACAAIAAAAGAAYAAQACAAIAAAAFAAcAAQACAAIAAAAEAAcAAQACAAIAAAAGAAcAAQACAAIAAAAHAP//AQARAAUAAAAHAAMAAQARAAMAAAAIAAAAAQARAAUAAAAIAAIAAQARAAMAAAAIAAMAAQAMAAYAAAAJAAEAAQAFAAIAAAAJAAIAAQAOAAYAAAAJAAMAAQAOAAYAAAAGAP7/AQARAAUAAAAGAP//AQAPAAMAAAAGAAMAAQADAAAAAAAHAAAAAQAPAAMAAAAHAAIAAQADAAAAAAAIAAEAAQADAAAAAAAFAP7/AQAFAAIAAAAEAP7/AQAFAAIAAAAKAAEAAQAFAAIAAAAFAAEAAQAHAAQAAAAIAPz/AQARAAMAAAAFAPj/AQAFAAIAAAAIAPT/AQARAAUAAAAIAPX/AQADAAAAAAAGAP3/AQADAAAAAAAHAPz/AQADAAAAAAAHAP3/AQARAAMAAAAIAPv/AQADAAAAAAAJAPv/AQAFAAIAAAAKAPv/AQAFAAIAAAAGAPf/AQADAAAAAAAHAPb/AQADAAAAAAAHAPf/AQARAAMAAAAIAPb/AQARAAMAAAAJAPX/AQAFAAIAAAAKAPX/AQAFAAIAAAAEAPj/AQAFAAIAAAAGAPj/AQARAAUAAAAGAPn/AQAPAAMAAAAHAPn/AQARAAUAAAAHAPr/AQAPAAMAAAAIAPr/AQARAAUAAAAEAPL/AQAFAAIAAAAFAPL/AQAFAAIAAAAGAPL/AQARAAUAAAAGAPP/AQAPAAMAAAAHAPP/AQARAAUAAAAHAPT/AQAPAAMAAAAJAP7/AQAHAAQAAAAJAP//AQAHAAUAAAAFAPv/AQAHAAQAAAAFAPz/AQAHAAUAAAAJAPj/AQAHAAQAAAAJAPn/AQAHAAUAAAAFAPX/AQAHAAQAAAAFAPb/AQAHAAUAAAAJAPL/AQAHAAQAAAAJAPP/AQAHAAUAAAAFAAIAAQAHAAUAAAAKAAIAAQAOAAYAAAAKAAMAAQAOAAYAAAALAPf/AQACAAIAAAALAPb/AQACAAQAAAALAPX/AQACAAIAAAALAPL/AQACAAQAAAALAPH/AQACAAIAAAALAPD/AQABAAMAAAALAO//AQACAAIAAAADAPX/AQACAAIAAAADAPT/AQAAAAQAAAADAPP/AQACAAIAAAADAPL/AQABAAMAAAADAPH/AQACAAIAAAADAPD/AQAAAAQAAAADAO//AQACAAIAAAAEAO//AQACAAIAAAAFAO//AQACAAIAAAAGAO//AQACAAIAAAAHAO//AQACAAIAAAAIAO//AQACAAIAAAAJAO//AQACAAIAAAAKAO//AQACAAIAAAAMAPX/AQACAAIAAAANAPX/AQACAAIAAAAOAPX/AQACAAIAAAAPAPX/AQACAAIAAAAQAPX/AQACAAIAAAARAPX/AQACAAIAAAASAPX/AQACAAIAAAATAPX/AQACAAIAAAAUAPX/AQACAAIAAAAVAPX/AQACAAIAAAAWAPX/AQACAAIAAAAXAPX/AQACAAIAAAAYAPX/AQACAAIAAAAZAPX/AQACAAIAAAAaAPX/AQACAAIAAAAbAPX/AQACAAIAAAAcAPX/AQACAAIAAAAdAPX/AQACAAIAAAAeAPX/AQACAAIAAAAfAPX/AQACAAIAAAAgAPX/AQACAAIAAAAhAPX/AQACAAIAAAAiAPX/AQACAAIAAAADAO7/AQACAAMAAAAFAO7/AQAAAAMAAAAHAO7/AQACAAQAAAAJAO7/AQACAAQAAAALAO7/AQAAAAMAAAAMAPb/AQACAAIAAAANAPb/AQACAAIAAAAOAPb/AQACAAIAAAAPAPb/AQACAAIAAAAQAPb/AQACAAIAAAARAPb/AQACAAIAAAASAPb/AQACAAIAAAATAPb/AQACAAIAAAAUAPb/AQACAAIAAAAVAPb/AQACAAIAAAAWAPb/AQACAAIAAAAXAPb/AQACAAIAAAAYAPb/AQACAAIAAAAZAPb/AQACAAIAAAAaAPb/AQACAAIAAAAbAPb/AQACAAIAAAAcAPb/AQACAAIAAAAdAPb/AQACAAIAAAAjAPX/AQAAAAQAAAAjAPb/AQACAAIAAAAiAPb/AQACAAIAAAAhAPb/AQACAAIAAAAgAPb/AQACAAIAAAAfAPb/AQACAAIAAAAeAPb/AQACAAIAAAAMAPf/AQACAAIAAAANAPf/AQACAAIAAAAOAPf/AQACAAIAAAAPAPf/AQACAAIAAAAQAPf/AQACAAIAAAARAPf/AQACAAIAAAASAPf/AQACAAIAAAATAPf/AQACAAIAAAAUAPf/AQACAAIAAAAVAPf/AQACAAIAAAAWAPf/AQACAAIAAAAXAPf/AQACAAIAAAAYAPf/AQACAAIAAAAZAPf/AQACAAIAAAAaAPf/AQACAAIAAAAbAPf/AQACAAIAAAAcAPf/AQACAAIAAAAdAPf/AQACAAIAAAAeAPf/AQACAAIAAAAfAPf/AQACAAIAAAAgAPf/AQACAAIAAAAhAPf/AQACAAIAAAAiAPf/AQACAAIAAAAjAPf/AQACAAQAAAAjAPj/AQACAAIAAAAiAPj/AQACAAIAAAAhAPj/AQACAAIAAAAgAPj/AQACAAIAAAAfAPj/AQACAAIAAAAeAPj/AQACAAIAAAAdAPj/AQACAAIAAAAcAPj/AQACAAIAAAAbAPj/AQACAAIAAAAaAPj/AQACAAIAAAAZAPj/AQACAAIAAAAYAPj/AQACAAIAAAAXAPj/AQACAAIAAAAWAPj/AQACAAIAAAAVAPj/AQACAAIAAAAUAPj/AQACAAIAAAATAPj/AQACAAIAAAASAPj/AQACAAIAAAARAPj/AQACAAIAAAAQAPj/AQACAAIAAAAPAPj/AQACAAIAAAAOAPj/AQACAAIAAAANAPj/AQACAAIAAAAMAPj/AQACAAIAAAAKAAAAAQAHAAYAAAAEAPH/AQAJAAYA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")
 tile_set = ExtResource("4_ngsjq")
 rendering_quadrant_size = 32
 script = ExtResource("5_oncgp")
@@ -72,7 +603,7 @@ Vector2i(9, 6): ExtResource("7_t2mqj")
 [node name="TileMapLayer_OVERLAY" type="TileMapLayer" parent="." unique_id=1636455526]
 position = Vector2(253, 2100)
 scale = Vector2(2, 2)
-tile_map_data = PackedByteArray("AAAMAPX/AQAJAAAAAAAMAPb/AQAJAAEAAAANAPX/AQAKAAAAAAANAPb/AQAKAAEAAAAPAPX/AQAJAAAAAAAPAPb/AQAJAAEAAAAQAPX/AQAKAAAAAAAQAPb/AQAKAAEAAAASAPX/AQAJAAAAAAASAPb/AQAJAAEAAAATAPX/AQAKAAAAAAATAPb/AQAKAAEAAAAVAPX/AQAJAAAAAAAVAPb/AQAJAAEAAAAWAPX/AQAKAAAAAAAWAPb/AQAKAAEAAAAYAPX/AQAJAAAAAAAYAPb/AQAJAAEAAAAZAPX/AQAKAAAAAAAZAPb/AQAKAAEAAAAbAPX/AQAJAAAAAAAbAPb/AQAJAAEAAAAcAPX/AQAKAAAAAAAcAPb/AQAKAAEAAAAeAPX/AQAJAAAAAAAeAPb/AQAJAAEAAAAfAPX/AQAKAAAAAAAfAPb/AQAKAAEAAAAhAPX/AQAJAAAAAAAhAPb/AQAJAAEAAAAiAPX/AQAKAAAAAAAiAPb/AQAKAAEAAAAMAPf/AQAGAAAAAAANAPf/AQAGAAAAAAAPAPf/AQAGAAAAAAAQAPf/AQAGAAAAAAASAPf/AQAGAAAAAAATAPf/AQAGAAAAAAAVAPf/AQAGAAAAAAAWAPf/AQAGAAAAAAAYAPf/AQAGAAAAAAAZAPf/AQAGAAAAAAAbAPf/AQAGAAAAAAAcAPf/AQAGAAAAAAAeAPf/AQAGAAAAAAAfAPf/AQAGAAAAAAAhAPf/AQAGAAAAAAAiAPf/AQAGAAAAAAARAPn/AQATAAYAAAARAPr/AQATAAcAAAARAPv/AQATAAgAAAAVAPn/AQATAAYAAAAVAPr/AQATAAcAAAAVAPv/AQATAAgAAAAZAPn/AQATAAYAAAAZAPr/AQATAAcAAAAZAPv/AQATAAgAAAAdAPn/AQATAAYAAAAdAPr/AQATAAcAAAAdAPv/AQATAAgAAAAhAPn/AQATAAYAAAAhAPr/AQATAAcAAAAhAPv/AQATAAgAAAAHAPD/AQAMAAEAAAAHAPH/AQAMAAIAAAALAPP/BAARAAMAACAMAO7/AQAUAAYAAGANAO7/AQAUAAcAAGAOAO7/AQAUAAgAAGACAPf/BAAQAAkAAAABAPf/BAAQAAkAAAAAAPf/BAAQAAkAAAAlAPj/AQAJAAQAAAAlAPn/AQAJAAUAAAApAPX/AQAJAAQAAAApAPb/AQAJAAUAAAAlAPL/AQAJAAQAAAAlAPP/AQAJAAUAAAApAO//AQAJAAQAAAApAPD/AQAJAAUAAAAlAOz/AQAJAAQAAAAlAO3/AQAJAAUAAAAsAPH/BAAQAAkAAAAtAPH/BAAQAAkAAAAuAPH/BAAQAAkAAAA=")
+tile_map_data = PackedByteArray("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AAAsAAQAAQAZAAEAAAAtAAMAAQAVAAAAAAAtAAQAAQAVAAEAAAAuAAMAAQAWAAAAAAAuAAQAAQAWAAEAAAAvAAMAAQAXAAAAAAAvAAQAAQAXAAEAAAAwAAMAAQAYAAAAAAAwAAQAAQAYAAEAAAAxAAMAAQAZAAAAAAAxAAQAAQAZAAEAAAAyAAMAAQAaAAAAAAAyAAQAAQAaAAEAAAAzAAMAAQAbAAAAAAAzAAQAAQAbAAEAAAAMAAUAAQAVAAEAAAANAAUAAQAWAAEAAAAOAAUAAQAXAAEAAAAPAAUAAQAYAAEAAAAQAAUAAQAZAAEAAAARAAUAAQAaAAEAAAASAAUAAQAbAAEAAAAMAAYAAQAVAAEAAAANAAYAAQAWAAEAAAAOAAYAAQAXAAEAAAAPAAYAAQAYAAEAAAAQAAYAAQAZAAEAAAARAAYAAQAaAAEAAAASAAYAAQAbAAEAAAAMAAcAAQAVAAEAAAANAAcAAQAWAAEAAAAOAAcAAQAXAAEAAAAPAAcAAQAYAAEAAAAQAAcAAQAZAAEAAAARAAcAAQAaAAEAAAASAAcAAQAbAAEAAAATAAUAAQAVAAEAAAAUAAUAAQAWAAEAAAAVAAUAAQAXAAEAAAAWAAUAAQAYAAEAAAAXAAUAAQAZAAEAAAAYAAUAAQAaAAEAAAAZAAUAAQAbAAEAAAATAAYAAQAVAAEAAAAUAAYAAQAWAAEAAAAVAAYAAQAXAAEAAAAWAAYAAQAYAAEAAAAXAAYAAQAZAAEAAAAYAAYAAQAaAAEAAAAZAAYAAQAbAAEAAAATAAcAAQAVAAEAAAAUAAcAAQAWAAEAAAAVAAcAAQAXAAEAAAAWAAcAAQAYAAEAAAAXAAcAAQAZAAEAAAAYAAcAAQAaAAEAAAAZAAcAAQAbAAEAAAAaAAUAAQAVAAEAAAAbAAUAAQAWAAEAAAAcAAUAAQAXAAEAAAAdAAUAAQAYAAEAAAAeAAUAAQAZAAEAAAAfAAUAAQAaAAEAAAAgAAUAAQAbAAEAAAAaAAYAAQAVAAEAAAAbAAYAAQAWAAEAAAAcAAYAAQAXAAEAAAAdAAYAAQAYAAEAAAAeAAYAAQAZAAEAAAAfAAYAAQAaAAEAAAAgAAYAAQAbAAEAAAAaAAcAAQAVAAEAAAAbAAcAAQAWAAEAAAAcAAcAAQAXAAEAAAAdAAcAAQAYAAEAAAAeAAcAAQAZAAEAAAAfAAcAAQAaAAEAAAAgAAcAAQAbAAEAAAAhAAUAAQAVAAEAAAAiAAUAAQAWAAEAAAAjAAUAAQAXAAEAAAAkAAUAAQAYAAEAAAAlAAUAAQAZAAEAAAAmAAUAAQAaAAEAAAAnAAUAAQAbAAEAAAAhAAYAAQAVAAEAAAAiAAYAAQAWAAEAAAAjAAYAAQAXAAEAAAAkAAYAAQAYAAEAAAAlAAYAAQAZAAEAAAAmAAYAAQAaAAEAAAAnAAYAAQAbAAEAAAAhAAcAAQAVAAEAAAAiAAcAAQAWAAEAAAAjAAcAAQAXAAEAAAAkAAcAAQAYAAEAAAAlAAcAAQAZAAEAAAAmAAcAAQAaAAEAAAAnAAcAAQAbAAEAAAAoAAUAAQAVAAEAAAApAAUAAQAWAAEAAAAqAAUAAQAXAAEAAAArAAUAAQAYAAEAAAAsAAUAAQAZAAEAAAAtAAUAAQAaAAEAAAAuAAUAAQAbAAEAAAAoAAYAAQAVAAEAAAApAAYAAQAWAAEAAAAqAAYAAQAXAAEAAAArAAYAAQAYAAEAAAAsAAYAAQAZAAEAAAAtAAYAAQAaAAEAAAAuAAYAAQAbAAEAAAAoAAcAAQAVAAEAAAApAAcAAQAWAAEAAAAqAAcAAQAXAAEAAAArAAcAAQAYAAEAAAAsAAcAAQAZAAEAAAAtAAcAAQAaAAEAAAAuAAcAAQAbAAEAAAAvAAUAAQAVAAEAAAAwAAUAAQAWAAEAAAAxAAUAAQAXAAEAAAAyAAUAAQAYAAEAAAAzAAUAAQAZAAEAAAAvAAYAAQAVAAEAAAAwAAYAAQAWAAEAAAAxAAYAAQAXAAEAAAAyAAYAAQAYAAEAAAAzAAYAAQAZAAEAAAAvAAcAAQAVAAEAAAAwAAcAAQAWAAEAAAAxAAcAAQAXAAEAAAAyAAcAAQAYAAEAAAAzAAcAAQAZAAEAAAA=")
 tile_set = ExtResource("4_ngsjq")
 rendering_quadrant_size = 32
 script = ExtResource("5_oncgp")
@@ -99,27 +630,6 @@ offset_right = 83.0
 offset_bottom = -55.0
 theme_type_variation = &"TooltipLabel"
 text = "To courtyard...
-"
-horizontal_alignment = 1
-
-[node name="Warp to hallway" type="Area2D" parent="." unique_id=911945984]
-position = Vector2(2183, 1005)
-collision_mask = 2
-script = ExtResource("8_y0owg")
-target_level = "res://scenes/level1.tscn"
-fade_color = Color(1, 1, 1, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Warp to hallway" unique_id=112512406]
-position = Vector2(21.5, -14)
-shape = SubResource("RectangleShape2D_5d5ut")
-
-[node name="Label" type="Label" parent="Warp to hallway" unique_id=938934496]
-offset_left = -68.0
-offset_top = -130.0
-offset_right = 111.0
-offset_bottom = -55.0
-theme_type_variation = &"TooltipLabel"
-text = "To 2nd floor hallway...
 "
 horizontal_alignment = 1
 
@@ -159,114 +669,8 @@ theme_override_font_sizes/font_size = 19
 text = "Rookery ↘"
 horizontal_alignment = 1
 
-[node name="signtext4" type="Label" parent="." unique_id=1272712203]
-offset_left = 2298.0
-offset_top = 835.0
-offset_right = 2426.0
-offset_bottom = 868.0
-theme = ExtResource("9_2figh")
-theme_type_variation = &"TooltipLabel"
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 19
-text = "← Hallway"
-horizontal_alignment = 1
-
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("10_2r2kw")]
 position = Vector2(253, 2308)
-
-[node name="MapTrigger" parent="." unique_id=905078554 instance=ExtResource("12_j0ew1")]
-position = Vector2(479, 2333)
-detail_texture = ExtResource("13_712v4")
-scroll_title = "Look, a map!"
-
-[node name="Sprite2D" type="Sprite2D" parent="MapTrigger" unique_id=2058136932]
-z_index = 1
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="shiny-rays" type="Sprite2D" parent="MapTrigger" unique_id=607453685]
-modulate = Color(1, 1, 1, 0.2509804)
-position = Vector2(2, 2)
-rotation = 1.5707964
-scale = Vector2(2, 2)
-texture = ExtResource("15_1clgc")
-script = ExtResource("16_nkin0")
-
-[node name="Sprite2D2" type="Sprite2D" parent="MapTrigger" unique_id=161036879]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(2, 2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="Sprite2D4" type="Sprite2D" parent="MapTrigger" unique_id=1188840747]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-2, 2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="Sprite2D5" type="Sprite2D" parent="MapTrigger" unique_id=265696363]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(2, -2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="Sprite2D3" type="Sprite2D" parent="MapTrigger" unique_id=125239429]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-2, -2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="MapTrigger2" parent="." unique_id=1332054739 instance=ExtResource("12_j0ew1")]
-position = Vector2(2523, 987)
-detail_texture = ExtResource("13_712v4")
-scroll_title = "Look, a map!"
-
-[node name="Sprite2D" type="Sprite2D" parent="MapTrigger2" unique_id=1084004939]
-z_index = 1
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="shiny-rays" type="Sprite2D" parent="MapTrigger2" unique_id=1964617393]
-modulate = Color(1, 1, 1, 0.2509804)
-position = Vector2(2, 2)
-rotation = 1.5707964
-scale = Vector2(2, 2)
-texture = ExtResource("15_1clgc")
-script = ExtResource("16_nkin0")
-
-[node name="Sprite2D2" type="Sprite2D" parent="MapTrigger2" unique_id=973915167]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(2, 2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="Sprite2D4" type="Sprite2D" parent="MapTrigger2" unique_id=522709895]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-2, 2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="Sprite2D5" type="Sprite2D" parent="MapTrigger2" unique_id=1258070846]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(2, -2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
-
-[node name="Sprite2D3" type="Sprite2D" parent="MapTrigger2" unique_id=795647239]
-modulate = Color(0, 0, 0, 1)
-position = Vector2(-2, -2)
-rotation = 1.5707964
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("14_orwb5")
 
 [node name="flyingBooks" parent="." unique_id=348762517 instance=ExtResource("14_lhmju")]
 position = Vector2(1087, 1495)

@@ -492,8 +492,8 @@ text = "E to enter"
 
 [node name="GridlockTriggerTile" parent="." unique_id=976677808 instance=ExtResource("26_g56fr")]
 position = Vector2(1563, 246)
-key_to_room = "rookery"
-key_level_text = "the rookery!"
+key_to_room = "kitchen"
+key_level_text = "the kitchen!"
 
 [node name="Doorway back" type="Area2D" parent="." unique_id=138033939]
 position = Vector2(140, 718)
@@ -511,6 +511,6 @@ offset_top = -84.0
 offset_right = 56.0
 offset_bottom = -9.0
 theme_type_variation = &"TooltipLabel"
-text = "To entryway...
+text = "To main hall...
 "
 horizontal_alignment = 1

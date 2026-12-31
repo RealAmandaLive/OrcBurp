@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://2wwjk04yicwe" path="res://assets/Environment/pitcherShadow.png" id="20_q4bs3"]
 [ext_resource type="Texture2D" uid="uid://df552ekg7hpb" path="res://assets/Environment/pitcher.png" id="21_ds685"]
 [ext_resource type="Texture2D" uid="uid://bolypwmgr8yhq" path="res://assets/Environment/mushroom-big.png" id="22_68is5"]
+[ext_resource type="PackedScene" uid="uid://dienwbqy3rey4" path="res://scenes/gridlock/gridlock_trigger_tile.tscn" id="23_kcsj3"]
 
 [node name="levelRoot" type="Node2D" unique_id=440444856]
 
@@ -159,57 +160,64 @@ position = Vector2(296, -368)
 scale = Vector2(2, 2)
 texture = ExtResource("9_q4bs3")
 
-[node name="basketPotatoes" type="Sprite2D" parent="." unique_id=686769041]
+[node name="pantryDecor" type="Node2D" parent="." unique_id=988433933]
+
+[node name="basketPotatoes" type="Sprite2D" parent="pantryDecor" unique_id=686769041]
 position = Vector2(522, -579)
 scale = Vector2(3, 3)
 texture = ExtResource("16_f4y0u")
 
-[node name="cheeseWheel" type="Sprite2D" parent="." unique_id=1057172076]
+[node name="cheeseWheel" type="Sprite2D" parent="pantryDecor" unique_id=1057172076]
 position = Vector2(1336, -328)
 scale = Vector2(3, 3)
 texture = ExtResource("17_kcsj3")
 
-[node name="cheeseWheel2" type="Sprite2D" parent="." unique_id=106071818]
+[node name="cheeseWheel2" type="Sprite2D" parent="pantryDecor" unique_id=106071818]
 position = Vector2(752, -840)
 scale = Vector2(3, 3)
 texture = ExtResource("17_kcsj3")
 flip_h = true
 
-[node name="basketBroccolis" type="Sprite2D" parent="." unique_id=1669777699]
+[node name="basketBroccolis" type="Sprite2D" parent="pantryDecor" unique_id=1669777699]
 position = Vector2(896, -832)
 scale = Vector2(3, 3)
 texture = ExtResource("18_wa43f")
 
-[node name="basketApples" type="Sprite2D" parent="." unique_id=1064628573]
+[node name="basketApples" type="Sprite2D" parent="pantryDecor" unique_id=1064628573]
 position = Vector2(1480, -320)
 scale = Vector2(2.9999998, 2.9999998)
 texture = ExtResource("19_h363a")
 
-[node name="pitcherShadow" type="Sprite2D" parent="." unique_id=1174614552]
+[node name="pitcherShadow" type="Sprite2D" parent="pantryDecor" unique_id=1174614552]
 position = Vector2(1480, -566)
 scale = Vector2(2.5, 2.5)
 texture = ExtResource("20_q4bs3")
 
-[node name="pitcher" type="Sprite2D" parent="." unique_id=675361814]
+[node name="pitcher" type="Sprite2D" parent="pantryDecor" unique_id=675361814]
 position = Vector2(1537, -584)
 scale = Vector2(3, 3)
 texture = ExtResource("21_ds685")
 
-[node name="mushroom3" type="Sprite2D" parent="." unique_id=1089958551]
+[node name="mushroom3" type="Sprite2D" parent="pantryDecor" unique_id=1089958551]
 position = Vector2(912.00006, -520)
 rotation = -0.44854963
-scale = Vector2(5, 5)
+scale = Vector2(5.0000005, 5.0000005)
 texture = ExtResource("22_68is5")
 flip_h = true
 
-[node name="mushroom4" type="Sprite2D" parent="." unique_id=2008943761]
+[node name="mushroom4" type="Sprite2D" parent="pantryDecor" unique_id=2008943761]
 position = Vector2(934, -526)
 rotation = -0.099483766
 scale = Vector2(5, 5)
 texture = ExtResource("22_68is5")
 flip_h = true
 
-[node name="mushroom5" type="Sprite2D" parent="." unique_id=551192393]
+[node name="mushroom5" type="Sprite2D" parent="pantryDecor" unique_id=551192393]
 position = Vector2(1015.00006, -525.00006)
 scale = Vector2(5.0000005, 5.0000005)
 texture = ExtResource("22_68is5")
+
+[node name="GridlockTriggerTile" parent="." unique_id=905078554 instance=ExtResource("23_kcsj3")]
+position = Vector2(1326, -20)
+key_to_room = "library"
+key_level_text = "The Library!"

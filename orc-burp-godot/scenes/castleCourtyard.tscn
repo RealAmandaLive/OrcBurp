@@ -8,10 +8,17 @@
 [ext_resource type="PackedScene" uid="uid://dqvbys7jla4gj" path="res://scenes/barrel.tscn" id="10_l76ds"]
 [ext_resource type="PackedScene" uid="uid://dat2smipjak0" path="res://scenes/crate.tscn" id="11_151bb"]
 [ext_resource type="PackedScene" uid="uid://bh48owtr6pdcy" path="res://scenes/treasure_chest.tscn" id="12_he758"]
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="13_w0h8u"]
 [ext_resource type="Texture2D" uid="uid://deqydy4ohr1e" path="res://assets/Environment/bigDoor.png" id="13_xsdlp"]
 [ext_resource type="PackedScene" uid="uid://c60yffkq7g188" path="res://scenes/vfx_fire-tiny.tscn" id="15_x85im"]
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="16_yytox"]
 [ext_resource type="Texture2D" uid="uid://dmoqbcihge4iq" path="res://assets/Environment/BushWithFlowersPINK.png" id="19_20slu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sqbow"]
+size = Vector2(57, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubygy"]
+size = Vector2(57, 48)
 
 [node name="levelRoot" type="Node2D" unique_id=224851167]
 
@@ -79,11 +86,15 @@ position = Vector2(174, 554)
 texture = ExtResource("13_xsdlp")
 
 [node name="bigDoor2" type="Sprite2D" parent="background" unique_id=640972356]
-position = Vector2(951, 568)
+position = Vector2(699, 568)
 texture = ExtResource("13_xsdlp")
 
 [node name="bigDoor3" type="Sprite2D" parent="background" unique_id=834947523]
-position = Vector2(1714, 568)
+position = Vector2(1203, 568)
+texture = ExtResource("13_xsdlp")
+
+[node name="bigDoor4" type="Sprite2D" parent="background" unique_id=2015681365]
+position = Vector2(1709, 568)
 texture = ExtResource("13_xsdlp")
 
 [node name="TileMapLayerARCHES" type="TileMapLayer" parent="background" unique_id=1394359753]
@@ -185,5 +196,89 @@ scale = Vector2(0.5, 0.5)
 [node name="TinyFireVFX6" parent="lightVFX" unique_id=310173526 instance=ExtResource("15_x85im")]
 position = Vector2(1788, 526)
 scale = Vector2(0.5, 0.5)
+
+[node name="mainHallDoor" type="Area2D" parent="." unique_id=1117763875]
+position = Vector2(140, 586)
+collision_mask = 2
+script = ExtResource("13_w0h8u")
+target_level = "res://scenes/level1.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="mainHallDoor" unique_id=1639647634]
+position = Vector2(33, -5)
+shape = SubResource("RectangleShape2D_sqbow")
+
+[node name="Label" type="Label" parent="mainHallDoor" unique_id=993847502]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To main hall...
+"
+horizontal_alignment = 1
+
+[node name="libraryDoor" type="Area2D" parent="." unique_id=1987670055]
+position = Vector2(673, 565)
+collision_mask = 2
+script = ExtResource("13_w0h8u")
+target_level = "res://scenes/level-library.tscn"
+requires_key = "kitchen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="libraryDoor" unique_id=1616045379]
+position = Vector2(25, 28)
+shape = SubResource("RectangleShape2D_ubygy")
+
+[node name="Label" type="Label" parent="libraryDoor" unique_id=1417320541]
+offset_left = -39.0
+offset_top = -100.0
+offset_right = 92.0
+offset_bottom = -25.0
+theme_type_variation = &"TooltipLabel"
+text = "To library..."
+horizontal_alignment = 1
+
+[node name="hallwayDoor" type="Area2D" parent="." unique_id=428439897]
+position = Vector2(1184, 593)
+collision_mask = 2
+script = ExtResource("13_w0h8u")
+target_level = "res://scenes/hallway.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hallwayDoor" unique_id=243534495]
+position = Vector2(20, -1)
+shape = SubResource("RectangleShape2D_sqbow")
+
+[node name="Label" type="Label" parent="hallwayDoor" unique_id=1810348974]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To hallway
+...
+"
+horizontal_alignment = 1
+
+[node name="rookeryDoor" type="Area2D" parent="." unique_id=1892936230]
+position = Vector2(1689, 586)
+collision_mask = 2
+script = ExtResource("13_w0h8u")
+target_level = "res://scenes/level_rookery.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rookeryDoor" unique_id=1782887504]
+position = Vector2(21, 8)
+shape = SubResource("RectangleShape2D_sqbow")
+
+[node name="Label" type="Label" parent="rookeryDoor" unique_id=1694931676]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To rookery...
+"
+horizontal_alignment = 1
 
 [editable path="Gut"]
