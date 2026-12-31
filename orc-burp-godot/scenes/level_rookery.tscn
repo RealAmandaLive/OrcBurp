@@ -17,6 +17,7 @@
 [ext_resource type="Theme" uid="uid://d4jsnr3f4xkx0" path="res://resources/in-game-signs-font-theme.tres" id="9_2figh"]
 [ext_resource type="PackedScene" uid="uid://d3fuykihqywg" path="res://scenes/gut.tscn" id="10_2r2kw"]
 [ext_resource type="PackedScene" uid="uid://bmfhhfqrsmoqc" path="res://assets/flying_books.tscn" id="14_lhmju"]
+[ext_resource type="PackedScene" uid="uid://rl2ookl1tq0q" path="res://scenes/magic_warp_door.tscn" id="18_8xx8y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5d5ut"]
 size = Vector2(184, 48)
@@ -670,7 +671,7 @@ text = "Rookery ↘"
 horizontal_alignment = 1
 
 [node name="Gut" parent="." unique_id=1676850674 instance=ExtResource("10_2r2kw")]
-position = Vector2(253, 2308)
+position = Vector2(2245, 979)
 
 [node name="flyingBooks" parent="." unique_id=348762517 instance=ExtResource("14_lhmju")]
 position = Vector2(1087, 1495)
@@ -719,3 +720,23 @@ position = Vector2(2430, 1496)
 preprocess = 30.0
 randomness = 0.25
 lifetime_randomness = 0.25
+
+[node name="magicWarpDoor" parent="." unique_id=418934182 instance=ExtResource("18_8xx8y")]
+position = Vector2(2173, 933)
+
+[node name="AnimationPlayer" parent="magicWarpDoor" index="0" unique_id=640943414]
+reset_on_save = false
+
+[node name="sparkles1" parent="magicWarpDoor/AnimationPlayer" index="0" unique_id=838148524]
+modulate = Color(1, 1, 1, 0.6130808)
+
+[node name="sparkles2" parent="magicWarpDoor/AnimationPlayer" index="1" unique_id=647320611]
+modulate = Color(1, 1, 1, 0.3874311)
+
+[node name="sparkles3" parent="magicWarpDoor/AnimationPlayer" index="2" unique_id=409205661]
+modulate = Color(1, 1, 1, 0.5544956)
+
+[node name="swirl" parent="magicWarpDoor/AnimationPlayer" index="3" unique_id=174809984]
+rotation = 5.7189226
+
+[editable path="magicWarpDoor"]

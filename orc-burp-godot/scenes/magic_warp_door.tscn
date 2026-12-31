@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://rl2ookl1tq0q"]
+
+[ext_resource type="Texture2D" uid="uid://cppd4agrdccbq" path="res://assets/Environment/portalBG.png" id="1_7lsvo"]
+[ext_resource type="Texture2D" uid="uid://o7yjxe2n8871" path="res://assets/Environment/magicSwirlf.png" id="2_s1cp0"]
+[ext_resource type="Texture2D" uid="uid://51kgf6i38hi8" path="res://assets/Environment/portalSparkles1.png" id="3_o483e"]
+[ext_resource type="Texture2D" uid="uid://c4ufvoralw237" path="res://assets/Environment/portalSparkles2.png" id="4_67lwi"]
+[ext_resource type="Texture2D" uid="uid://bapvuhawgptim" path="res://assets/Environment/portalSparkles3.png" id="5_gagkd"]
+[ext_resource type="Texture2D" uid="uid://tl6cyspdypqw" path="res://assets/Environment/tallWindowFrame.png" id="6_btcrx"]
+
+[sub_resource type="Animation" id="Animation_0nleq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/swirl:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/sparkles1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/sparkles2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/sparkles3:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.7921569)]
+}
+
+[sub_resource type="Animation" id="Animation_ewe4v"]
+resource_name = "flicker"
+
+[sub_resource type="Animation" id="Animation_4kh25"]
+resource_name = "swirl"
+length = 4.0333333
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/swirl:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/sparkles1:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.05833331, 0.5166668, 1.0166669, 1.6000001, 2.1666667, 2.7, 3.2333333, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.7294118), Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimationPlayer/sparkles2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.06666666, 0.73333335, 1.2666667, 1.8666667, 2.4, 2.9, 3.5, 4.0333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer/sparkles3:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.53333336, 1.0666667, 1.6333333, 2.1, 2.733333, 3.2999997, 4.0333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.5411765), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.6039216), Color(1, 1, 1, 0.4745098), Color(1, 1, 1, 0.09803922), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e1fg0"]
+_data = {
+&"RESET": SubResource("Animation_0nleq"),
+&"flicker": SubResource("Animation_ewe4v"),
+&"swirl": SubResource("Animation_4kh25")
+}
+
+[node name="magicWarpDoor" type="Node2D" unique_id=418934182]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=640943414]
+libraries/ = SubResource("AnimationLibrary_e1fg0")
+autoplay = &"swirl"
+
+[node name="sparkles1" type="Sprite2D" parent="AnimationPlayer" unique_id=838148524]
+texture = ExtResource("3_o483e")
+
+[node name="sparkles2" type="Sprite2D" parent="AnimationPlayer" unique_id=647320611]
+texture = ExtResource("4_67lwi")
+
+[node name="sparkles3" type="Sprite2D" parent="AnimationPlayer" unique_id=409205661]
+modulate = Color(1, 1, 1, 0.7921569)
+texture = ExtResource("5_gagkd")
+
+[node name="swirl" type="Sprite2D" parent="AnimationPlayer" unique_id=174809984]
+texture = ExtResource("2_s1cp0")
+
+[node name="portalBG" type="Sprite2D" parent="." unique_id=202583958]
+texture = ExtResource("1_7lsvo")
+
+[node name="frame" type="Sprite2D" parent="." unique_id=1875910949]
+texture = ExtResource("6_btcrx")
