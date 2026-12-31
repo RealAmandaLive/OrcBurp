@@ -395,29 +395,31 @@ rotation = -1.5300752
 texture = ExtResource("22_6oure")
 
 [node name="endLevelSwitch" parent="." unique_id=646079175 instance=ExtResource("27_53odp")]
-position = Vector2(1835, 500)
+position = Vector2(1744, 492)
 
-[node name="spiderweb" type="Sprite2D" parent="." unique_id=221976569]
+[node name="spiderWebs" type="Node2D" parent="." unique_id=1743932690]
+
+[node name="spiderweb" type="Sprite2D" parent="spiderWebs" unique_id=221976569]
 position = Vector2(46, 355)
 scale = Vector2(2, 2)
 texture = ExtResource("28_oe8nn")
 
-[node name="spiderweb4" type="Sprite2D" parent="." unique_id=1417757136]
+[node name="spiderweb4" type="Sprite2D" parent="spiderWebs" unique_id=1417757136]
 position = Vector2(644.99994, 611.99994)
-rotation = -0.050614547
+rotation = -0.05061455
 texture = ExtResource("28_oe8nn")
 flip_v = true
 region_enabled = true
 region_rect = Rect2(0.3996811, 30.946745, 63.60032, 33.053253)
 
-[node name="spiderweb3" type="Sprite2D" parent="." unique_id=986034426]
+[node name="spiderweb3" type="Sprite2D" parent="spiderWebs" unique_id=986034426]
 position = Vector2(1869, 327)
 scale = Vector2(2, 2)
 texture = ExtResource("28_oe8nn")
 region_enabled = true
 region_rect = Rect2(0.6737175, 31.837736, 32.86374, 32.162262)
 
-[node name="spiderweb2" type="Sprite2D" parent="." unique_id=386136612]
+[node name="spiderweb2" type="Sprite2D" parent="spiderWebs" unique_id=386136612]
 position = Vector2(1318.0001, 469.99994)
 rotation = 2.3629527
 scale = Vector2(1.3, 1.3)
