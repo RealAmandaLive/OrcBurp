@@ -18,6 +18,10 @@
 [ext_resource type="PackedScene" uid="uid://cup63oaytir2i" path="res://scenes/end_level_switch.tscn" id="13_2y5ay"]
 [ext_resource type="Texture2D" uid="uid://di4s5wqif7vpa" path="res://assets/Environment/hangingLightKitchen.png" id="14_w1dx6"]
 [ext_resource type="PackedScene" uid="uid://c60yffkq7g188" path="res://scenes/vfx_fire-tiny.tscn" id="15_3abby"]
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="19_rogjp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iynve"]
+size = Vector2(30, 46)
 
 [node name="levelRoot" type="Node2D" unique_id=440444856]
 
@@ -152,6 +156,7 @@ scale = Vector2(0.5, 0.5)
 
 [node name="endLevelSwitch" parent="." unique_id=646079175 instance=ExtResource("13_2y5ay")]
 position = Vector2(2023, -886)
+target_level = "res://scenes/kitchenState2.tscn"
 
 [node name="diningLights" type="Node2D" parent="." unique_id=642367012]
 
@@ -172,6 +177,26 @@ texture = ExtResource("14_w1dx6")
 [node name="TinyFireVFX2" parent="diningLights" unique_id=550439258 instance=ExtResource("15_3abby")]
 position = Vector2(1865, -96)
 scale = Vector2(0.5, 0.5)
+
+[node name="LevelExit" type="Area2D" parent="." unique_id=1181275480]
+position = Vector2(54, 34)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("19_rogjp")
+target_level = "res://scenes/level1.tscn"
+metadata/_custom_type_script = "uid://6qg0amtiyqjm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LevelExit" unique_id=1257223704]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_iynve")
+
+[node name="Label" type="Label" parent="LevelExit" unique_id=637498753]
+offset_left = -12.0
+offset_top = -86.0
+offset_right = 114.0
+offset_bottom = -34.0
+theme_type_variation = &"TooltipLabel"
+text = "Return to hall..."
 
 [editable path="swingingHazards/swinging_chefKnife"]
 [editable path="swingingHazards/swinging_whisk"]
