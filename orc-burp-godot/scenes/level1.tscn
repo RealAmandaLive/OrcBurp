@@ -120,8 +120,8 @@ zoom = Vector2(1.2, 1.2)
 position = Vector2(78, 628)
 collision_mask = 2
 script = ExtResource("7_bbk5w")
-target_level = "res://scenes/undercroft.tscn"
-requires_key = "undercroft"
+target_level = "res://scenes/kitchenState1.tscn"
+requires_key = "kitchen"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kitchenDoor" unique_id=1880614044]
 position = Vector2(21.5, -14)
@@ -141,7 +141,7 @@ horizontal_alignment = 1
 position = Vector2(1649, 759)
 collision_mask = 2
 script = ExtResource("7_bbk5w")
-target_level = "res://scenes/level-courtyard.tscn"
+target_level = "res://scenes/undercroft.tscn"
 fade_color = Color(1, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="undercroftDoor" unique_id=841916011]
@@ -162,7 +162,7 @@ horizontal_alignment = 1
 position = Vector2(1100, 620)
 collision_mask = 2
 script = ExtResource("7_bbk5w")
-target_level = "res://scenes/level-courtyard.tscn"
+target_level = "res://scenes/castleCourtyard.tscn"
 fade_color = Color(1, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard" unique_id=937880290]

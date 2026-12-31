@@ -25,9 +25,16 @@
 [ext_resource type="Texture2D" uid="uid://br5ots4krpirj" path="res://assets/Items/redCouch.png" id="23_x1vi3"]
 [ext_resource type="Texture2D" uid="uid://chjjjqf1rlwoq" path="res://assets/Environment/chickenPainting.png" id="24_dvv28"]
 [ext_resource type="Texture2D" uid="uid://ccfoa2ssje31n" path="res://assets/Environment/straightFrame9Patch.png" id="25_kl7cc"]
+[ext_resource type="Script" uid="uid://6qg0amtiyqjm" path="res://scripts/level_exit.gd" id="26_kl7cc"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g4v7s"]
 blend_mode = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ufb1b"]
+size = Vector2(57, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lyhqc"]
+size = Vector2(57, 48)
 
 [node name="levelRoot" type="Node2D" unique_id=224851167]
 
@@ -802,5 +809,46 @@ texture = ExtResource("24_dvv28")
 position = Vector2(548, 505.99997)
 scale = Vector2(1.2270436, 1.2270436)
 texture = ExtResource("25_kl7cc")
+
+[node name="Courtyard" type="Area2D" parent="." unique_id=91878218]
+position = Vector2(98, 595)
+collision_mask = 2
+script = ExtResource("26_kl7cc")
+target_level = "res://scenes/castleCourtyard.tscn"
+fade_color = Color(1, 1, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Courtyard" unique_id=1404342009]
+position = Vector2(22, -1)
+shape = SubResource("RectangleShape2D_ufb1b")
+
+[node name="Label" type="Label" parent="Courtyard" unique_id=1131201830]
+offset_left = -20.0
+offset_top = -130.0
+offset_right = 70.0
+offset_bottom = -55.0
+theme_type_variation = &"TooltipLabel"
+text = "To courtyard...
+"
+horizontal_alignment = 1
+
+[node name="portraitHallDoor" type="Area2D" parent="." unique_id=290159307]
+position = Vector2(1671, 565)
+collision_mask = 2
+script = ExtResource("26_kl7cc")
+target_level = "res://scenes/undercroft.tscn"
+requires_key = "library"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="portraitHallDoor" unique_id=1168582515]
+position = Vector2(19, 28)
+shape = SubResource("RectangleShape2D_lyhqc")
+
+[node name="Label" type="Label" parent="portraitHallDoor" unique_id=401166149]
+offset_left = -39.0
+offset_top = -100.0
+offset_right = 92.0
+offset_bottom = -25.0
+theme_type_variation = &"TooltipLabel"
+text = "To portrait Hall..."
+horizontal_alignment = 1
 
 [editable path="Gut"]

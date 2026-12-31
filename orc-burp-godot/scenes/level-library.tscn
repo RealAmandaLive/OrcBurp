@@ -144,7 +144,7 @@ shape = SubResource("RectangleShape2D_h7aj0")
 position = Vector2(103, 2282)
 collision_mask = 2
 script = ExtResource("6_yepbr")
-target_level = "res://scenes/level1.tscn"
+target_level = "res://scenes/castleCourtyard.tscn"
 fade_color = Color(1, 1, 1, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Warp to bedroom" unique_id=1935490957]
@@ -157,7 +157,7 @@ offset_top = -130.0
 offset_right = 83.0
 offset_bottom = -55.0
 theme_type_variation = &"TooltipLabel"
-text = "To bedroom...
+text = "To courtyard...
 "
 horizontal_alignment = 1
 
