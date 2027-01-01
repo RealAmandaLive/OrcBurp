@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bae77lli1yk6o"]
 
 [ext_resource type="Script" uid="uid://cf2jdqpv0s1hq" path="res://scripts/main.gd" id="1_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://beo12qtqt2ps2" path="res://scenes/level1.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://ckkbttgnxgnp0" path="res://scenes/openingScene.tscn" id="2_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://c1j4h6o2goh6d" path="res://scenes/ui/hud.tscn" id="3_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cx1frvvpyu87w" path="res://scenes/ui/main_menu.tscn" id="7_o6xl0"]
 [ext_resource type="Script" uid="uid://c4xanjeq74cpd" path="res://scripts/pause_node.gd" id="7_tipki"]
@@ -46,9 +46,9 @@ Vector2i(-1, -1): {
 
 [node name="main" type="Node2D" unique_id=576664166]
 script = ExtResource("1_0wfyh")
-first_level = "res://scenes/level1.tscn"
+first_level = "res://scenes/openingScene.tscn"
 
-[node name="levelRoot" parent="." unique_id=867802413 instance=ExtResource("1_o5qli")]
+[node name="levelRoot" parent="." unique_id=1803728135 instance=ExtResource("2_a8y0u")]
 
 [node name="HUD" parent="." unique_id=1239800070 instance=ExtResource("3_tefeu")]
 unique_name_in_owner = true

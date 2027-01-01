@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://df0x0cgmrpnbd"
-path="res://.godot/imported/bigOrk_forwardIdle.png-50d8183852c3f041a9a55fa051f9bdcc.ctex"
+path="res://.godot/imported/bigOrk_forwardIdle.png-3be643a1d769dac80a52bb80d81154a0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Environment/bigOrk_forwardIdle.png"
-dest_files=["res://.godot/imported/bigOrk_forwardIdle.png-50d8183852c3f041a9a55fa051f9bdcc.ctex"]
+source_file="res://assets/NPCs/bigOrk_forwardIdle.png"
+dest_files=["res://.godot/imported/bigOrk_forwardIdle.png-3be643a1d769dac80a52bb80d81154a0.ctex"]
 
 [params]
 
