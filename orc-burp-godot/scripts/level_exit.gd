@@ -11,6 +11,10 @@ signal player_entered(next_level: String)
 @export var requires_key := ""
 ## adds some extra behavior for light switches (setting game state)
 @export var light_switch := false
+## normally when leaving a room we want to save this location as the last exit
+## point, so we come back to the same place when reentering the room. but sometimes
+## that's not the case (like the warp in the rookery)
+@export var save_last_location := true
 
 ## If this is set or if there's a child node called "Label" the
 ## player will not enter automatically but will have to
@@ -76,6 +80,7 @@ func _travel_to_target() -> void:
 		animated_sprite.play(&"throwSwitch")
 	if activate_sfx:
 		activate_sfx.play()
-	Main.data.record_location(Main.get_player().global_position)
+	if save_last_location:
+		Main.data.record_location(Main.get_player().global_position)
 	player_entered.emit.call_deferred(target_level)
 	Main.get_instance().load_level.call_deferred(target_level, false, fade_color)
